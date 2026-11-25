@@ -2,12 +2,14 @@
 # Exempt from the map-concept "no mirrored layouts" rule (docs/investigations/concept-map-balance.md, map-concept
 # skill): the exemption covers experiment maps only, never concept/shipped maps. Purpose: Battlehounds stronghold
 # experiments (teams with vs without engineers/strongholds) without map bias.
-# Symmetry: every feature at (x, z) has a twin at (3400 - x, 3000 - z) (point mirror about the centre (1700, 1500)).
+# Symmetry: every feature at (x, z) has a twin at (3408 - x, 3024 - z) (point mirror about the centre (1704, 1512)).
 # All regions are `shape: poly` with rough 0 and all lines are explicit paths without wobble/meander, so no outline
 # noise breaks the mirror. Base relief and detail are 0 and the only rises are plateaus (raise_flat: deterministic on
 # flat ground), so the heightmap mirrors too. Self-symmetric lines list mirrored waypoints; twin lines list each
-# other's points mirrored in order. The analysis cell (8 m) gives odd grid dimensions so the mirror centre is a cell
-# centre, and every POI and base sits on a cell centre (4 + 8k); the remaining asymmetry is line rasterization (<0.5 %).
+# other's points mirrored in order. Grid alignment: the size is 16 m x an odd count (213 x 189), so the Battlehounds
+# macro bake grid (16 m cells) has the mirror centre on a cell centre and every POI and base sits on a macro cell
+# centre (8 + 16k). mapgen's own analysis (cell 8) keeps a residual asymmetry below 1 % that comes from its polygon
+# rasterization (PIL fill rule at 2x supersampling), not from the layout.
 format_version: 1
 name: mirror_vale
 brief: |
@@ -17,7 +19,7 @@ brief: |
   rises and woods and drop to the cross by link trails. Each team has its own keep site 180 m off the cross,
   screened from it by a wood strip, plus a supply depot by its base.
   TEST: stronghold experiments - with vs without engineers/strongholds, A vs A mirror sanity ~50/50.
-size: [3400, 3000]
+size: [3408, 3024]
 seed: 3401
 
 terrain:
@@ -26,44 +28,44 @@ terrain:
   detail: 0
 
 teams:
-  A: { base: [452, 1204], name: West }
-  B: { base: [2948, 1796], name: East }
+  A: { base: [456, 1208], name: West }
+  B: { base: [2952, 1816], name: East }
 
 regions:
   # screens: a wood strip between each keep site and Vale Cross (blocks engine/bow line of sight)
-  - { id: screen_a, seed: 0, type: forest, shape: poly, points: [[1554, 1468], [1597, 1443], [1695, 1617], [1652, 1642]], label: West Screen }
-  - { id: screen_b, seed: 1, type: forest, shape: poly, points: [[1846, 1532], [1803, 1557], [1705, 1383], [1748, 1358]], label: East Screen }
+  - { id: screen_a, seed: 0, type: forest, shape: poly, points: [[1558, 1480], [1601, 1455], [1699, 1629], [1656, 1654]], label: West Screen }
+  - { id: screen_b, seed: 1, type: forest, shape: poly, points: [[1850, 1544], [1807, 1569], [1709, 1395], [1752, 1370]], label: East Screen }
   # flank woods
-  - { id: wood_a1, seed: 2, type: forest, shape: poly, points: [[750, 1550], [1050, 1520], [1120, 1780], [820, 1850]], label: Westwood }
-  - { id: wood_b1, seed: 3, type: forest, shape: poly, points: [[2650, 1450], [2350, 1480], [2280, 1220], [2580, 1150]], label: Eastwood }
-  - { id: wood_a2, seed: 4, type: forest, shape: poly, points: [[1100, 800], [1400, 780], [1420, 1050], [1150, 1080]] }
-  - { id: wood_b2, seed: 5, type: forest, shape: poly, points: [[2300, 2200], [2000, 2220], [1980, 1950], [2250, 1920]] }
-  - { id: copse_a3, seed: 8, type: forest, shape: poly, points: [[1180, 1420], [1330, 1410], [1340, 1520], [1200, 1540]] }
-  - { id: copse_b3, seed: 9, type: forest, shape: poly, points: [[2220, 1580], [2070, 1590], [2060, 1480], [2200, 1460]] }
-  - { id: wood_a4, seed: 10, type: forest, shape: poly, points: [[400, 2300], [800, 2400], [700, 2750], [350, 2700]] }
-  - { id: wood_b4, seed: 11, type: forest, shape: poly, points: [[3000, 700], [2600, 600], [2700, 250], [3050, 300]] }
-  - { id: wood_a5, seed: 12, type: forest, shape: poly, points: [[1400, 350], [1600, 330], [1620, 480], [1420, 500]] }
-  - { id: wood_b5, seed: 13, type: forest, shape: poly, points: [[2000, 2650], [1800, 2670], [1780, 2520], [1980, 2500]] }
+  - { id: wood_a1, seed: 2, type: forest, shape: poly, points: [[754, 1562], [1054, 1532], [1124, 1792], [824, 1862]], label: Westwood }
+  - { id: wood_b1, seed: 3, type: forest, shape: poly, points: [[2654, 1462], [2354, 1492], [2284, 1232], [2584, 1162]], label: Eastwood }
+  - { id: wood_a2, seed: 4, type: forest, shape: poly, points: [[1104, 812], [1404, 792], [1424, 1062], [1154, 1092]] }
+  - { id: wood_b2, seed: 5, type: forest, shape: poly, points: [[2304, 2212], [2004, 2232], [1984, 1962], [2254, 1932]] }
+  - { id: copse_a3, seed: 8, type: forest, shape: poly, points: [[1184, 1432], [1334, 1422], [1344, 1532], [1204, 1552]] }
+  - { id: copse_b3, seed: 9, type: forest, shape: poly, points: [[2224, 1592], [2074, 1602], [2064, 1492], [2204, 1472]] }
+  - { id: wood_a4, seed: 10, type: forest, shape: poly, points: [[404, 2312], [804, 2412], [704, 2762], [354, 2712]] }
+  - { id: wood_b4, seed: 11, type: forest, shape: poly, points: [[3004, 712], [2604, 612], [2704, 262], [3054, 312]] }
+  - { id: wood_a5, seed: 12, type: forest, shape: poly, points: [[1404, 362], [1604, 342], [1624, 492], [1424, 512]] }
+  - { id: wood_b5, seed: 13, type: forest, shape: poly, points: [[2004, 2662], [1804, 2682], [1784, 2532], [1984, 2512]] }
   # rises: plateaus beside the link trails (cover and a height edge on each flank)
-  - { id: rise_a, seed: 6, type: plateau, shape: poly, points: [[1200, 1900], [1500, 1880], [1520, 2100], [1220, 2120]], height: 12, edge: 100, label: West Rise }
-  - { id: rise_b, seed: 7, type: plateau, shape: poly, points: [[2200, 1100], [1900, 1120], [1880, 900], [2180, 880]], height: 12, edge: 100, label: East Rise }
+  - { id: rise_a, seed: 6, type: plateau, shape: poly, points: [[1204, 1912], [1504, 1892], [1524, 2112], [1224, 2132]], height: 12, edge: 100, label: West Rise }
+  - { id: rise_b, seed: 7, type: plateau, shape: poly, points: [[2204, 1112], [1904, 1132], [1884, 912], [2184, 892]], height: 12, edge: 100, label: East Rise }
 
 lines:
-  - { id: vale_road, seed: 0, type: road, path: [base_A, [1000, 1250], [1450, 1330], [1620, 1400], vale_cross, [1780, 1600], [1950, 1670], [2400, 1750], base_B], width: 10, label: Vale Road }
-  - { id: north_trail, seed: 1, type: trail, path: [base_A, [900, 2200], [1700, 2450], [2500, 2400], base_B], width: 5 }
-  - { id: south_trail, seed: 2, type: trail, path: [base_B, [2500, 800], [1700, 550], [900, 600], base_A], width: 5 }
-  - { id: link_n, seed: 3, type: trail, path: [[1700, 2450], [1650, 2000], vale_cross], width: 5 }
-  - { id: link_s, seed: 4, type: trail, path: [[1700, 550], [1750, 1000], vale_cross], width: 5 }
-  - { id: keep_a_spur, seed: 5, type: trail, path: [[1450, 1330], keep_a], width: 5 }
-  - { id: keep_b_spur, seed: 6, type: trail, path: [[1950, 1670], keep_b], width: 5 }
+  - { id: vale_road, seed: 0, type: road, path: [base_A, [1004, 1262], [1454, 1342], [1624, 1412], vale_cross, [1784, 1612], [1954, 1682], [2404, 1762], base_B], width: 10, label: Vale Road }
+  - { id: north_trail, seed: 1, type: trail, path: [base_A, [904, 2212], [1704, 2462], [2504, 2412], base_B], width: 5 }
+  - { id: south_trail, seed: 2, type: trail, path: [base_B, [2504, 812], [1704, 562], [904, 612], base_A], width: 5 }
+  - { id: link_n, seed: 3, type: trail, path: [[1704, 2462], [1654, 2012], vale_cross], width: 5 }
+  - { id: link_s, seed: 4, type: trail, path: [[1704, 562], [1754, 1012], vale_cross], width: 5 }
+  - { id: keep_a_spur, seed: 5, type: trail, path: [[1454, 1342], keep_a], width: 5 }
+  - { id: keep_b_spur, seed: 6, type: trail, path: [[1954, 1682], keep_b], width: 5 }
 
 pois:
-  - { id: vale_cross, type: capture,   at: [1700, 1500], label: Vale Cross }
-  - { id: keep_a,     type: keep_site, at: [1540, 1588], team: A, label: West Keep }
-  - { id: keep_b,     type: keep_site, at: [1860, 1412], team: B, label: East Keep }
-  - { id: supply_a,   type: supply,    at: [604, 1348],  team: A }
-  - { id: supply_b,   type: supply,    at: [2796, 1652], team: B }
+  - { id: vale_cross, type: capture,   at: [1704, 1512], label: Vale Cross }
+  - { id: keep_a,     type: keep_site, at: [1544, 1592], team: A, label: West Keep }
+  - { id: keep_b,     type: keep_site, at: [1864, 1432], team: B, label: East Keep }
+  - { id: supply_a,   type: supply,    at: [600, 1352],  team: A }
+  - { id: supply_b,   type: supply,    at: [2808, 1672], team: B }
 
 analysis:
-  cell: 8                     # odd cell count (425 x 375): the mirror centre is a cell centre; POIs sit on cell centres (4 + 8k)
+  cell: 8
   balance_tolerance: 0.05
