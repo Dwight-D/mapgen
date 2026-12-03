@@ -1,0 +1,398 @@
+format_version: 1
+name: wendholm_vale
+brief: |
+  PITCH: The river Wend swings through a farmed vale in a great elbow. The walled market town of Wendholm guards
+  the elbow, the ruined Greyfell Keep broods on rocky hills inside the bend, and the Holtsteads farms hide in
+  Brackenwood outside it. Two war-bands, one from the open lowland farms (A, Lowfold) and one from the high downs
+  (B, Highmoor), fight over all three across a web of bridges, fords, open slopes and dense woods.
+  FLOW: The Wend is impassable except at seven crossings (Westford, Coldbridge, Oxford ford on the lower leg; the
+  Town bridge at the elbow; Mill bridge, Highbridge and Heron ford on the upper leg). A has width: one road and four
+  trails fanning over farmland to three lower-leg crossings plus the Bridge road to Bridgefoot. B has speed: the paved
+  High Road over Highbridge to the keep, the Mill road into the town's east gate, the Holt road down into the wood.
+  The town (4 gates) is the hub of every route; the keep (4 entries: S gate, E gate by Coldwell pass, W postern from
+  the Fellbeck glen, N breach from the crest path) sits on Greyfell's crest with cliffs on its north and west faces;
+  Holtsteads (5 farmsteads in a clearing) lies outside the bend, reached by both teams without crossing the Wend.
+  Bridgefoot, Cairn Ridge (B's overlook) and Beacon Hill (A's overlook) are the strategic points between them.
+  PAIRED CAMPS (deliberately leaning): Bandit quarry (A side, west of the bend) and Wolf den (B side, SE corner
+  behind the Brackenbeck) lean one way each; the tithe barn (Oxley) and coaching inn (Windle) are home raid targets
+  (landmarks). Keep-site candidates are landmarks: Beacon windmill vs Cairns, Westmead fork vs Toll house.
+  TEST: does the town dominate as the hub, or do the bridgeheads spread the fight? Is A's width worth B's speed and
+  high ground? Is the Long Brae a killing field or a cavalry highway? Does cavalry decide the keep-Holtsteads leg?
+  Do the far loops (Heron ford, Westford, south track) see use?
+size: [2400, 2000]
+seed: 2931
+
+terrain:
+  base_height: 40
+  relief: 8
+  relief_scale: 900
+  detail: 4
+  detail_scale: 220
+
+teams:
+  A: { base: [390, 440], name: Lowfold }
+  B: { base: [2150, 1760], name: Highmoor }
+
+points:
+  # Wend crossings (the crossings and the lines that use them name these points)
+  heron_ford_at: [1500, 1880]
+  highbridge_at: [1463, 1560]
+  mill_bridge_at: [1442, 1106]
+  town_bridge_at: [1222, 851]
+  oxford_ford_at: [960, 862]
+  coldbridge_at: [480, 927]
+  westford_at: [130, 958]
+  # creek crossings
+  fellbeck_lower_ford_at: [648, 1080]
+  fellbeck_upper_ford_at: [630, 1452]
+  beck_bridge_at: [1860, 760]
+  brackenbeck_ford_at: [1800, 425]
+  # keep entries
+  keep_centre: [800, 1540]        # keep_crest, greyfell_keep
+  keep_s_gate: [800, 1432]
+  keep_e_gate: [908, 1545]
+  keep_w_postern: [676, 1532]
+  keep_n_breach: [800, 1662]
+  # Wendholm's wall gates: the generated town's gate points wend_gate_0..3 (build_wendholm_vale.py checks they match)
+  wendholm_gate_e: [1388.05, 1102.2]
+  wendholm_gate_n: [1147.77, 1257.97]
+  wendholm_gate_w: [970.0, 1075.86]
+  wendholm_gate_s: [1214.31, 921.01]
+  # junctions
+  bridgefoot_cross: [1300, 760]   # bridge_road, holt_road, bank_trail
+  windle_fork: [1700, 1430]       # high_road, mill_road
+  windle_square: [1800, 1482]     # high_road through Windle
+  coldwell_pass: [1100, 1560]     # high_road between the Coldwell knolls
+  mill_east: [1505, 1125]         # mill_road, bank_trail
+  crest_west: [440, 1790]         # west_trail, crest_path
+  holt_s_lane: [1660, 335]        # south_track, holt_south_lane
+  fell_farm_lane: [1010, 1335]
+  south_farm_lane: [1200, 255]
+  westmead_farm_lane: [150, 605]
+  coldharbour_lane: [255, 1345]
+  downs_farm_lane: [1990, 1100]
+  heron_farm_lane: [1650, 1850]
+  wend_gate_0: [1388.05, 1102.2]
+  wend_gate_1: [1147.77, 1257.97]
+  wend_gate_2: [970, 1075.86]
+  wend_gate_3: [1214.31, 921.01]
+  wend_j_artery_0_p2_sr_0: [1247, 1130.03]
+  wend_j_artery_0_p5_u0_0: [1265.49, 1130.36]
+  wend_j_artery_2_p20_core_w0_0: [1036.38, 1098.71]
+  wend_j_artery_3_p7_spoke2_0: [1231.93, 1013.44]
+  wend_j_artery_7_p20_spoke2_0: [1053.5, 1052.79]
+  wend_j_bs_p0_x_p14_bs_p0_x_p17: [1074.74, 1158.15]
+  wend_j_bs_p0_x_p1_bs_p0_x_p6: [1132.9, 1088.45]
+  wend_j_bs_p0_x_p6_p6_b1: [1088.56, 1119.91]
+  wend_j_bs_p10_x_p7_p7_spoke0_0: [1289.41, 1029.04]
+  wend_j_bs_p11_x_p8_p8_u0_0: [1166.25, 1190.78]
+  wend_j_bs_p12_x_p15_bs_p12_x_p4: [1162.81, 979.76]
+  wend_j_bs_p12_x_p15_p12_b2: [1154.28, 966.11]
+  wend_j_bs_p12_x_p4_bs_p1_x_p12: [1155.54, 1002.37]
+  wend_j_bs_p12_x_p9_bs_p1_x_p12: [1130.35, 1017.57]
+  wend_j_bs_p12_x_p9_p12_b0: [1102.2, 1000.97]
+  wend_j_bs_p19_x_p5_bs_p19_x_p8: [1241.57, 1197.68]
+  wend_j_bs_p19_x_p5_p5_u0_0: [1244.12, 1197.1]
+  wend_j_bs_p19_x_p8_p8_u0_0: [1240.86, 1199.19]
+  wend_j_bs_p1_x_p4_p1_u0_0: [1197.93, 1031.94]
+  wend_j_bs_p1_x_p6_bs_p1_x_p9: [1118.44, 1056.09]
+  wend_j_bs_p1_x_p6_p1_u0_0: [1127.58, 1076.57]
+  wend_j_bs_p2_x_p7_p2_sr_0: [1239.52, 1066.46]
+  wend_j_bs_p6_x_p9_p6_b2: [1105.76, 1055.91]
+  wend_j_p0p11p14: [1109.95, 1184.26]
+  wend_j_p0p1p2: [1201.87, 1081.39]
+  wend_j_p0p2p5: [1217.39, 1129.56]
+  wend_j_p0p5p8: [1198.61, 1154.97]
+  wend_j_p0p6p17: [1075.14, 1127.24]
+  wend_j_p0p8p11: [1162.64, 1166.15]
+  wend_j_p11p14: [1112.08, 1238.91]
+  wend_j_p12: [1075.4, 951.96]
+  wend_j_p12_b0_p12_b2: [1108.36, 989.62]
+  wend_j_p13p16: [1358.35, 1143.98]
+  wend_j_p16p19: [1310.36, 1213.9]
+  wend_j_p17p20: [1006.15, 1111.27]
+  wend_j_p1p2p7: [1214.52, 1064.52]
+  wend_j_p1p4p7: [1208.4, 1039.45]
+  wend_j_p20_core_w0_0_p20_spoke1_0: [989.15, 1044.63]
+  wend_j_p20_ring1_0_p20_spoke1_0: [999.49, 1053.47]
+  wend_j_p20_ring1_0_p20_spoke2_0: [1035.91, 1059.35]
+  wend_j_p2p10p13: [1295.09, 1090.39]
+  wend_j_p2p5p13: [1288.43, 1131.46]
+  wend_j_p2p7p10: [1271.51, 1069.19]
+  wend_j_p4p15p18: [1211.87, 958.48]
+  wend_j_p4p7p18: [1251.13, 991.12]
+  wend_j_p5p13p16: [1292.56, 1137.43]
+  wend_j_p5p16p19: [1281.48, 1188.91]
+  wend_j_p6_b1_p6_b2: [1087.26, 1095.79]
+  wend_j_p6p17p20: [1045.33, 1095.46]
+  wend_j_p6p9p20: [1054.87, 1055.64]
+  wend_j_p7p10p21: [1296.94, 1013.86]
+  wend_j_p7p18p21: [1273.36, 990.18]
+  wend_j_p9p12: [1074.34, 985.66]
+  wend_j_p9p20: [1041.32, 1023.38]
+
+scatter:
+  # copses: cover islands on every open area (lowland, inside the bend, downs)
+  - { id: copses_lowland, type: forest, coverage: 0.05, scale: 110, clump: 0.1, avoid: 12, on: [meadow, hills], within: [[0, 0], [1400, 0], [1380, 600], [1460, 830], [960, 840], [0, 950]] }
+  - { id: copses_bend, type: forest, coverage: 0.05, scale: 100, clump: 0.1, avoid: 12, on: [meadow, hills], within: [[0, 990], [700, 920], [990, 890], [990, 1290], [1420, 1290], [1440, 1760], [0, 1760]] }
+  - { id: copses_downs, type: forest, coverage: 0.08, scale: 90, clump: 0.1, avoid: 12, on: [meadow, hills], within: [[1530, 1160], [2400, 1160], [2400, 2000], [1550, 2000]] }
+  # crop patchwork
+  - { id: fields_lowland, type: field, coverage: 0.3, scale: 240, clump: 0.4, avoid: 10, on: [meadow], within: [[0, 0], [1400, 0], [1380, 600], [1460, 830], [960, 840], [0, 950]] }
+  - { id: fields_westmeads, type: field, coverage: 0.25, scale: 200, clump: 0.4, avoid: 10, on: [meadow], within: [[0, 1000], [480, 970], [520, 1450], [420, 1760], [0, 1760]] }
+  - { id: fields_downs, type: field, coverage: 0.22, scale: 220, clump: 0.4, avoid: 10, on: [meadow, hills], within: [[1540, 1160], [2400, 1160], [2400, 2000], [1560, 2000]] }
+
+regions:
+  # ---- open ground (meadow base layers; scatter fields and copses go on top) ----
+  - { id: lowfold_farmland, type: meadow, shape: poly, points: [[0, 0], [1420, 0], [1390, 600], [1470, 840], [960, 845], [0, 950]], label: Lowfold }
+  - { id: westmeads, type: meadow, shape: poly, points: [[0, 990], [470, 965], [530, 1150], [500, 1450], [430, 1760], [0, 1780]], warp: 40, label: Westmeads }
+  - { id: wend_meadows, type: meadow, shape: poly, points: [[500, 945], [950, 888], [955, 1000], [905, 1060], [700, 1075], [540, 1060]], warp: 25, label: Wend Meadows }
+  - { id: bridgefoot_plain, type: meadow, shape: poly, points: [[1150, 600], [1440, 610], [1475, 830], [1390, 860], [1160, 835]], warp: 30 }
+  # ---- Harrow Downs: rolling hills (relief) under an open meadow surface (cost 1.0) ----
+  - { id: harrow_swells, type: hills, shape: poly, points: [[1545, 1150], [2400, 1140], [2400, 2000], [1565, 2000], [1525, 1700]], warp: 80, warp_scale: 300, height: 34 }
+  - { id: harrow_downs, type: meadow, shape: poly, points: [[1545, 1150], [2400, 1140], [2400, 2000], [1565, 2000], [1525, 1700]], warp: 80, warp_scale: 300, label: Harrow Downs }
+  - { id: highmoor, type: plateau, shape: blob, at: base_B, r: 160, rough: 0.5, squash: 0.8, angle: 25, warp: 50, height: 10, edge: 70 }
+  - { id: cairn_ridge, type: hills, shape: band, path: [[1600, 1180], [1700, 1250], [1820, 1330]], width: 130, warp: 30, height: 25, label: Cairn Ridge }
+  - { id: zone_cairn, type: hills, shape: band, path: [[1640, 1205], [1710, 1255], [1790, 1310]], width: 40, warp: 10, height: 0, label: Zone Cairn }
+  - { id: windle_fields, type: field, shape: poly, points: [[1650, 1395], [1990, 1410], [2010, 1565], [1700, 1560]], warp: 35, rough: 0.2 }
+  - { id: windle, type: town, shape: band, path: [[1735, 1450], [1800, 1482], [1868, 1522]], width: 70, rough: 0.3, warp: 12, label: Windle }
+  - { id: heron_farm_fields, type: field, shape: blob, at: [1690, 1820], r: 85, rough: 0.5, squash: 0.7, angle: 15, warp: 25 }
+  - { id: heron_farm, type: town, shape: blob, at: [1660, 1830], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: Heron Farm }
+  # ---- Lowfold farmland: villages, farms, Beacon Hill ----
+  - { id: beacon_hill, type: hills, shape: blob, at: beacon_windmill, r: 150, rough: 0.4, squash: 0.8, angle: 30, warp: 45, height: 30, label: Beacon Hill }
+  - { id: oxley_fields, type: field, shape: blob, at: [700, 470], r: 170, rough: 0.5, squash: 0.65, angle: 20, warp: 50 }
+  - { id: bridge_road_fields, type: field, shape: band, path: [[880, 620], [1000, 660], [1130, 705]], width: 110, warp: 30 }
+  - { id: oxley, type: town, shape: blob, at: oxley_green, r: 80, rough: 0.4, squash: 0.75, angle: 15, warp: 18, label: Oxley }
+  - { id: south_farm_fields, type: field, shape: blob, at: [1180, 250], r: 90, rough: 0.5, squash: 0.7, angle: -10, warp: 25 }
+  - { id: south_farm, type: town, shape: blob, at: [1200, 270], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: South Farm }
+  - { id: westmead_farm_fields, type: field, shape: blob, at: [170, 620], r: 90, rough: 0.5, squash: 0.7, angle: 70, warp: 25 }
+  - { id: westmead_farm, type: town, shape: blob, at: [175, 620], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: Westmead Farm }
+  - { id: bridgefoot, type: town, shape: band, path: [[1268, 800], [1300, 762], [1340, 725]], width: 65, rough: 0.3, warp: 10, label: Bridgefoot }
+  # ---- inside the bend: Greyfell, the keep, the Long Brae, the glen ----
+  - { id: greyfell, type: hills, shape: blob, at: [760, 1560], r: 340, rough: 0.4, squash: 0.85, angle: 10, warp: 90, warp_scale: 260, height: 75, label: Greyfell }
+  - { id: coldwell_knoll_n, type: hills, shape: blob, at: [1080, 1665], r: 90, rough: 0.4, squash: 0.7, angle: 10, warp: 20, height: 30 }
+  - { id: coldwell_knoll_s, type: hills, shape: blob, at: [1065, 1455], r: 90, rough: 0.4, squash: 0.7, angle: -10, warp: 20, height: 30 }
+  - { id: northwood, type: forest, shape: band, path: [[180, 1930], [500, 1905], [800, 1895], [1100, 1865], [1300, 1835], [1440, 1890]], width: 230, warp: 70, fragment: 0.3, fragment_scale: 140, label: Northwood }
+  - { id: barrow_glade, type: clearing, shape: blob, at: barrow_ghouls, r: 60, rough: 0.6, squash: 0.8, warp: 20 }
+  - { id: fellbeck_glen, type: forest, shape: band, path: [[650, 990], [640, 1150], [628, 1300], [628, 1470]], width: 150, warp: 35, fragment: 0.25, fragment_scale: 70, label: Fellbeck Glen }
+  - { id: long_brae, type: meadow, shape: poly, points: [[880, 1272], [1100, 1268], [1250, 1300], [1235, 1430], [1050, 1468], [900, 1462]], warp: 30, label: Long Brae }
+  - { id: fell_farm_fields, type: field, shape: blob, at: [1015, 1335], r: 90, rough: 0.5, squash: 0.7, angle: 15, warp: 25 }
+  - { id: fell_farm, type: town, shape: blob, at: [1030, 1350], r: 26, rough: 0.3, squash: 0.8, warp: 6, label: Fell Farm }
+  - { id: coldharbour_fields, type: field, shape: blob, at: [300, 1380], r: 110, rough: 0.5, squash: 0.7, angle: -20, warp: 30 }
+  - { id: coldharbour, type: town, shape: blob, at: [250, 1350], r: 45, rough: 0.3, squash: 0.8, warp: 10, label: Coldharbour }
+  - { id: keep_crest, type: plateau, shape: blob, at: keep_centre, r: 110, rough: 0.3, squash: 0.9, warp: 15, height: 12, edge: 45 }
+  - { id: greyfell_keep, type: ruins, shape: blob, at: keep_centre, r: 75, rough: 0.3, squash: 0.9, warp: 10, label: Greyfell Keep }
+  # rocky zones (terrain toolkit grammar: hills, height 0, label `Zone <Name>`)
+  - { id: zone_greyfell, type: hills, shape: poly, points: [[660, 1668], [940, 1668], [995, 1735], [860, 1760], [700, 1762]], rough: 0.2, height: 0, label: Zone Greyfell }
+  - { id: zone_fellside, type: hills, shape: poly, points: [[650, 1478], [688, 1470], [700, 1600], [668, 1660], [628, 1580]], rough: 0.2, height: 0, label: Zone Fellside }
+  - { id: zone_quarry, type: hills, shape: blob, at: bandit_quarry, r: 80, rough: 0.3, squash: 0.8, warp: 15, height: 0, label: Zone Quarry }
+  - { id: zone_coldwell_n, type: hills, shape: blob, at: [1085, 1670], r: 55, rough: 0.3, squash: 0.7, warp: 10, height: 0, label: Zone Coldwell }
+  - { id: zone_coldwell_s, type: hills, shape: blob, at: [1062, 1448], r: 50, rough: 0.3, squash: 0.7, warp: 10, height: 0, label: Zone Coldwell }
+  # the Fellbeck gorge reach (terrain toolkit grammar: region labelled `Gorge Reach`)
+  - { id: fellbeck_gorge, type: meadow, shape: poly, points: [[592, 1250], [660, 1250], [660, 1402], [592, 1402]], label: Gorge Reach }
+  # ---- Brackenwood (outside the bend, south-east) and its clearings ----
+  - { id: brackenwood, type: forest, shape: poly, points: [[1430, 40], [2400, 40], [2400, 1150], [2150, 1170], [1950, 1180], [1700, 1120], [1530, 1060], [1478, 900], [1470, 830], [1450, 640], [1400, 450], [1385, 250]], warp: 60, warp_scale: 220, fragment: 0.22, fragment_scale: 160, label: Brackenwood }
+  - { id: holtsteads, type: clearing, shape: blob, at: obj_holtsteads, r: 230, rough: 0.5, squash: 0.9, angle: 20, warp: 60, label: Holtsteads }
+  - { id: brackenbeck_glen, type: clearing, shape: band, path: [[1880, 960], [1865, 760], [1800, 440], [1820, 200], [1775, 20]], width: 60, warp: 20 }
+  - { id: wolf_glade, type: clearing, shape: blob, at: wolf_den, r: 80, rough: 0.5, squash: 0.8, warp: 20 }
+  - { id: charcoal_clearing, type: clearing, shape: blob, at: charcoal_camp, r: 55, rough: 0.5, squash: 0.8, warp: 15 }
+  - { id: holt_orchard_n, type: field, shape: blob, at: [1650, 640], r: 45, rough: 0.4, squash: 0.7, warp: 10, label: orchard }
+  - { id: holt_paddock_s, type: meadow, shape: blob, at: [1600, 380], r: 45, rough: 0.4, squash: 0.7, warp: 10, label: paddock }
+  - { id: holt_fields_e, type: field, shape: blob, at: [1750, 470], r: 45, rough: 0.4, squash: 0.7, angle: 60, warp: 10 }
+  - { id: holtstead_nw, type: town, shape: blob, at: [1590, 570], r: 26, rough: 0.3, squash: 0.8, warp: 6 }
+  - { id: holtstead_s, type: town, shape: blob, at: [1650, 390], r: 26, rough: 0.3, squash: 0.8, warp: 6 }
+  - { id: holtstead_e, type: town, shape: blob, at: [1770, 560], r: 26, rough: 0.3, squash: 0.8, warp: 6 }
+  - { id: holtstead_n, type: town, shape: blob, at: [1720, 650], r: 26, rough: 0.3, squash: 0.8, warp: 6 }
+  - { id: holtstead_w, type: town, shape: blob, at: [1560, 450], r: 26, rough: 0.3, squash: 0.8, warp: 6 }
+  - { id: downs_farm_fields, type: field, shape: blob, at: [2030, 1130], r: 80, rough: 0.5, squash: 0.7, angle: -15, warp: 25 }
+  - { id: downs_farm, type: town, shape: blob, at: [2010, 1110], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: Downs Farm }
+  - { id: wend_d_p0, seed: 3831168727, type: town, shape: poly, points: [[1162.64, 1166.15], [1155.64, 1163.7], [1132.15, 1173.34], [1109.95, 1184.26], [1074.74, 1158.15], [1075.14, 1127.24], [1096.81, 1115.47], [1113.92, 1107.31], [1129.65, 1098.08], [1132.9, 1088.45], [1201.87, 1081.39], [1207.73, 1097.58], [1217.39, 1129.56], [1198.61, 1154.97]], rough: 0, label: "Central Plaza" }
+  - { id: wend_d_p10_p0, seed: 726009538, type: town, shape: poly, points: [[1346.01, 1016.54], [1344.37, 1047.06], [1315.48, 1049.52], [1289.08, 1061.95], [1271.51, 1069.19], [1281.52, 1045.37], [1296.94, 1013.86], [1322.72, 1016.46]], rough: 0 }
+  - { id: wend_d_p10_p2, seed: 3227389989, type: town, shape: poly, points: [[1271.91, 1069.56], [1315.48, 1049.52], [1344.37, 1047.06], [1342.93, 1073.87], [1320.04, 1083.55], [1295.09, 1090.39]], rough: 0 }
+  - { id: wend_d_p11_w0c0, seed: 855447732, type: town, shape: poly, points: [[1168.74, 1204.82], [1134.23, 1209.99], [1110.92, 1216.44], [1109.95, 1184.26], [1132.15, 1173.34], [1155.64, 1163.7], [1162.64, 1166.15]], rough: 0 }
+  - { id: wend_d_p11_w1c0, seed: 2629597571, type: town, shape: poly, points: [[1180.43, 1235.87], [1168.74, 1204.82], [1134.23, 1209.99], [1110.92, 1216.44], [1112.08, 1238.91], [1145.55, 1256.63], [1148.38, 1256.75], [1151.34, 1255.55]], rough: 0, label: "Market Quarter" }
+  - { id: wend_d_p12_p1, seed: 2296331917, type: town, shape: poly, points: [[1074.34, 985.66], [1102.2, 1000.97], [1108.36, 989.62], [1154.28, 966.11], [1137.72, 943.5], [1079.55, 951.4], [1076.25, 953.15], [1075.28, 955.64]], rough: 0 }
+  - { id: wend_d_p12_p2, seed: 3912877184, type: town, shape: poly, points: [[1102.2, 1000.97], [1108.36, 989.62], [1154.28, 966.11], [1162.81, 979.76], [1155.54, 1002.37], [1130.35, 1017.57]], rough: 0 }
+  - { id: wend_d_p13_b0, seed: 3262775770, type: town, shape: poly, points: [[1347.71, 1076.87], [1342.53, 1116.38], [1335.6, 1143.41], [1327.04, 1142.78], [1292.56, 1137.43], [1288.43, 1131.46], [1292.96, 1106.71], [1295.09, 1090.39], [1320.04, 1083.55], [1342.93, 1073.87]], rough: 0 }
+  - { id: wend_d_p13_b1, seed: 1539120990, type: town, shape: poly, points: [[1346.21, 1086.76], [1342.53, 1116.38], [1335.6, 1143.41], [1358.35, 1143.98], [1385.88, 1105.24], [1386.52, 1102.81], [1384.52, 1099.98], [1347.71, 1076.87]], rough: 0 }
+  - { id: wend_d_p14_r1s0, seed: 1355147728, type: town, shape: poly, points: [[1112.08, 1238.91], [1111.96, 1230.85], [1091.3, 1212.23], [1088.15, 1215.39], [1084.61, 1217.3], [1076.24, 1218.1], [1072.38, 1216.8], [1069.66, 1214.76], [1065.93, 1208.36], [1053.19, 1215.21], [1062.25, 1255.35], [1064.21, 1257.85], [1066.69, 1257.72]], rough: 0 }
+  - { id: wend_d_p14_r1s2, seed: 3313310153, type: town, shape: poly, points: [[1074.74, 1158.15], [1109.95, 1184.26], [1110.17, 1205.15], [1111.96, 1230.85], [1091.3, 1212.23], [1088.15, 1215.39], [1084.61, 1217.3], [1076.24, 1218.1], [1072.38, 1216.8], [1069.66, 1214.76], [1065.93, 1208.36], [1053.19, 1215.21], [1047.3, 1189.09], [1054.2, 1181.75], [1068.03, 1164.32]], rough: 0 }
+  - { id: wend_d_p15_p0, seed: 3716593629, type: town, shape: poly, points: [[1141.36, 948.94], [1144.85, 953.53], [1163.75, 943.08], [1182.68, 935.08], [1185.32, 905.81], [1160.23, 892.64], [1158.65, 892.3], [1156.72, 893.25], [1137.72, 943.5]], rough: 0 }
+  - { id: wend_d_p15_p1, seed: 349964262, type: town, shape: poly, points: [[1214.31, 921.01], [1213.78, 939.42], [1211.87, 958.48], [1162.81, 979.76], [1154.28, 966.11], [1144.85, 953.53], [1163.75, 943.08], [1182.68, 935.08], [1185.32, 905.81]], rough: 0 }
+  - { id: wend_d_p16_p0, seed: 198429625, type: town, shape: poly, points: [[1285.57, 1167.31], [1331.63, 1177.61], [1339.42, 1204.15], [1310.36, 1213.9], [1281.48, 1188.91]], rough: 0 }
+  - { id: wend_d_p16_p1, seed: 1737094901, type: town, shape: poly, points: [[1358.35, 1143.98], [1327.04, 1142.78], [1292.56, 1137.43], [1285.57, 1167.31], [1331.63, 1177.61], [1339.42, 1204.15], [1367.79, 1194.63], [1370.19, 1192.42], [1370.33, 1189.85]], rough: 0 }
+  - { id: wend_d_p17_w0c0, seed: 2832380244, type: town, shape: poly, points: [[1004.98, 1170.63], [1027.51, 1146.97], [1064.98, 1115.9], [1045.33, 1095.46], [1006.15, 1111.27], [998.12, 1173.04], [998.67, 1176.49]], rough: 0 }
+  - { id: wend_d_p17_w1c0, seed: 257805296, type: town, shape: poly, points: [[1047.3, 1189.09], [1054.2, 1181.75], [1068.03, 1164.32], [1074.74, 1158.15], [1075.14, 1127.24], [1064.98, 1115.9], [1027.51, 1146.97], [998.67, 1176.49], [1001.17, 1178.38]], rough: 0 }
+  - { id: wend_d_p18_r1s1, seed: 3289620013, type: town, shape: poly, points: [[1238.78, 980.69], [1242.43, 961.57], [1249.43, 961.75], [1256.55, 958.77], [1259.61, 955.61], [1261.3, 951.55], [1261.47, 946.95], [1260.27, 942.38], [1275.46, 936.78], [1288, 951.78], [1280.21, 975.28], [1273.36, 990.18], [1251.13, 991.12]], rough: 0 }
+  - { id: wend_d_p18_r1s2, seed: 1491294320, type: town, shape: poly, points: [[1246.78, 902.48], [1244.32, 900.88], [1240.78, 901.57], [1214.31, 921.01], [1213.78, 939.42], [1211.87, 958.48], [1238.78, 980.69], [1242.43, 961.57], [1249.43, 961.75], [1256.55, 958.77], [1259.61, 955.61], [1261.3, 951.55], [1261.47, 946.95], [1260.27, 942.38], [1275.46, 936.78]], rough: 0 }
+  - { id: wend_d_p19_p0, seed: 4203444981, type: town, shape: poly, points: [[1267.41, 1263.64], [1266.47, 1238.73], [1266.93, 1230.23], [1238.27, 1204.48], [1231.24, 1218.02], [1224.5, 1246.15], [1233.23, 1262.97], [1235.68, 1265.14], [1238.29, 1265.6]], rough: 0 }
+  - { id: wend_d_p19_p2, seed: 2454132994, type: town, shape: poly, points: [[1310.36, 1213.9], [1281.48, 1188.91], [1241.57, 1197.68], [1238.27, 1204.48], [1266.93, 1230.23], [1266.47, 1238.73], [1267.41, 1263.64], [1302.12, 1261.3], [1305.59, 1259.61], [1306.73, 1256.9]], rough: 0 }
+  - { id: wend_d_p1_x0yn1, seed: 429528490, type: town, shape: poly, points: [[1208.4, 1039.45], [1214.52, 1064.52], [1201.87, 1081.39], [1132.9, 1088.45], [1127.58, 1076.57], [1139.47, 1068.48], [1197.93, 1031.94]], rough: 0 }
+  - { id: wend_d_p1_xn1yn1, seed: 4216395091, type: town, shape: poly, points: [[1161.03, 1006.15], [1197.93, 1031.94], [1152.77, 1059.86], [1127.58, 1076.57], [1118.44, 1056.09], [1130.35, 1017.57], [1155.54, 1002.37]], rough: 0, label: "Merchants' Row" }
+  - { id: wend_d_p20_core_w0c0, seed: 4097593443, type: town, shape: poly, points: [[1036.38, 1098.71], [1006.46, 1065.4], [989.15, 1044.63], [999.49, 1053.47], [1004.56, 1048.9], [1010.17, 1046.33], [1016.27, 1045.56], [1022.55, 1046.63], [1027.3, 1048.84], [1030.58, 1051.36], [1033.93, 1055.4], [1035.91, 1059.35], [1053.5, 1052.79], [1054.87, 1055.64], [1045.33, 1095.46]], rough: 0 }
+  - { id: wend_d_p20_core_w1c0, seed: 136751748, type: town, shape: poly, points: [[1006.15, 1111.27], [1036.38, 1098.71], [1006.46, 1065.4], [989.15, 1044.63], [972.1, 1072.44], [971.39, 1076.05], [972.63, 1078.44]], rough: 0 }
+  - { id: wend_d_p20_r1s1, seed: 4055695855, type: town, shape: poly, points: [[994.37, 1049.14], [999.49, 1053.47], [1003.69, 1049.49], [1009.19, 1046.64], [1015.23, 1045.56], [1020.48, 1046.06], [1025.48, 1047.83], [1029.8, 1050.67], [1033.33, 1054.52], [1035.91, 1059.35], [1053.5, 1052.79], [1049.85, 1045.32], [1041.32, 1023.38], [1009.24, 1017.09], [1006.59, 1017.68], [1004.56, 1019.5], [989.15, 1044.63]], rough: 0 }
+  - { id: wend_d_p21_w0c0, seed: 1644620771, type: town, shape: poly, points: [[1339.83, 932.13], [1311.6, 990.64], [1298.42, 1014.04], [1322.72, 1016.46], [1346.01, 1016.54], [1354.85, 1009.83], [1355.35, 1004.09], [1344.61, 927.97], [1343.17, 925.49]], rough: 0 }
+  - { id: wend_d_p21_w1c0, seed: 3801416610, type: town, shape: poly, points: [[1288, 951.78], [1280.21, 975.28], [1273.36, 990.18], [1296.94, 1013.86], [1298.42, 1014.04], [1311.6, 990.64], [1343.17, 925.49], [1340.52, 925.56]], rough: 0 }
+  - { id: wend_d_p2_b0, seed: 2994360978, type: town, shape: poly, points: [[1239.52, 1066.46], [1245.43, 1111.47], [1247, 1130.03], [1217.39, 1129.56], [1207.73, 1097.58], [1201.87, 1081.39], [1214.52, 1064.52]], rough: 0 }
+  - { id: wend_d_p2_b1, seed: 3098284620, type: town, shape: poly, points: [[1247, 1130.03], [1245.43, 1111.47], [1239.52, 1066.46], [1271.51, 1069.19], [1295.09, 1090.39], [1292.96, 1106.71], [1288.43, 1131.46]], rough: 0 }
+  - { id: wend_d_p4_w0c0, seed: 3313879137, type: town, shape: poly, points: [[1157.16, 997.38], [1185.32, 994.72], [1251.13, 991.12], [1208.4, 1039.45], [1155.54, 1002.37]], rough: 0 }
+  - { id: wend_d_p4_w1c0, seed: 860152465, type: town, shape: poly, points: [[1251.13, 991.12], [1185.32, 994.72], [1157.16, 997.38], [1162.81, 979.76], [1211.87, 958.48]], rough: 0 }
+  - { id: wend_d_p5_x0yn1, seed: 4037703875, type: town, shape: poly, points: [[1288.43, 1131.46], [1292.56, 1137.43], [1285.57, 1167.31], [1281.48, 1188.91], [1244.12, 1197.1], [1249.97, 1180.76], [1265.49, 1130.36]], rough: 0 }
+  - { id: wend_d_p5_xn1yn1, seed: 1171998299, type: town, shape: poly, points: [[1205.42, 1161.3], [1198.61, 1154.97], [1217.39, 1129.56], [1265.49, 1130.36], [1249.97, 1180.76], [1244.12, 1197.1], [1241.57, 1197.68]], rough: 0 }
+  - { id: wend_d_p6_p1, seed: 45212548, type: town, shape: poly, points: [[1054.87, 1055.64], [1105.76, 1055.91], [1087.26, 1095.79], [1088.56, 1119.91], [1075.14, 1127.24], [1045.33, 1095.46]], rough: 0, label: "Traders' Reach" }
+  - { id: wend_d_p6_p2, seed: 3020258216, type: town, shape: poly, points: [[1088.56, 1119.91], [1087.26, 1095.79], [1101.75, 1064.13], [1105.76, 1055.91], [1118.44, 1056.09], [1132.9, 1088.45], [1129.65, 1098.08], [1113.92, 1107.31]], rough: 0 }
+  - { id: wend_d_p7_core, seed: 614873508, type: town, shape: poly, points: [[1208.4, 1039.45], [1231.93, 1013.44], [1240.72, 1023.42], [1245.44, 1020.55], [1250.3, 1019.27], [1255.3, 1019.46], [1260.18, 1021.14], [1266.13, 1026], [1269.22, 1032.99], [1289.41, 1029.04], [1281.52, 1045.37], [1271.51, 1069.19], [1214.52, 1064.52]], rough: 0 }
+  - { id: wend_d_p7_r1s2, seed: 2366099977, type: town, shape: poly, points: [[1289.41, 1029.04], [1269.22, 1032.99], [1266.13, 1026], [1260.18, 1021.14], [1255.3, 1019.46], [1250.3, 1019.27], [1245.44, 1020.55], [1240.72, 1023.42], [1231.93, 1013.44], [1251.13, 991.12], [1273.36, 990.18], [1296.94, 1013.86]], rough: 0 }
+  - { id: wend_d_p8_x0yn1, seed: 2393898986, type: town, shape: poly, points: [[1198.61, 1154.97], [1216.22, 1171.54], [1241.57, 1197.68], [1240.86, 1199.19], [1208.8, 1195.04], [1191.51, 1193.97], [1166.25, 1190.78], [1162.64, 1166.15]], rough: 0 }
+  - { id: wend_d_p8_xn1yn1, seed: 339040937, type: town, shape: poly, points: [[1240.86, 1199.19], [1231.24, 1218.02], [1224.5, 1246.15], [1180.43, 1235.87], [1168.74, 1204.82], [1166.25, 1190.78], [1191.51, 1193.97], [1208.8, 1195.04]], rough: 0, label: "Guildhall Quarter" }
+  - { id: wend_d_p9_w0c0, seed: 623950556, type: town, shape: poly, points: [[1089.52, 1056.09], [1079.98, 1020.19], [1074.34, 985.66], [1116.57, 1008.95], [1130.35, 1017.57], [1118.44, 1056.09]], rough: 0 }
+  - { id: wend_d_p9_w1c0, seed: 4273242124, type: town, shape: poly, points: [[1074.34, 985.66], [1079.98, 1020.19], [1089.52, 1056.09], [1054.87, 1055.64], [1049.85, 1045.32], [1041.32, 1023.38]], rough: 0 }
+
+lines:
+  - { id: wend, type: river, path: [[1530, 2000], heron_ford_at, [1468, 1770], [1492, 1660], highbridge_at, [1482, 1470], [1458, 1380], [1470, 1290], [1452, 1200], mill_bridge_at, [1432, 1000], [1410, 912], [1345, 862], town_bridge_at, [1100, 853], oxford_ford_at, [820, 872], [700, 898], [600, 918], coldbridge_at, [300, 942], westford_at, [0, 988]], width: 26, meander: 10, meander_scale: 220, width_var: 0.25, label: Wend }
+  - { id: fellbeck, type: river, path: [[605, 1705], [608, 1600], fellbeck_upper_ford_at, [627, 1400], [623, 1325], [626, 1250], [640, 1160], fellbeck_lower_ford_at, [665, 990], [690, 900]], width: 7, meander: 6, meander_scale: 120, width_var: 0.2, join: wend, label: Fellbeck }
+  - { id: brackenbeck, type: river, path: [[1880, 980], beck_bridge_at, [1830, 600], brackenbeck_ford_at, [1822, 200], [1770, 0]], width: 6, meander: 8, meander_scale: 140, width_var: 0.2, label: Brackenbeck }
+  # cliffs: the keep's north and west faces, the Fellbeck gorge walls
+  - { id: keep_cliff_n, type: cliff, path: [[688, 1598], [738, 1650], keep_n_breach, [862, 1652], [910, 1612]], width: 8 }
+  - { id: keep_cliff_w, type: cliff, path: [[688, 1598], keep_w_postern, [686, 1468]], width: 8 }
+  - { id: gorge_wall_w, type: cliff, path: [[604, 1396], [601, 1325], [605, 1258]], width: 6 }
+  - { id: gorge_wall_e, type: cliff, path: [[648, 1396], [646, 1325], [649, 1258]], width: 6 }
+  # roads
+  - { id: bridge_road, type: road, path: [base_A, [560, 420], oxley_green, [930, 600], [1120, 680], bridgefoot_cross, town_bridge_at, wendholm_gate_s], width: 9, wobble: 40, wobble_scale: 400, label: Bridge Road }
+  - { id: high_road, type: road, path: [base_B, [1990, 1640], windle_square, windle_fork, [1580, 1505], highbridge_at, [1330, 1578], coldwell_pass, keep_e_gate], width: 10, wobble: 40, wobble_scale: 400, label: High Road }
+  - { id: mill_road, type: road, path: [windle_fork, [1640, 1320], [1575, 1220], mill_east, mill_bridge_at, wendholm_gate_e], width: 8, wobble: 30, wobble_scale: 300, label: Mill Road }
+  - { id: holt_road, type: road, path: [bridgefoot_cross, [1430, 700], [1560, 610], obj_holtsteads, [1760, 640], beck_bridge_at, [1930, 900], downs_farm_lane, [2120, 1280], [2150, 1500], base_B], width: 7, wobble: 40, wobble_scale: 400, label: Holt Road }
+  - { id: brae_track, type: road, path: [wendholm_gate_n, fell_farm_lane, [900, 1395], keep_s_gate], width: 6, wobble: 20, wobble_scale: 250, label: Brae Track }
+  # trails
+  - { id: oxford_trail, type: trail, path: [oxley_green, [840, 700], oxford_ford_at, [940, 960], wendholm_gate_w], width: 4, wobble: 15, wobble_scale: 250 }
+  - { id: coldbridge_lane, type: road, path: [base_A, [380, 600], [450, 780], coldbridge_at, westmead_fork], width: 6, wobble: 25, wobble_scale: 300, label: Coldbridge Lane }
+  - { id: glen_trail, type: trail, path: [westmead_fork, [560, 1250], [572, 1380], fellbeck_upper_ford_at, keep_w_postern], width: 4, wobble: 15, wobble_scale: 200 }
+  - { id: lateral_trail, type: trail, path: [wendholm_gate_w, [860, 1075], fellbeck_lower_ford_at, westmead_fork, [400, 1230], coldharbour_lane], width: 4, wobble: 20, wobble_scale: 250 }
+  - { id: west_trail, type: trail, path: [westmead_farm_lane, [120, 800], westford_at, [170, 1150], coldharbour_lane, [330, 1560], crest_west], width: 4, wobble: 25, wobble_scale: 300 }
+  - { id: crest_path, type: trail, path: [crest_west, [590, 1805], barrow_ghouls, [960, 1795], [1120, 1810], [1320, 1850], heron_ford_at, heron_farm_lane, [1880, 1790], base_B], width: 4, wobble: 25, wobble_scale: 300 }
+  - { id: breach_path, type: trail, path: [keep_n_breach, [785, 1745], barrow_ghouls], width: 4 }
+  - { id: south_track, type: trail, path: [base_A, [700, 280], south_farm_lane, [1450, 290], holt_s_lane, brackenbeck_ford_at, wolf_den, [2250, 560], [2300, 850], downs_farm_lane], width: 4, wobble: 25, wobble_scale: 300 }
+  - { id: holt_south_lane, type: trail, path: [holt_s_lane, obj_holtsteads], width: 4 }
+  - { id: holt_east_lane, type: trail, path: [obj_holtsteads, [1745, 455], brackenbeck_ford_at], width: 4 }
+  - { id: bank_trail, type: trail, path: [bridgefoot_cross, [1420, 830], [1480, 950], [1498, 1050], mill_east], width: 4, wobble: 10, wobble_scale: 200 }
+  - { id: charcoal_trail, type: trail, path: [wolf_den, [2100, 600], charcoal_camp, downs_farm_lane], width: 4, wobble: 20, wobble_scale: 250 }
+  - { id: wend_artery_0, seed: 105440044, type: road, path: [wend_gate_0, wend_j_p13p16, [1327.04, 1142.78], wend_j_p5p13p16, wend_j_p2p5p13, wend_j_artery_0_p5_u0_0, wend_j_artery_0_p2_sr_0, wend_j_p0p2p5, wend_plaza], width: 14, smooth: true }
+  - { id: wend_artery_1, seed: 557895840, type: road, path: [wend_gate_1, wend_j_p11p14, wend_j_p0p11p14, [1119.03, 1168.57], wend_plaza], width: 14, smooth: true }
+  - { id: wend_artery_10, seed: 3326217129, type: road, path: [wend_j_p9p12, wend_j_p9p20], width: 10, smooth: true }
+  - { id: wend_artery_11, seed: 517032678, type: road, path: [wend_j_p12, wend_j_p9p12], width: 10, smooth: true }
+  - { id: wend_artery_12, seed: 1251130621, type: road, path: [wend_j_p5p16p19, wend_j_p5p13p16], width: 10, smooth: true }
+  - { id: wend_artery_13, seed: 210233346, type: road, path: [wend_j_p16p19, wend_j_p5p16p19], width: 10, smooth: true }
+  - { id: wend_artery_14, seed: 3013699922, type: road, path: [wend_j_p7p18p21, wend_j_p4p7p18], width: 10, smooth: true }
+  - { id: wend_artery_15, seed: 462873599, type: road, path: [wend_j_p7p10p21, wend_j_p7p18p21], width: 10, smooth: true }
+  - { id: wend_artery_2, seed: 3562124534, type: road, path: [wend_gate_2, wend_j_p17p20, wend_j_artery_2_p20_core_w0_0, wend_j_p6p17p20, wend_j_p0p6p17, wend_plaza], width: 14, smooth: true }
+  - { id: wend_artery_3, seed: 3419717008, type: road, path: [wend_gate_3, wend_j_p4p15p18, wend_j_p4p7p18, wend_j_artery_3_p7_spoke2_0, wend_j_p1p4p7, wend_j_p1p2p7, wend_j_p0p1p2, wend_plaza], width: 14, smooth: true }
+  - { id: wend_artery_4, seed: 2199820664, type: road, path: [wend_j_p0p5p8, wend_plaza], width: 10, smooth: true }
+  - { id: wend_artery_5, seed: 367574974, type: road, path: [wend_j_p0p8p11, wend_plaza], width: 10, smooth: true }
+  - { id: wend_artery_6, seed: 2401256051, type: road, path: [wend_j_p6p9p20, wend_j_p6p17p20], width: 10, smooth: true }
+  - { id: wend_artery_7, seed: 333331018, type: road, path: [wend_j_p9p20, wend_j_artery_7_p20_spoke2_0, wend_j_p6p9p20], width: 10, smooth: true }
+  - { id: wend_artery_8, seed: 3413168778, type: road, path: [wend_j_p2p10p13, wend_j_p2p5p13], width: 10, smooth: true }
+  - { id: wend_artery_9, seed: 2112085595, type: road, path: [wend_j_p2p7p10, wend_j_p2p10p13], width: 10, smooth: true }
+  - { id: wend_bs_p0_x_p1, seed: 2418597422, type: road, path: [wend_j_p0p1p2, wend_j_bs_p0_x_p1_bs_p0_x_p6], width: 5, smooth: true }
+  - { id: wend_bs_p0_x_p11, seed: 889904080, type: road, path: [wend_j_p0p11p14, [1132.15, 1173.34], [1155.64, 1163.7], wend_j_p0p8p11], width: 5, smooth: true }
+  - { id: wend_bs_p0_x_p14, seed: 2451958747, type: road, path: [wend_j_bs_p0_x_p14_bs_p0_x_p17, wend_j_p0p11p14], width: 5, smooth: true }
+  - { id: wend_bs_p0_x_p17, seed: 3938271134, type: road, path: [wend_j_p0p6p17, wend_j_bs_p0_x_p14_bs_p0_x_p17], width: 5, smooth: true }
+  - { id: wend_bs_p0_x_p2, seed: 1503189020, type: road, path: [wend_j_p0p2p5, wend_j_p0p1p2], width: 5, smooth: true }
+  - { id: wend_bs_p0_x_p5, seed: 2258702066, type: road, path: [wend_j_p0p5p8, wend_j_p0p2p5], width: 5, smooth: true }
+  - { id: wend_bs_p0_x_p6, seed: 1760160554, type: road, path: [wend_j_bs_p0_x_p1_bs_p0_x_p6, [1129.65, 1098.08], wend_j_bs_p0_x_p6_p6_b1, wend_j_p0p6p17], width: 5, smooth: true }
+  - { id: wend_bs_p0_x_p8, seed: 3162035571, type: road, path: [wend_j_p0p8p11, wend_j_p0p5p8], width: 5, smooth: true }
+  - { id: wend_bs_p10_x_p13, seed: 1553210935, type: road, path: [[1342.93, 1073.87], [1320.04, 1083.55], wend_j_p2p10p13], width: 5, smooth: true }
+  - { id: wend_bs_p10_x_p21, seed: 2419505725, type: road, path: [wend_j_p7p10p21, [1322.72, 1016.46], [1346.01, 1016.54]], width: 5, smooth: true }
+  - { id: wend_bs_p10_x_p7, seed: 4045899124, type: road, path: [wend_j_p2p7p10, wend_j_bs_p10_x_p7_p7_spoke0_0, wend_j_p7p10p21], width: 5, smooth: true }
+  - { id: wend_bs_p11_x_p8, seed: 3451075114, type: road, path: [wend_j_p0p8p11, wend_j_bs_p11_x_p8_p8_u0_0, [1168.74, 1204.82], [1180.43, 1235.87]], width: 5, smooth: true }
+  - { id: wend_bs_p12_x_p15, seed: 1294880723, type: road, path: [[1137.72, 943.5], wend_j_bs_p12_x_p15_p12_b2, wend_j_bs_p12_x_p15_bs_p12_x_p4], width: 5, smooth: true }
+  - { id: wend_bs_p12_x_p4, seed: 4103605147, type: road, path: [wend_j_bs_p12_x_p15_bs_p12_x_p4, wend_j_bs_p12_x_p4_bs_p1_x_p12], width: 5, smooth: true }
+  - { id: wend_bs_p12_x_p9, seed: 2540057811, type: road, path: [wend_j_bs_p12_x_p9_bs_p1_x_p12, wend_j_bs_p12_x_p9_p12_b0, wend_j_p9p12], width: 5, smooth: true }
+  - { id: wend_bs_p14_x_p17, seed: 3577777819, type: road, path: [[1047.3, 1189.09], [1068.03, 1164.32], wend_j_bs_p0_x_p14_bs_p0_x_p17], width: 5, smooth: true }
+  - { id: wend_bs_p15_x_p4, seed: 1164743963, type: road, path: [wend_j_p4p15p18, wend_j_bs_p12_x_p15_bs_p12_x_p4], width: 5, smooth: true }
+  - { id: wend_bs_p18_x_p21, seed: 2671072811, type: road, path: [[1288, 951.78], [1280.21, 975.28], wend_j_p7p18p21], width: 5, smooth: true }
+  - { id: wend_bs_p19_x_p5, seed: 286396920, type: road, path: [wend_j_bs_p19_x_p5_bs_p19_x_p8, wend_j_bs_p19_x_p5_p5_u0_0, wend_j_p5p16p19], width: 5, smooth: true }
+  - { id: wend_bs_p19_x_p8, seed: 340278089, type: road, path: [[1224.5, 1246.15], [1231.24, 1218.02], wend_j_bs_p19_x_p8_p8_u0_0, wend_j_bs_p19_x_p5_bs_p19_x_p8], width: 5, smooth: true }
+  - { id: wend_bs_p1_x_p12, seed: 215353743, type: road, path: [wend_j_bs_p12_x_p9_bs_p1_x_p12, wend_j_bs_p12_x_p4_bs_p1_x_p12], width: 5, smooth: true }
+  - { id: wend_bs_p1_x_p4, seed: 799320170, type: road, path: [wend_j_bs_p12_x_p4_bs_p1_x_p12, wend_j_bs_p1_x_p4_p1_u0_0, wend_j_p1p4p7], width: 5, smooth: true }
+  - { id: wend_bs_p1_x_p6, seed: 1501086959, type: road, path: [wend_j_bs_p0_x_p1_bs_p0_x_p6, wend_j_bs_p1_x_p6_p1_u0_0, wend_j_bs_p1_x_p6_bs_p1_x_p9], width: 5, smooth: true }
+  - { id: wend_bs_p1_x_p9, seed: 3349280784, type: road, path: [wend_j_bs_p1_x_p6_bs_p1_x_p9, wend_j_bs_p12_x_p9_bs_p1_x_p12], width: 5, smooth: true }
+  - { id: wend_bs_p2_x_p7, seed: 1407399606, type: road, path: [wend_j_p1p2p7, wend_j_bs_p2_x_p7_p2_sr_0, wend_j_p2p7p10], width: 5, smooth: true }
+  - { id: wend_bs_p5_x_p8, seed: 3731428376, type: road, path: [wend_j_bs_p19_x_p5_bs_p19_x_p8, wend_j_p0p5p8], width: 5, smooth: true }
+  - { id: wend_bs_p6_x_p9, seed: 3660821776, type: road, path: [wend_j_p6p9p20, wend_j_bs_p6_x_p9_p6_b2, wend_j_bs_p1_x_p6_bs_p1_x_p9], width: 5, smooth: true }
+  - { id: wend_sr_p11_w0_0, seed: 507334066, type: road, path: [[1110.92, 1216.44], [1134.23, 1209.99], [1168.74, 1204.82]], width: 5, smooth: true }
+  - { id: wend_sr_p12_b0, seed: 3932584044, type: road, path: [wend_j_bs_p12_x_p9_p12_b0, wend_j_p12_b0_p12_b2], width: 10, smooth: true }
+  - { id: wend_sr_p12_b2, seed: 479804304, type: road, path: [wend_j_p12_b0_p12_b2, wend_j_bs_p12_x_p15_p12_b2], width: 10, smooth: true }
+  - { id: wend_sr_p1_u0_0, seed: 3924445549, type: road, path: [wend_j_bs_p1_x_p4_p1_u0_0, wend_j_bs_p1_x_p6_p1_u0_0], width: 10, smooth: true }
+  - { id: wend_sr_p20_core_w0_0, seed: 1698307287, type: road, path: [wend_j_p20_core_w0_0_p20_spoke1_0, wend_j_artery_2_p20_core_w0_0], width: 5, smooth: true }
+  - { id: wend_sr_p20_ring1_0, seed: 663213605, type: road, path: [wend_j_p20_ring1_0_p20_spoke2_0, [1029.8, 1050.67], [1019.42, 1045.85], [1008.23, 1046.99], wend_j_p20_ring1_0_p20_spoke1_0], width: 5, smooth: true }
+  - { id: wend_sr_p20_spoke1_0, seed: 3498278272, type: road, path: [wend_j_p20_ring1_0_p20_spoke1_0, wend_j_p20_core_w0_0_p20_spoke1_0], width: 10, smooth: true }
+  - { id: wend_sr_p20_spoke2_0, seed: 1924810289, type: road, path: [wend_j_p20_ring1_0_p20_spoke2_0, wend_j_artery_7_p20_spoke2_0], width: 10, smooth: true }
+  - { id: wend_sr_p2_sr_0, seed: 3769757103, type: road, path: [wend_j_bs_p2_x_p7_p2_sr_0, wend_j_artery_0_p2_sr_0], width: 10, smooth: true }
+  - { id: wend_sr_p4_w0_0, seed: 2000888208, type: road, path: [[1251.13, 991.12], [1157.16, 997.38]], width: 5, smooth: true }
+  - { id: wend_sr_p5_u0_0, seed: 85768887, type: road, path: [wend_j_artery_0_p5_u0_0, wend_j_bs_p19_x_p5_p5_u0_0], width: 10, smooth: true }
+  - { id: wend_sr_p6_b1, seed: 1552873256, type: road, path: [wend_j_bs_p0_x_p6_p6_b1, wend_j_p6_b1_p6_b2], width: 10, smooth: true }
+  - { id: wend_sr_p6_b2, seed: 1874240131, type: road, path: [wend_j_bs_p6_x_p9_p6_b2, wend_j_p6_b1_p6_b2], width: 10, smooth: true }
+  - { id: wend_sr_p7_ring1_0, seed: 4041959805, type: road, path: [[1269.22, 1032.99], [1257.79, 1020.12], [1240.72, 1023.42]], width: 5, smooth: true }
+  - { id: wend_sr_p7_spoke0_0, seed: 1520273418, type: road, path: [[1269.22, 1032.99], wend_j_bs_p10_x_p7_p7_spoke0_0], width: 10, smooth: true }
+  - { id: wend_sr_p7_spoke2_0, seed: 864676854, type: road, path: [[1240.72, 1023.42], wend_j_artery_3_p7_spoke2_0], width: 10, smooth: true }
+  - { id: wend_sr_p8_u0_0, seed: 1618554020, type: road, path: [wend_j_bs_p11_x_p8_p8_u0_0, wend_j_bs_p19_x_p8_p8_u0_0], width: 10, smooth: true }
+  - { id: wend_sr_p9_w0_0, seed: 2436202510, type: road, path: [[1074.34, 985.66], [1089.52, 1056.09]], width: 5, smooth: true }
+  - { id: wend_wall_outer, seed: 3015601859, type: wall, path: [[1137.72, 943.5], [1140.96, 934.75], [1144.2, 926.01], [1147.43, 917.26], [1150.67, 908.52], [1153.91, 899.77], [1157.15, 891.03], [1164.19, 894.72], [1171.24, 898.42], [1178.28, 902.12], [1185.32, 905.81], [1192.57, 909.61], [1199.82, 913.41], [1207.06, 917.21], [1214.31, 921.01], [1221.74, 915.56], [1229.17, 910.1], [1236.6, 904.64], [1244.03, 899.19], [1250.32, 906.71], [1256.6, 914.23], [1262.89, 921.74], [1269.17, 929.26], [1275.46, 936.78], [1281.73, 944.28], [1288, 951.78], [1296, 947.78], [1304.01, 943.79], [1312.01, 939.79], [1320.01, 935.8], [1328.01, 931.8], [1336.02, 927.81], [1344.02, 923.81], [1345.36, 933.32], [1346.7, 942.84], [1348.05, 952.35], [1349.39, 961.87], [1350.73, 971.38], [1352.07, 980.9], [1353.42, 990.41], [1354.76, 999.93], [1356.1, 1009.44], [1351.05, 1012.99], [1346.01, 1016.54], [1345.6, 1024.17], [1345.19, 1031.8], [1344.78, 1039.43], [1344.37, 1047.06], [1343.89, 1056], [1343.41, 1064.93], [1342.93, 1073.87], [1347.71, 1076.87], [1355.78, 1081.94], [1363.85, 1087], [1371.91, 1092.07], [1379.98, 1097.13], [1388.05, 1102.2], [1383.1, 1109.16], [1378.15, 1116.13], [1373.2, 1123.09], [1368.25, 1130.05], [1363.3, 1137.02], [1358.35, 1143.98], [1360.5, 1152.23], [1362.66, 1160.47], [1364.81, 1168.72], [1366.96, 1176.97], [1369.12, 1185.21], [1371.27, 1193.46], [1363.31, 1196.13], [1355.35, 1198.81], [1347.38, 1201.48], [1339.42, 1204.15], [1332.15, 1206.59], [1324.89, 1209.03], [1317.62, 1211.46], [1310.36, 1213.9], [1309.56, 1223.32], [1308.77, 1232.75], [1307.97, 1242.17], [1307.18, 1251.6], [1306.38, 1261.02], [1296.64, 1261.67], [1286.89, 1262.33], [1277.15, 1262.99], [1267.41, 1263.64], [1259.24, 1264.19], [1251.07, 1264.74], [1242.89, 1265.29], [1234.72, 1265.84], [1231.31, 1259.28], [1227.91, 1252.71], [1224.5, 1246.15], [1216.92, 1244.38], [1209.34, 1242.61], [1202.54, 1241.03], [1195.75, 1239.44], [1188.95, 1237.86], [1180.43, 1235.87], [1172.27, 1241.39], [1164.1, 1246.92], [1155.93, 1252.44], [1147.77, 1257.97], [1140.63, 1254.16], [1133.49, 1250.35], [1126.36, 1246.53], [1119.22, 1242.72], [1112.08, 1238.91], [1103.92, 1242.29], [1095.76, 1245.67], [1087.6, 1249.06], [1079.44, 1252.44], [1071.28, 1255.82], [1063.12, 1259.2], [1061.13, 1250.4], [1059.15, 1241.6], [1057.16, 1232.81], [1055.18, 1224.01], [1053.19, 1215.21], [1051.23, 1206.5], [1049.26, 1197.8], [1047.3, 1189.09], [1039.01, 1187.16], [1030.71, 1185.24], [1022.42, 1183.32], [1014.13, 1181.39], [1005.83, 1179.46], [997.54, 1177.54], [998.77, 1168.07], [1000, 1158.61], [1001.23, 1149.14], [1002.46, 1139.67], [1003.69, 1130.2], [1004.92, 1120.74], [1006.15, 1111.27], [1000.12, 1105.37], [994.1, 1099.47], [988.08, 1093.57], [982.05, 1087.66], [976.02, 1081.76], [970, 1075.86], [974.79, 1068.05], [979.58, 1060.24], [984.36, 1052.44], [989.15, 1044.63], [993.48, 1037.58], [997.8, 1030.52], [1002.12, 1023.47], [1006.45, 1016.41], [1015.17, 1018.15], [1023.88, 1019.89], [1032.6, 1021.64], [1041.32, 1023.38], [1046.82, 1017.09], [1052.33, 1010.81], [1057.83, 1004.52], [1063.33, 998.23], [1068.84, 991.95], [1074.34, 985.66], [1074.61, 977.24], [1074.87, 968.81], [1075.13, 960.38], [1075.4, 951.96], [1084.89, 950.67], [1094.37, 949.39], [1103.86, 948.1], [1112.32, 946.95], [1120.79, 945.8], [1129.26, 944.65], [1137.72, 943.5]], width: 8 }
+
+crossings:
+  # the Wend's seven crossings
+  - { id: heron_ford, type: ford, at: heron_ford_at, r: 40 }
+  - { id: highbridge, type: bridge, at: highbridge_at, r: 30 }
+  - { id: mill_bridge, type: bridge, at: mill_bridge_at, r: 30 }
+  - { id: town_bridge, type: bridge, at: town_bridge_at, r: 30 }
+  - { id: oxford_ford, type: ford, at: oxford_ford_at, r: 40 }
+  - { id: coldbridge, type: bridge, at: coldbridge_at, r: 30 }
+  - { id: westford, type: ford, at: westford_at, r: 40 }
+  # creek crossings
+  - { id: fellbeck_lower_ford, type: ford, at: fellbeck_lower_ford_at, r: 22 }
+  - { id: fellbeck_upper_ford, type: ford, at: fellbeck_upper_ford_at, r: 22 }
+  - { id: beck_bridge, type: bridge, at: beck_bridge_at, r: 20 }
+  - { id: brackenbeck_ford, type: ford, at: brackenbeck_ford_at, r: 22 }
+  # the keep's cliff openings
+  - { id: keep_n_breach_ramp, type: ramp, at: keep_n_breach, r: 18 }
+  - { id: keep_w_postern_ramp, type: ramp, at: keep_w_postern, r: 12 }
+  - { id: wend_gate_0_x, type: gate, at: wend_gate_0 }
+  - { id: wend_gate_1_x, type: gate, at: wend_gate_1 }
+  - { id: wend_gate_2_x, type: gate, at: wend_gate_2 }
+  - { id: wend_gate_3_x, type: gate, at: wend_gate_3 }
+
+pois:
+  # main objectives
+  - { id: obj_wendholm, type: capture, at: [1146, 1131], label: Wendholm }
+  - { id: obj_greyfell, type: capture, at: [772, 1536], label: Greyfell Keep }
+  - { id: obj_holtsteads, type: capture, at: [1680, 500], label: Holtsteads }
+  # neutral camps and treasure
+  - { id: bandit_quarry, type: neutral_camp, at: [548, 1762], tier: 2, label: Bandit Quarry }
+  - { id: barrow_ghouls, type: neutral_camp, at: [760, 1845], tier: 2, label: Barrow Ghouls }
+  - { id: barrow_hoard, type: treasure, at: [778, 1860], label: Barrow Hoard }
+  - { id: wolf_den, type: neutral_camp, at: [1960, 290], tier: 1, label: Wolf Den }
+  # team depots
+  - { id: supply_a, type: supply, at: [480, 300], team: A }
+  - { id: supply_b, type: supply, at: [2200, 1620], team: B }
+  # raid targets, keep-site candidates and landmarks
+  - { id: tithe_barn, type: landmark, at: [775, 548], label: Tithe Barn }
+  - { id: coaching_inn, type: landmark, at: [1815, 1500], label: Coaching Inn }
+  - { id: beacon_windmill, type: landmark, at: [1050, 470], label: Beacon Windmill }
+  - { id: cairns, type: landmark, at: [1720, 1262], label: Cairns }
+  - { id: bridgefoot_head, type: landmark, at: [1335, 715], label: Bridgefoot }
+  - { id: westmead_fork, type: landmark, at: [540, 1100], label: Westmead Fork }
+  - { id: toll_house, type: landmark, at: [1505, 1585], label: Toll House }
+  - { id: hollow_stones, type: landmark, at: [2280, 1150], label: Hollow Stones }
+  - { id: watermill, type: landmark, at: [1885, 772], label: Watermill }
+  - { id: charcoal_camp, type: landmark, at: [2050, 900], label: Charcoal Burners }
+  - { id: oxley_green, type: landmark, at: [750, 520], label: Oxley Green }
+  # quarry cut overrides (terrain toolkit grammar)
+  - { id: quarry_cut_1, type: landmark, at: [530, 1782], r: 14, label: "cut,Quarry" }
+  - { id: quarry_cut_2, type: landmark, at: [570, 1745], r: 12, label: "cut,Quarry" }
+  - { id: wend_plaza, type: landmark, at: [1145.78, 1131.26], r: 30.51, label: "Central Plaza" }
+
+analysis:
+  balance_tolerance: 0.2
+
+output:
+  grid_step: 200
