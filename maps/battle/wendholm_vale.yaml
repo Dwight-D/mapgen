@@ -151,8 +151,8 @@ regions:
   - { id: harrow_swells, type: hills, shape: poly, points: [[1545, 1150], [2400, 1140], [2400, 2000], [1565, 2000], [1525, 1700]], warp: 80, warp_scale: 300, height: 34 }
   - { id: harrow_downs, type: meadow, shape: poly, points: [[1545, 1150], [2400, 1140], [2400, 2000], [1565, 2000], [1525, 1700]], warp: 80, warp_scale: 300, label: Harrow Downs }
   - { id: highmoor, type: plateau, shape: blob, at: base_B, r: 160, rough: 0.5, squash: 0.8, angle: 25, warp: 50, height: 10, edge: 70 }
-  - { id: cairn_ridge, type: hills, shape: band, path: [[1600, 1180], [1700, 1250], [1820, 1330]], width: 130, warp: 30, height: 25, label: Cairn Ridge }
-  - { id: zone_cairn, type: hills, shape: band, path: [[1640, 1205], [1710, 1255], [1790, 1310]], width: 40, warp: 10, height: 0, label: Zone Cairn }
+  - { id: cairn_ridge, type: hills, shape: band, path: [[1600, 1180], [1700, 1250], [1820, 1330]], width: 100, warp: 25, height: 42, label: Cairn Ridge }
+  - { id: zone_cairn, type: hills, shape: poly, points: [[1647, 1180], [1812, 1293], [1845, 1245], [1680, 1132]], rough: 0.15, height: 0, label: Zone Cairn }   # ridge's SW flank; Facing 225
   - { id: windle_fields, type: field, shape: poly, points: [[1650, 1395], [1990, 1410], [2010, 1565], [1700, 1560]], warp: 35, rough: 0.2 }
   - { id: windle, type: town, shape: band, path: [[1735, 1450], [1800, 1482], [1868, 1522]], width: 70, rough: 0.3, warp: 12, label: Windle }
   - { id: heron_farm_fields, type: field, shape: blob, at: [1690, 1820], r: 85, rough: 0.5, squash: 0.7, angle: 15, warp: 25 }
@@ -168,9 +168,9 @@ regions:
   - { id: westmead_farm, type: town, shape: blob, at: [175, 620], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: Westmead Farm }
   - { id: bridgefoot, type: town, shape: band, path: [[1268, 800], [1300, 762], [1340, 725]], width: 65, rough: 0.3, warp: 10, label: Bridgefoot }
   # ---- inside the bend: Greyfell, the keep, the Long Brae, the glen ----
-  - { id: greyfell, type: hills, shape: blob, at: [760, 1560], r: 340, rough: 0.4, squash: 0.85, angle: 10, warp: 90, warp_scale: 260, height: 75, label: Greyfell }
-  - { id: coldwell_knoll_n, type: hills, shape: blob, at: [1080, 1665], r: 90, rough: 0.4, squash: 0.7, angle: 10, warp: 20, height: 30 }
-  - { id: coldwell_knoll_s, type: hills, shape: blob, at: [1065, 1455], r: 90, rough: 0.4, squash: 0.7, angle: -10, warp: 20, height: 30 }
+  - { id: greyfell, type: hills, shape: blob, at: [760, 1560], r: 340, rough: 0.4, squash: 0.85, angle: 10, warp: 90, warp_scale: 260, height: 90, label: Greyfell }
+  - { id: coldwell_knoll_n, type: plateau, shape: blob, at: [1080, 1695], r: 85, rough: 0.4, squash: 0.8, angle: 10, warp: 20, height: 22, edge: 22 }
+  - { id: coldwell_knoll_s, type: plateau, shape: blob, at: [1075, 1405], r: 85, rough: 0.4, squash: 0.8, angle: -10, warp: 20, height: 22, edge: 22 }
   - { id: northwood, type: forest, shape: band, path: [[180, 1930], [500, 1905], [800, 1895], [1100, 1865], [1300, 1835], [1440, 1890]], width: 230, warp: 70, fragment: 0.3, fragment_scale: 140, label: Northwood }
   - { id: barrow_glade, type: clearing, shape: blob, at: barrow_ghouls, r: 60, rough: 0.6, squash: 0.8, warp: 20 }
   - { id: fellbeck_glen, type: forest, shape: band, path: [[650, 990], [640, 1150], [628, 1300], [628, 1470]], width: 150, warp: 35, fragment: 0.25, fragment_scale: 70, label: Fellbeck Glen }
@@ -182,13 +182,13 @@ regions:
   - { id: keep_crest, type: plateau, shape: blob, at: keep_centre, r: 110, rough: 0.3, squash: 0.9, warp: 15, height: 12, edge: 45 }
   - { id: greyfell_keep, type: ruins, shape: blob, at: keep_centre, r: 75, rough: 0.3, squash: 0.9, warp: 10, label: Greyfell Keep }
   # rocky zones (terrain toolkit grammar: hills, height 0, label `Zone <Name>`)
-  - { id: zone_greyfell, type: hills, shape: poly, points: [[660, 1668], [940, 1668], [995, 1735], [860, 1760], [700, 1762]], rough: 0.2, height: 0, label: Zone Greyfell }
-  - { id: zone_fellside, type: hills, shape: poly, points: [[650, 1478], [688, 1470], [700, 1600], [668, 1660], [628, 1580]], rough: 0.2, height: 0, label: Zone Fellside }
-  - { id: zone_quarry, type: hills, shape: blob, at: bandit_quarry, r: 80, rough: 0.3, squash: 0.8, warp: 15, height: 0, label: Zone Quarry }
-  - { id: zone_coldwell_n, type: hills, shape: blob, at: [1085, 1670], r: 55, rough: 0.3, squash: 0.7, warp: 10, height: 0, label: Zone Coldwell }
-  - { id: zone_coldwell_s, type: hills, shape: blob, at: [1062, 1448], r: 50, rough: 0.3, squash: 0.7, warp: 10, height: 0, label: Zone Coldwell }
+  - { id: zone_greyfell, type: hills, shape: poly, points: [[835, 1690], [930, 1680], [1010, 1720], [1010, 1790], [940, 1830], [840, 1835]], rough: 0.15, height: 0, label: Zone Greyfell }   # N/NE outer flank; Facing 20
+  - { id: zone_fellside, type: hills, shape: poly, points: [[405, 1490], [462, 1492], [478, 1560], [470, 1650], [425, 1668], [400, 1590]], rough: 0.15, height: 0, label: Zone Fellside }   # W outer flank; Facing 270
+  - { id: zone_quarry, type: hills, shape: poly, points: [[480, 1740], [560, 1745], [585, 1790], [600, 1850], [520, 1862], [480, 1815]], rough: 0.15, height: 0, label: Zone Quarry }   # NW flank; Facing 315
+  - { id: zone_coldwell_n, type: hills, shape: poly, points: [[1005, 1640], [1050, 1600], [1130, 1596], [1165, 1630], [1150, 1668], [1020, 1672]], rough: 0.15, height: 0, label: Zone ColdwellNorth }   # N knoll's S face over the pass; Facing 180
+  - { id: zone_coldwell_s, type: hills, shape: poly, points: [[1012, 1478], [1090, 1468], [1160, 1474], [1178, 1505], [1150, 1530], [1025, 1530]], rough: 0.1, height: 0, label: Zone ColdwellSouth }   # S knoll's N face over the pass; Facing 0
   # the Fellbeck gorge reach (terrain toolkit grammar: region labelled `Gorge Reach`)
-  - { id: fellbeck_gorge, type: meadow, shape: poly, points: [[592, 1250], [660, 1250], [660, 1402], [592, 1402]], label: Gorge Reach }
+  - { id: fellbeck_gorge, type: meadow, shape: poly, points: [[588, 1248], [662, 1248], [662, 1404], [588, 1404]], label: Gorge Reach }
   # ---- Brackenwood (outside the bend, south-east) and its clearings ----
   - { id: brackenwood, type: forest, shape: poly, points: [[1430, 40], [2400, 40], [2400, 1150], [2150, 1170], [1950, 1180], [1700, 1120], [1530, 1060], [1478, 900], [1470, 830], [1450, 640], [1400, 450], [1385, 250]], warp: 60, warp_scale: 220, fragment: 0.22, fragment_scale: 160, label: Brackenwood }
   - { id: holtsteads, type: clearing, shape: blob, at: obj_holtsteads, r: 230, rough: 0.5, squash: 0.9, angle: 20, warp: 60, label: Holtsteads }
@@ -205,6 +205,25 @@ regions:
   - { id: holtstead_w, type: town, shape: blob, at: [1560, 450], r: 26, rough: 0.3, squash: 0.8, warp: 6 }
   - { id: downs_farm_fields, type: field, shape: blob, at: [2030, 1130], r: 80, rough: 0.5, squash: 0.7, angle: -15, warp: 25 }
   - { id: downs_farm, type: town, shape: blob, at: [2010, 1110], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: Downs Farm }
+
+  # build sites: flat terraces for bases (plateau, height 0 = flattened to the local median; >= 40 x 40 m at <= 5 deg)
+  - { id: build_lowfold, type: plateau, shape: blob, at: [270, 560], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A home
+  - { id: build_beacon, type: plateau, shape: blob, at: [1065, 455], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A forward, Beacon Hill top
+  - { id: build_westmead, type: plateau, shape: blob, at: [425, 1075], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A, Westmead fork
+  - { id: build_wend_meadows, type: plateau, shape: blob, at: [800, 985], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A town approach
+  - { id: build_glen_top, type: plateau, shape: blob, at: [480, 1450], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A keep approach
+  - { id: build_holt_west, type: plateau, shape: blob, at: [1490, 520], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A Holtsteads approach
+  - { id: build_highmoor, type: plateau, shape: blob, at: [2280, 1860], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B home
+  - { id: build_toll_house, type: plateau, shape: blob, at: [1565, 1650], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B, Highbridge east end
+  - { id: build_mill_east, type: plateau, shape: blob, at: [1585, 1020], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B town approach
+  - { id: build_cairn, type: plateau, shape: blob, at: [1750, 1340], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B forward, Cairn Ridge shoulder
+  - { id: build_coldwell_east, type: plateau, shape: blob, at: [1260, 1650], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B keep approach
+  - { id: build_holt_east, type: plateau, shape: blob, at: [1915, 600], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B Holtsteads approach
+  - { id: build_downs_farm, type: plateau, shape: blob, at: [2150, 1080], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B Holtsteads approach
+  - { id: build_bridgefoot, type: plateau, shape: blob, at: [1220, 640], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # shared bridgehead
+  - { id: build_long_brae, type: plateau, shape: blob, at: [1200, 1370], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # shared, between town N gate and Coldwell pass
+  - { id: build_brae_terrace, type: plateau, shape: blob, at: [920, 1300], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # shared hillside terrace below the keep
+  - { id: build_downs_terrace, type: plateau, shape: blob, at: [1760, 1660], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B hillside terrace on the downs
   - { id: wend_d_p0, seed: 3831168727, type: town, shape: poly, points: [[1162.64, 1166.15], [1155.64, 1163.7], [1132.15, 1173.34], [1109.95, 1184.26], [1074.74, 1158.15], [1075.14, 1127.24], [1096.81, 1115.47], [1113.92, 1107.31], [1129.65, 1098.08], [1132.9, 1088.45], [1201.87, 1081.39], [1207.73, 1097.58], [1217.39, 1129.56], [1198.61, 1154.97]], rough: 0, label: "Central Plaza" }
   - { id: wend_d_p10_p0, seed: 726009538, type: town, shape: poly, points: [[1346.01, 1016.54], [1344.37, 1047.06], [1315.48, 1049.52], [1289.08, 1061.95], [1271.51, 1069.19], [1281.52, 1045.37], [1296.94, 1013.86], [1322.72, 1016.46]], rough: 0 }
   - { id: wend_d_p10_p2, seed: 3227389989, type: town, shape: poly, points: [[1271.91, 1069.56], [1315.48, 1049.52], [1344.37, 1047.06], [1342.93, 1073.87], [1320.04, 1083.55], [1295.09, 1090.39]], rough: 0 }
@@ -250,16 +269,14 @@ regions:
 
 lines:
   - { id: wend, type: river, path: [[1530, 2000], heron_ford_at, [1468, 1770], [1492, 1660], highbridge_at, [1482, 1470], [1458, 1380], [1470, 1290], [1452, 1200], mill_bridge_at, [1432, 1000], [1410, 912], [1345, 862], town_bridge_at, [1100, 853], oxford_ford_at, [820, 872], [700, 898], [600, 918], coldbridge_at, [300, 942], westford_at, [0, 988]], width: 26, meander: 10, meander_scale: 220, width_var: 0.25, label: Wend }
-  - { id: fellbeck, type: river, path: [[605, 1705], [608, 1600], fellbeck_upper_ford_at, [627, 1400], [623, 1325], [626, 1250], [640, 1160], fellbeck_lower_ford_at, [665, 990], [690, 900]], width: 7, meander: 6, meander_scale: 120, width_var: 0.2, join: wend, label: Fellbeck }
+  - { id: fellbeck, type: river, path: [[605, 1705], [608, 1600], fellbeck_upper_ford_at, [627, 1430], [625, 1400], [633, 1395], [639, 1390], [641, 1385], [639, 1380], [633, 1375], [625, 1370], [617, 1365], [611, 1360], [609, 1355], [611, 1350], [617, 1345], [625, 1340], [633, 1335], [639, 1330], [641, 1325], [639, 1320], [633, 1315], [625, 1310], [617, 1305], [611, 1300], [609, 1295], [611, 1290], [617, 1285], [625, 1280], [633, 1275], [639, 1270], [641, 1265], [639, 1260], [633, 1255], [625, 1250], [632, 1220], [640, 1160], fellbeck_lower_ford_at, [665, 990], [690, 900]], width: 7, meander: 4, meander_scale: 160, width_var: 0.2, join: wend, label: Fellbeck }
   - { id: brackenbeck, type: river, path: [[1880, 980], beck_bridge_at, [1830, 600], brackenbeck_ford_at, [1822, 200], [1770, 0]], width: 6, meander: 8, meander_scale: 140, width_var: 0.2, label: Brackenbeck }
-  # cliffs: the keep's north and west faces, the Fellbeck gorge walls
+  # cliffs: the keep's north and west faces (the Fellbeck gorge walls come from the terrain toolkit's Gorge Reach)
   - { id: keep_cliff_n, type: cliff, path: [[688, 1598], [738, 1650], keep_n_breach, [862, 1652], [910, 1612]], width: 8 }
   - { id: keep_cliff_w, type: cliff, path: [[688, 1598], keep_w_postern, [686, 1468]], width: 8 }
-  - { id: gorge_wall_w, type: cliff, path: [[604, 1396], [601, 1325], [605, 1258]], width: 6 }
-  - { id: gorge_wall_e, type: cliff, path: [[648, 1396], [646, 1325], [649, 1258]], width: 6 }
   # roads
   - { id: bridge_road, type: road, path: [base_A, [560, 420], oxley_green, [930, 600], [1120, 680], bridgefoot_cross, town_bridge_at, wendholm_gate_s], width: 9, wobble: 40, wobble_scale: 400, label: Bridge Road }
-  - { id: high_road, type: road, path: [base_B, [1990, 1640], windle_square, windle_fork, [1580, 1505], highbridge_at, [1330, 1578], coldwell_pass, keep_e_gate], width: 10, wobble: 40, wobble_scale: 400, label: High Road }
+  - { id: high_road, type: road, path: [base_B, [1990, 1640], windle_square, windle_fork, [1580, 1505], highbridge_at, [1330, 1578], coldwell_pass, keep_e_gate], width: 10, wobble: 15, wobble_scale: 400, label: High Road }
   - { id: mill_road, type: road, path: [windle_fork, [1640, 1320], [1575, 1220], mill_east, mill_bridge_at, wendholm_gate_e], width: 8, wobble: 30, wobble_scale: 300, label: Mill Road }
   - { id: holt_road, type: road, path: [bridgefoot_cross, [1430, 700], [1560, 610], obj_holtsteads, [1760, 640], beck_bridge_at, [1930, 900], downs_farm_lane, [2120, 1280], [2150, 1500], base_B], width: 7, wobble: 40, wobble_scale: 400, label: Holt Road }
   - { id: brae_track, type: road, path: [wendholm_gate_n, fell_farm_lane, [900, 1395], keep_s_gate], width: 6, wobble: 20, wobble_scale: 250, label: Brae Track }
@@ -269,8 +286,8 @@ lines:
   - { id: glen_trail, type: trail, path: [westmead_fork, [560, 1250], [572, 1380], fellbeck_upper_ford_at, keep_w_postern], width: 4, wobble: 15, wobble_scale: 200 }
   - { id: lateral_trail, type: trail, path: [wendholm_gate_w, [860, 1075], fellbeck_lower_ford_at, westmead_fork, [400, 1230], coldharbour_lane], width: 4, wobble: 20, wobble_scale: 250 }
   - { id: west_trail, type: trail, path: [westmead_farm_lane, [120, 800], westford_at, [170, 1150], coldharbour_lane, [330, 1560], crest_west], width: 4, wobble: 25, wobble_scale: 300 }
-  - { id: crest_path, type: trail, path: [crest_west, [590, 1805], barrow_ghouls, [960, 1795], [1120, 1810], [1320, 1850], heron_ford_at, heron_farm_lane, [1880, 1790], base_B], width: 4, wobble: 25, wobble_scale: 300 }
-  - { id: breach_path, type: trail, path: [keep_n_breach, [785, 1745], barrow_ghouls], width: 4 }
+  - { id: crest_path, type: trail, path: [crest_west, [450, 1880], [600, 1915], barrow_ghouls, [950, 1885], [1120, 1845], [1320, 1855], heron_ford_at, heron_farm_lane, [1880, 1790], base_B], width: 4, wobble: 15, wobble_scale: 250 }
+  - { id: breach_path, type: trail, path: [keep_n_breach, [800, 1760], [792, 1850], barrow_ghouls], width: 4 }
   - { id: south_track, type: trail, path: [base_A, [700, 280], south_farm_lane, [1450, 290], holt_s_lane, brackenbeck_ford_at, wolf_den, [2250, 560], [2300, 850], downs_farm_lane], width: 4, wobble: 25, wobble_scale: 300 }
   - { id: holt_south_lane, type: trail, path: [holt_s_lane, obj_holtsteads], width: 4 }
   - { id: holt_east_lane, type: trail, path: [obj_holtsteads, [1745, 455], brackenbeck_ford_at], width: 4 }
@@ -368,8 +385,8 @@ pois:
   - { id: obj_holtsteads, type: capture, at: [1680, 500], label: Holtsteads }
   # neutral camps and treasure
   - { id: bandit_quarry, type: neutral_camp, at: [548, 1762], tier: 2, label: Bandit Quarry }
-  - { id: barrow_ghouls, type: neutral_camp, at: [760, 1845], tier: 2, label: Barrow Ghouls }
-  - { id: barrow_hoard, type: treasure, at: [778, 1860], label: Barrow Hoard }
+  - { id: barrow_ghouls, type: neutral_camp, at: [760, 1910], tier: 2, label: Barrow Ghouls }
+  - { id: barrow_hoard, type: treasure, at: [778, 1924], label: Barrow Hoard }
   - { id: wolf_den, type: neutral_camp, at: [1960, 290], tier: 1, label: Wolf Den }
   # team depots
   - { id: supply_a, type: supply, at: [480, 300], team: A }
@@ -387,8 +404,8 @@ pois:
   - { id: charcoal_camp, type: landmark, at: [2050, 900], label: Charcoal Burners }
   - { id: oxley_green, type: landmark, at: [750, 520], label: Oxley Green }
   # quarry cut overrides (terrain toolkit grammar)
-  - { id: quarry_cut_1, type: landmark, at: [530, 1782], r: 14, label: "cut,Quarry" }
-  - { id: quarry_cut_2, type: landmark, at: [570, 1745], r: 12, label: "cut,Quarry" }
+  - { id: quarry_cut_1, type: landmark, at: [515, 1815], r: 18, label: "cut,Quarry" }
+  - { id: quarry_cut_2, type: landmark, at: [565, 1830], r: 18, label: "cut,Quarry" }
   - { id: wend_plaza, type: landmark, at: [1145.78, 1131.26], r: 30.51, label: "Central Plaza" }
 
 analysis:
