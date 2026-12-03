@@ -149,13 +149,15 @@ regions:
   - { id: downs_farm, type: town, shape: blob, at: [2010, 1110], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: Downs Farm }
 
   # build sites: flat terraces for bases (plateau, height 0 = flattened to the local median; >= 40 x 40 m at <= 5 deg)
+  - { id: build_a_staging, type: plateau, shape: blob, at: [310, 420], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A staging camp beside the base, holds supply_a
+  - { id: build_b_staging, type: plateau, shape: blob, at: [2205, 1815], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B staging camp beside the base, holds supply_b
   - { id: build_lowfold, type: plateau, shape: blob, at: [270, 560], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A home
   - { id: build_beacon, type: plateau, shape: blob, at: [1065, 455], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A forward, Beacon Hill top
   - { id: build_westmead, type: plateau, shape: blob, at: [425, 1075], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A, Westmead fork
   - { id: build_wend_meadows, type: plateau, shape: blob, at: [800, 985], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A town approach
   - { id: build_glen_top, type: plateau, shape: blob, at: [480, 1450], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A keep approach
   - { id: build_holt_west, type: plateau, shape: blob, at: [1490, 520], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # A Holtsteads approach
-  - { id: build_highmoor, type: plateau, shape: blob, at: [2280, 1860], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B home
+  - { id: build_highmoor, type: plateau, shape: blob, at: [2300, 1700], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B home
   - { id: build_toll_house, type: plateau, shape: blob, at: [1565, 1650], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B, Highbridge east end
   - { id: build_mill_east, type: plateau, shape: blob, at: [1585, 1020], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B town approach
   - { id: build_cairn, type: plateau, shape: blob, at: [1750, 1340], r: 46, rough: 0.2, squash: 0.9, warp: 6, height: 0, edge: 18 }   # B forward, Cairn Ridge shoulder
@@ -223,8 +225,8 @@ pois:
   - { id: barrow_hoard, type: treasure, at: [778, 1924], label: Barrow Hoard }
   - { id: wolf_den, type: neutral_camp, at: [1960, 290], tier: 1, label: Wolf Den }
   # team depots
-  - { id: supply_a, type: supply, at: [480, 300], team: A }
-  - { id: supply_b, type: supply, at: [2200, 1620], team: B }
+  - { id: supply_a, type: supply, at: [350, 420], team: A }
+  - { id: supply_b, type: supply, at: [2195, 1800], team: B }
   # raid targets, keep-site candidates and landmarks
   - { id: tithe_barn, type: landmark, at: [775, 548], label: Tithe Barn }
   - { id: coaching_inn, type: landmark, at: [1815, 1500], label: Coaching Inn }
