@@ -240,8 +240,8 @@ pois:
   - { id: charcoal_camp, type: landmark, at: [2050, 900], label: Charcoal Burners }
   - { id: oxley_green, type: landmark, at: [750, 520], label: Oxley Green }
   # quarry cut overrides (terrain toolkit grammar)
-  - { id: quarry_cut_1, type: landmark, at: [515, 1815], r: 18, label: "cut,Quarry" }
-  - { id: quarry_cut_2, type: landmark, at: [565, 1830], r: 18, label: "cut,Quarry" }
+  - { id: quarry_cut_1, type: landmark, at: [605, 1872], r: 18, label: "cut,Quarry" }
+  - { id: quarry_cut_2, type: landmark, at: [648, 1878], r: 18, label: "cut,Quarry" }
 
 analysis:
   balance_tolerance: 0.2
