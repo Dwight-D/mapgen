@@ -126,7 +126,7 @@ regions:
   # rocky zones (terrain toolkit grammar: hills, height 0, label `Zone <Name>`)
   - { id: zone_greyfell, type: hills, shape: poly, points: [[835, 1690], [930, 1680], [1010, 1720], [1010, 1790], [940, 1830], [840, 1835]], rough: 0.15, height: 0, label: Zone Greyfell }   # N/NE outer flank; Facing 20
   - { id: zone_fellside, type: hills, shape: poly, points: [[400, 1488], [452, 1490], [460, 1560], [452, 1648], [420, 1668], [396, 1590]], rough: 0.15, height: 0, label: Zone Fellside }   # W outer flank; Facing 280
-  - { id: zone_quarry, type: hills, shape: poly, points: [[478, 1762], [545, 1768], [578, 1800], [598, 1852], [520, 1864], [478, 1820]], rough: 0.15, height: 0, label: Zone Quarry }   # NW flank; Facing 315
+  - { id: zone_quarry, type: hills, shape: poly, points: [[478, 1762], [545, 1768], [578, 1800], [598, 1830], [676, 1850], [676, 1904], [620, 1904], [560, 1886], [520, 1864], [478, 1820]], rough: 0.15, height: 0, label: Zone Quarry }   # NW flank; Facing 315
   - { id: zone_coldwell_n, type: hills, shape: poly, points: [[1005, 1640], [1050, 1600], [1130, 1596], [1165, 1630], [1150, 1668], [1020, 1672]], rough: 0.15, height: 0, label: Zone ColdwellNorth }   # N knoll's S face over the pass; Facing 180
   - { id: zone_coldwell_s, type: hills, shape: poly, points: [[1012, 1478], [1090, 1468], [1160, 1474], [1178, 1505], [1150, 1530], [1025, 1530]], rough: 0.1, height: 0, label: Zone ColdwellSouth }   # S knoll's N face over the pass; Facing 0
   # the Fellbeck gorge reach (terrain toolkit grammar: region labelled `Gorge Reach`)
