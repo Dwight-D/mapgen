@@ -21,6 +21,11 @@ pois:
   - { id: obj_centre, type: capture, at: [256, 256], label: Centre }
   - { id: supply_a, type: supply, at: [236, 56], team: A }
   - { id: supply_b, type: supply, at: [276, 456], team: B }
+  # base-site candidates: a forward stronghold and a rear staging spot per side, offset from the axis
+  - { id: keep_a_fwd, type: keep_site, at: [180, 205], label: South Forward }
+  - { id: keep_a_rear, type: keep_site, at: [332, 130], label: South Rear }
+  - { id: keep_b_fwd, type: keep_site, at: [332, 307], label: North Forward }
+  - { id: keep_b_rear, type: keep_site, at: [180, 382], label: North Rear }
 
 analysis:
   cell: 4
