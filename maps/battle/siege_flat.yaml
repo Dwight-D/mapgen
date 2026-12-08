@@ -1,0 +1,31 @@
+format_version: 1
+name: siege_flat
+brief: |
+  PITCH: flat, empty 512 m square for controlled live siege tests (BH-454). No relief, no regions, no roads, no
+  obstacles. Bases sit on the north-south axis 432 m apart so the siege planner's camp, battery and ram-yard
+  geometry fits; one capture point in the centre and one supply depot per team.
+size: [512, 512]
+seed: 1
+
+terrain:
+  base_height: 20
+  height_max: 60
+  relief: 0
+  detail: 0
+
+teams:
+  A: { base: [256, 40], name: South }
+  B: { base: [256, 472], name: North }
+
+pois:
+  - { id: obj_centre, type: capture, at: [256, 256], label: Centre }
+  - { id: supply_a, type: supply, at: [236, 56], team: A }
+  - { id: supply_b, type: supply, at: [276, 456], team: B }
+
+analysis:
+  cell: 4
+
+output:
+  heightmap_res: 1025
+  render_px: 1024
+  grid_step: 64
