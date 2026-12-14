@@ -1,0 +1,55 @@
+format_version: 1
+name: farmland_lab
+brief: |
+  PITCH: gently rolling 512 m lab for the Battlehounds farmland graphs (battlehounds
+  docs/maps/wendholm_vale/visual-pass/farmland/PLAN.md §6.1). Field cells mirror Wendholm Vale's field shapes: a large
+  concave blob (an Oxley clone), a band along the road (a Bridge road clone) and a field scatter in the south-east
+  quadrant; a farmstead blob gives OdFarmstead parity. A road runs west to east with one bend, a trail runs south to
+  north across it, a creek crosses the south. POIs `standin_farm` and `standin_hamlet` are the stand-in spots for
+  OdStandIns. The rest is open meadow.
+  TEAMS: placeholder bases in the NW and SE corners (the traversal check floods from them).
+size: [512, 512]
+seed: 524
+
+# gentle relief: broad swells plus small undulations, max slope ~8 deg so the field domain's < 6 deg clip is exercised
+terrain:
+  base_height: 20
+  relief: 14
+  relief_scale: 320
+  detail: 3
+  detail_scale: 120
+  water_depth: 1.5
+
+teams:
+  A: { base: [24, 488], name: North-west }
+  B: { base: [488, 24], name: South-east }
+
+scatter:
+  - { id: lab_scatter, type: field, coverage: 0.5, scale: 150, clump: 0.4, avoid: 10, on: [meadow], within: [[220, 0], [512, 0], [512, 210], [220, 210]] }
+
+regions:
+  # open ground everywhere (painted first; later regions paint over it)
+  - { id: open_meadow, type: meadow, shape: poly, points: [[0, 0], [512, 0], [512, 512], [0, 512]], label: Open Meadow }
+  # Oxley clone: a large concave field blob
+  - { id: lab_oxley, type: field, shape: blob, at: [160, 360], r: 170, rough: 0.5, squash: 0.65, angle: 20, warp: 50 }
+  # Bridge road clone: a field band along the road
+  - { id: lab_band, type: field, shape: band, path: [[300, 230], [400, 215], [500, 200]], width: 110, warp: 30 }
+  # a layout farmstead (OdFarmstead parity)
+  - { id: lab_farm, type: town, shape: blob, at: [390, 330], r: 28, rough: 0.3, squash: 0.8, warp: 6, label: Lab Farm }
+
+lines:
+  - { id: lab_creek, type: river, path: [[512, 70], [350, 90], [200, 60], [0, 100]], width: 4, meander: 10, meander_scale: 90, width_var: 0.2, label: Lab Creek }
+  - { id: lab_road, type: road, path: [[0, 260], [150, 250], [260, 290], [380, 280], [512, 240]], width: 6, wobble: 6, wobble_scale: 120, label: Lab Road }
+  - { id: lab_trail, type: trail, path: [[300, 0], [290, 150], [270, 290], [250, 420], [230, 512]], width: 3, wobble: 3, wobble_scale: 40, label: Lab Trail }
+
+pois:
+  - { id: standin_farm, type: landmark, at: [330, 140], label: standin_farm }
+  - { id: standin_hamlet, type: landmark, at: [120, 200], label: standin_hamlet }
+
+analysis:
+  cell: 4
+
+output:
+  heightmap_res: 1025
+  render_px: 1024
+  grid_step: 64
