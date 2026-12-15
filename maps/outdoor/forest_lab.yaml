@@ -1,0 +1,62 @@
+format_version: 1
+name: forest_lab
+brief: |
+  PITCH: rolling 512 m lab for the Battlehounds wooded-area graphs (battlehounds
+  docs/maps/wendholm_vale/visual-pass/forest/PLAN.md §7). A deciduous forest `lab_dec` (≈ 7 ha) in the west half with a
+  clearing and a trail through it; a fir forest `lab_fir` on a north-east ridge (+15 m), an open strip between the two;
+  a river across the south with a road bridging it; a creek running south off the ridge through a glen clearing; an
+  orchard field, a crop field and a farm by the road south of the river; dry plains in the south-east. The rest is
+  open meadow.
+  TEAMS: placeholder bases in the NW and SE corners (the traversal check floods from them).
+size: [512, 512]
+seed: 545
+
+# rolling relief: broad swells plus small undulations; the NE ridge comes from the hills band (slopes <= 15 deg)
+terrain:
+  base_height: 20
+  relief: 12
+  relief_scale: 300
+  detail: 3
+  detail_scale: 110
+  water_depth: 1.5
+
+teams:
+  A: { base: [24, 488], name: North-west }
+  B: { base: [488, 24], name: South-east }
+
+regions:
+  # open ground everywhere (painted first; later regions paint over it)
+  - { id: open_meadow, type: meadow, shape: poly, points: [[0, 0], [512, 0], [512, 512], [0, 512]], label: Open Meadow }
+  # NE ridge (+15 m): hills band for the height, meadow over it so only the fir cell reads as forest
+  - { id: lab_ridge, type: hills, shape: band, path: [[360, 330], [420, 400], [470, 470], [512, 512]], width: 170, warp: 20, seed: 4545, height: 26 }
+  - { id: lab_ridge_meadow, type: meadow, shape: band, path: [[360, 330], [420, 400], [470, 470], [512, 512]], width: 170, warp: 20, seed: 4545 }
+  # dry plains (south-east)
+  - { id: lab_plains, type: meadow, shape: poly, points: [[300, 0], [512, 0], [512, 130], [300, 130]], warp: 15, label: Dry Plains }
+  # deciduous forest: x 40-320, z 200-470 (~7 ha) with a clearing
+  - { id: lab_dec, type: forest, shape: poly, points: [[60, 215], [180, 200], [300, 220], [318, 330], [300, 455], [170, 470], [48, 440], [40, 320]], rough: 0.08, warp: 18, label: Lab Deciduous }
+  - { id: lab_dec_clearing, type: clearing, shape: blob, at: [215, 300], r: 26, rough: 0.5, squash: 0.75, angle: 30, warp: 8 }
+  # fir forest on the ridge: x 350-500, z 300-500; open strip x 320-350 to the deciduous forest
+  - { id: lab_fir, type: forest, shape: poly, points: [[355, 305], [470, 300], [500, 360], [500, 500], [380, 500], [352, 420]], rough: 0.08, warp: 15, label: Lab Fir }
+  # glen clearing (40 m) round the creek where it leaves the fir forest
+  - { id: lab_glen, type: clearing, shape: band, path: [[428, 290], [424, 230], [420, 170]], width: 40, warp: 8, label: Glen }
+  # fields and the farm south of the river
+  - { id: lab_orchard, type: field, shape: blob, at: [90, 60], r: 40, rough: 0.3, squash: 0.85, warp: 6, label: Orchard }
+  - { id: lab_field, type: field, shape: blob, at: [190, 60], r: 50, rough: 0.35, squash: 0.8, warp: 8, label: Field }
+  - { id: lab_farm, type: town, shape: blob, at: [265, 90], r: 20, rough: 0.3, squash: 0.8, warp: 4, label: Lab Farm }
+
+lines:
+  - { id: lab_river, type: river, path: [[0, 150], [200, 130], [350, 160], [512, 140]], width: 16, meander: 8, meander_scale: 120, width_var: 0.15, label: Lab River }
+  - { id: lab_creek, type: river, path: [[430, 300], [420, 160]], width: 5, meander: 6, meander_scale: 60, join: lab_river, label: Lab Creek }
+  - { id: lab_road, type: road, path: [[250, 0], [252, 70], [250, 140], [258, 210], [262, 260]], width: 6, wobble: 4, wobble_scale: 100, label: Lab Road }
+  - { id: lab_trail, type: trail, path: [[262, 260], [240, 310], [180, 360], [110, 420], [60, 512]], width: 3, wobble: 3, wobble_scale: 40, label: Lab Trail }
+
+crossings:
+  - { id: lab_bridge, type: bridge, at: [250, 140] }
+
+analysis:
+  cell: 4
+
+output:
+  heightmap_res: 1025
+  render_px: 1024
+  grid_step: 64
