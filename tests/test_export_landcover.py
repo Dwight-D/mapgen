@@ -240,3 +240,78 @@ def test_nodachi_layout_check(tmp_path, doc):
                        universal_newlines=True)
     assert r.returncode == 0, r.stdout
     assert "0 error(s)" in r.stdout
+
+
+# ---- build-site tag (BH-621): build_* regions carry buildSite, *_staging also staging ----
+
+SITE_REGIONS = REGIONS + [
+    _region("build_hill", "plateau", [{"outer": _sq(100, 100, 160, 160), "holes": [_sq(120, 120, 130, 130)]}]),
+    _region("build_north_staging", "plateau", [{"outer": _sq(300, 100, 360, 160), "holes": []},
+                                               {"outer": _sq(300, 200, 360, 260), "holes": []}]),
+]
+
+
+@pytest.fixture(scope="module")
+def site_doc():
+    return lc.landcover_doc("lctest", SIZE, SITE_REGIONS, LINES, POIS, margin=2.0)
+
+
+def test_build_regions_tagged(site_doc):
+    cells = [c for c in site_doc["cells"] if c["attrs"].get("regionId", "").startswith("build_")]
+    assert [(c["attrs"]["regionId"], c["attrs"]["part"]) for c in cells] == [
+        ("build_hill", 0), ("build_north_staging", 0), ("build_north_staging", 1)]
+    assert all(c["attrs"]["buildSite"] is True for c in cells)
+
+
+def test_staging_flag_only_on_staging_ids(site_doc):
+    by = {}
+    for c in site_doc["cells"]:
+        if c["attrs"].get("buildSite"):
+            by.setdefault(c["attrs"]["regionId"], []).append(c["attrs"].get("staging"))
+    assert by["build_hill"] == [None]
+    assert by["build_north_staging"] == [True, True]
+
+
+def test_non_build_cells_untagged(site_doc):
+    for c in site_doc["cells"]:
+        if not c["attrs"].get("regionId", "").startswith("build_"):
+            assert "buildSite" not in c["attrs"] and "staging" not in c["attrs"], c["attrs"]
+
+
+def test_hole_cells_untouched_by_tag(site_doc):
+    holes = [c for c in site_doc["cells"] if c["attrs"]["landCover"] == "hole"]
+    assert len(holes) == 2
+    for h in holes:
+        assert "buildSite" not in h["attrs"] and "staging" not in h["attrs"]
+
+
+def test_no_build_regions_no_tag(doc):
+    assert not any("buildSite" in c["attrs"] for c in doc["cells"])
+
+
+def _bundle_regions(name):
+    p = os.path.join(os.path.dirname(__file__), "..", "out", name, "export", "regions.json")
+    if not os.path.isfile(p):
+        pytest.skip(f"no built bundle for {name}")
+    with open(p, encoding="utf-8") as f:
+        return json.load(f), p
+
+
+@pytest.mark.parametrize("name", ["wendholm_vale", "three_apples"])
+def test_real_bundle_build_regions_tagged(name):
+    regions, p = _bundle_regions(name)
+    with open(os.path.join(os.path.dirname(p), "meta.json"), encoding="utf-8") as f:
+        size = json.load(f)["size"]
+    d = lc.landcover_doc(name, size, regions, [], [])
+    build_ids = {r["id"] for r in regions if r["id"].startswith("build_") and r["polygons"]}
+    assert build_ids
+    tagged = {c["attrs"]["regionId"] for c in d["cells"] if c["attrs"].get("buildSite") is True}
+    assert tagged == build_ids
+    for c in d["cells"]:
+        rid = c["attrs"].get("regionId", "")
+        if c["attrs"]["landCover"] in ("hole", "keepout"):
+            assert "buildSite" not in c["attrs"]
+        elif rid.startswith("build_"):
+            assert c["attrs"].get("staging", False) == rid.endswith("_staging"), rid
+        else:
+            assert "buildSite" not in c["attrs"] and "staging" not in c["attrs"]
