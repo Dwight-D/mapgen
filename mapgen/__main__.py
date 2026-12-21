@@ -547,6 +547,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     export_landcover.add_parser(sub)
     from . import export_wall
     export_wall.add_parser(sub)
+    from . import sites
+    sites.add_parser(sub)
 
     t = sub.add_parser("types", help="print the type table")
     t.set_defaults(func=cmd_types)
