@@ -149,7 +149,7 @@ def test_lake_island_stays_open(doc):
 
 def test_town_poi_river_cliff_keepouts(doc):
     town = _kind(doc, "keepout", source="town")
-    assert len(town) == 1 and "sourceId" not in town[0]["attrs"]
+    assert len(town) == 1 and town[0]["attrs"]["sourceId"] == "t_a,t_b"
     assert _poly(town[0]).contains(Polygon(_sq(421, 51, 539, 119)))
     assert _kind(doc, "keepout", source="river", sourceId="brook")
     cliff = _kind(doc, "keepout", source="cliff", sourceId="scarp")
@@ -157,6 +157,34 @@ def test_town_poi_river_cliff_keepouts(doc):
     relic = _kind(doc, "keepout", source="poi", sourceId="relic")[0]
     assert relic["attrs"]["sourceType"] == "treasure" and relic["attrs"]["radius"] == 10.0
     assert _poly(relic).contains(Point(311.5, 200)) and not _poly(relic).contains(Point(312.5, 200))
+
+
+def _towns(*specs):
+    regs = [_region(i, "town", [{"outer": _sq(*sq), "holes": []}], label=lab) for i, sq, lab in specs]
+    return lc.landcover_doc("lctown", SIZE, regs, [], [], margin=2.0)
+
+
+def test_separate_towns_get_their_own_keepout_cells():
+    d = _towns(("farm", (100, 100, 140, 140), "Farm"), ("hamlet", (400, 400, 440, 440), "Crossways"))
+    town = _kind(d, "keepout", source="town")
+    assert len(town) == 2
+    by_id = {c["attrs"]["sourceId"]: c["attrs"] for c in town}
+    assert set(by_id) == {"farm", "hamlet"}
+    assert by_id["farm"]["label"] == "Farm" and by_id["hamlet"]["label"] == "Crossways"
+
+
+def test_touching_towns_share_one_keepout_cell_with_both_ids():
+    d = _towns(("mar_a", (100, 100, 140, 140), "Marrowgate"), ("mar_b", (140, 100, 180, 140), None))
+    town = _kind(d, "keepout", source="town")
+    assert len(town) == 1
+    assert town[0]["attrs"]["sourceId"] == "mar_a,mar_b"
+    assert town[0]["attrs"]["label"] == "Marrowgate"
+
+
+def test_town_without_labels_has_no_label_attr():
+    d = _towns(("farm", (100, 100, 140, 140), None))
+    town = _kind(d, "keepout", source="town")
+    assert len(town) == 1 and "label" not in town[0]["attrs"]
 
 
 def test_keepouts_clipped_to_map(doc):
