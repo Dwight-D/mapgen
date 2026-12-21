@@ -28,13 +28,15 @@ crossings:
   ramp:     { cost: 1.2, r: 40 }
   gate:     { cost: 0.6, r: 12 }
 pois:
-  #         glyph: circle|square|diamond|triangle|star|cross; r: footprint metres
-  base:          { glyph: square,   r: 120, objective: false }
+  #         glyph: circle|square|diamond|triangle|star|cross; r: footprint metres (symbol / travel radius);
+  #         keepout_r: optional radius of the land-cover keep-out disc (export-landcover), capped at r; default r.
+  #         A map spec's top-level `poi_keepout` overrides it per type.
+  base:          { glyph: square,   r: 120, objective: false, keepout_r: 40 }
   capture:       { glyph: circle,   r: 40,  objective: true }
   keep_site:     { glyph: square,   r: 60,  objective: true }
-  neutral_camp:  { glyph: triangle, r: 50,  objective: true }
+  neutral_camp:  { glyph: triangle, r: 50,  objective: true,  keepout_r: 16 }
   treasure:      { glyph: star,     r: 10,  objective: true }
-  supply:        { glyph: diamond,  r: 30,  objective: true }
+  supply:        { glyph: diamond,  r: 30,  objective: true,  keepout_r: 14 }
   spawn:         { glyph: circle,   r: 15,  objective: false }
   landmark:      { glyph: cross,    r: 20,  objective: false }
 splat_layers: [grass, field, forest, mud, rock, sand, dirt, road]   # order = splat channel order; grass is the base

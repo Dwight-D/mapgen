@@ -118,9 +118,11 @@ geometry is in the JSON files.
 
 ### 3.5 `pois.json` — points of interest
 
-`[{id, type, team, tier, label, r, x, z, y}]`. `y` is terrain height at the point; `r` is the
-footprint radius in metres (space reserved for whatever stands there). Team bases are included
-as `type: "base"` with ids `base_<team>`.
+`[{id, type, team, tier, label, r, x, z, y, keepout_r?}]`. `y` is terrain height at the point; `r` is the
+footprint radius in metres (space reserved for whatever stands there). `keepout_r` is the radius of the POI's
+land-cover keep-out disc (`export-landcover`), present only when the spec's `poi_keepout` or the type table's
+`keepout_r` sets one for the POI's type (MAPGEN_SPEC.md §4.1); it is never more than `r`, and absent means `r`.
+Team bases are included as `type: "base"` with ids `base_<team>`.
 
 | type | meaning in battlehounds | objective |
 |---|---|---|

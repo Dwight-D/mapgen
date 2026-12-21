@@ -175,6 +175,7 @@ authoring keys (`meander_scale`, `join`, band crossings, `ramp`, `edge`, `cleari
 | `points` | no | mapping of name to point: named positions shared by several features (§4.9) |
 | `regions`, `lines`, `crossings`, `pois`, `scatter` | no | lists, defined below |
 | `auto_crossings` | no (`true`) | `true`/`false`: generate bridges and fords where roads and trails cross water (§4.7) |
+| `poi_keepout` | no | mapping of POI type (§5) to metres, each a positive number: the radius of that type's land-cover keep-out disc (`export-landcover`, docs/landcover.md), e.g. `poi_keepout: { base: 40, supply: 14 }`. A POI's keep-out radius is min(its `r`, `poi_keepout[type]`) when the map sets the type, else min(`r`, the type's `keepout_r`, §5) when the type table sets one, else `r`. It does not change `r` (symbol, travel and analysis radius). An unknown type or a non-positive value is a validation error |
 | `analysis`, `output` | no | parameters (§4 example shows all keys and defaults) |
 
 A point is `[x, y]` in metres; in the places listed in §4.9 it may also be a point reference. A path is a list of ≥ 2
@@ -515,20 +516,22 @@ crossings:
   ramp:     { cost: 1.2, r: 40 }
   gate:     { cost: 0.6, r: 12 }
 pois:
-  #         glyph: circle|square|diamond|triangle|star|cross; r: footprint metres
-  base:          { glyph: square,   r: 120, objective: false }
+  #         glyph: circle|square|diamond|triangle|star|cross; r: footprint metres (symbol / travel radius);
+  #         keepout_r: optional radius of the land-cover keep-out disc (export-landcover), capped at r; default r.
+  #         A map spec's top-level `poi_keepout` overrides it per type.
+  base:          { glyph: square,   r: 120, objective: false, keepout_r: 40 }
   capture:       { glyph: circle,   r: 40,  objective: true }
   keep_site:     { glyph: square,   r: 60,  objective: true }
-  neutral_camp:  { glyph: triangle, r: 50,  objective: true }
+  neutral_camp:  { glyph: triangle, r: 50,  objective: true,  keepout_r: 16 }
   treasure:      { glyph: star,     r: 10,  objective: true }
-  supply:        { glyph: diamond,  r: 30,  objective: true }
+  supply:        { glyph: diamond,  r: 30,  objective: true,  keepout_r: 14 }
   spawn:         { glyph: circle,   r: 15,  objective: false }
   landmark:      { glyph: cross,    r: 20,  objective: false }
 splat_layers: [grass, field, forest, mud, rock, sand, dirt, road]   # order = splat channel order; grass is the base
 ```
 
 `inf` is parsed as `float("inf")` (YAML `.inf` is also accepted). Every `splat` value must be listed in
-`splat_layers`.
+`splat_layers`. A POI type's `keepout_r`, when present, must be a positive number.
 
 ### 5.1 Palette — `mapgen/palette.yaml`
 

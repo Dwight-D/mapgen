@@ -76,7 +76,7 @@ outside them. Keep-out cells overlap each other and the cover cells; a consumer 
 | `cliff`, `wall` | `cliff` and `wall` lines | the same |
 | `water` | `lake` regions | the lake polygons, islands left open, grown by `margin` |
 | `town` | all `town` regions together | their union grown by `margin` (touching towns form one area; separate towns form separate cells) |
-| `poi` | every POI, team bases included | a disc of radius `r + margin` (32-gon) |
+| `poi` | every POI, team bases included | a disc of radius `keepout_r + margin` (32-gon); `keepout_r` from `pois.json`, `r` when absent (set per type by the spec's `poi_keepout` or the type table's `keepout_r`) |
 
 | attribute | type | value |
 |---|---|---|
@@ -87,7 +87,7 @@ outside them. Keep-out cells overlap each other and the cover cells; a consumer 
 | `label` | string | `town` keep-outs: the comma-joined labels of the covered town regions (absent when none has one) |
 | `width` | float | line keep-outs: the line's nominal width |
 | `splineId` | int | road, trail and river keep-outs: the id of the line's spline |
-| `radius` | float | POI keep-outs: the POI's footprint radius `r` |
+| `radius` | float | POI keep-outs: the keep-out disc radius (`keepout_r`, else `r`) |
 | `margin` | float | the margin used |
 | `area` | float | m² of this piece |
 

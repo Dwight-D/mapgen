@@ -84,6 +84,10 @@ def load_types(path: Optional[str] = None) -> TypeTable:
                     errors.append("types.%s.%s.cost: not a number" % (sect, name))
             if sect != "crossings" and entry.get("splat") not in layers:
                 errors.append("types.%s.%s.splat: '%s' not in splat_layers" % (sect, name, entry.get("splat")))
+    for name, entry in raw["pois"].items():
+        k = entry.get("keepout_r")
+        if k is not None and (not isinstance(k, (int, float)) or isinstance(k, bool) or not math.isfinite(k) or k <= 0):
+            errors.append("types.pois.%s.keepout_r: expected a positive number of metres, got %r" % (name, k))
     if errors:
         raise SpecError(errors)
     table = TypeTable(
@@ -359,6 +363,7 @@ class MapSpec:
     format_version: int = SPEC_FORMAT_VERSION
     scatter_applied: bool = False  # set by geometry.build_geometries once scatter regions are in `regions`
     auto_crossings: bool = True
+    poi_keepout: Dict[str, float] = field(default_factory=dict)  # POI type -> landcover keep-out disc radius cap (m)
     auto_applied: bool = False     # set by geometry.build_geometries once auto crossings are in `crossings`
     warnings: List[str] = field(default_factory=list)   # spec/geometry warnings, merged into the report
     points: Dict[str, Point] = field(default_factory=dict)  # named coordinates of the `points` section, spec order
@@ -370,6 +375,14 @@ class MapSpec:
             for t in self.teams.values()
         ]
         return bases + list(self.pois)
+
+    def keepout_r(self, poi: Poi) -> Optional[float]:
+        """The land-cover keep-out disc radius of a POI when one is set for its type, else None (the disc uses `r`):
+        the spec's `poi_keepout[type]`, else the type's `keepout_r`, never more than the POI's own `r`."""
+        cap = self.poi_keepout.get(poi.type)
+        if cap is None:
+            cap = (self.types.pois.get(poi.type) or {}).get("keepout_r")
+        return None if cap is None else min(float(poi.r), float(cap))
 
 
 # ----------------------------------------------------------------------------- validation helpers
@@ -670,7 +683,7 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                   % (raw["format_version"], versions))
             return None, v.errors
     top = ["format_version", "name", "brief", "size", "seed", "terrain", "teams", "points", "regions", "lines", "crossings",
-           "pois", "scatter", "analysis", "output", "auto_crossings"]
+           "pois", "scatter", "analysis", "output", "auto_crossings", "poi_keepout"]
     if not v.keys(raw, "", top, ["name", "size", "teams"]):
         return None, v.errors
 
@@ -686,6 +699,19 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
             v.err("auto_crossings", "expected true or false, got %r" % (raw["auto_crossings"],))
         else:
             auto_crossings = raw["auto_crossings"]
+    poi_keepout: Dict[str, float] = {}
+    if "poi_keepout" in raw:
+        pk = raw["poi_keepout"]
+        if not isinstance(pk, dict):
+            v.err("poi_keepout", "expected a mapping of POI type to metres, got %r" % (pk,))
+        else:
+            for t, m in pk.items():
+                if t not in types.pois:
+                    v.err("poi_keepout.%s" % t, "unknown POI type %r (known: %s)" % (t, ", ".join(sorted(types.pois))))
+                elif not v.is_num(m) or m <= 0:
+                    v.err("poi_keepout.%s" % t, "expected a positive number of metres, got %r" % (m,))
+                else:
+                    poi_keepout[t] = float(m)
 
     size = (3000.0, 3000.0)
     sz = raw.get("size")
@@ -1017,6 +1043,7 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
     spec = MapSpec(name=name, brief=brief, size=size, seed=seed, terrain=terrain, teams=teams, regions=regions,
                    lines=lines, crossings=crossings, pois=pois, analysis=analysis, output=output, types=types,
                    palette=palette, scatter=scatter, auto_crossings=auto_crossings,
+                   poi_keepout=poi_keepout,
                    format_version=raw["format_version"], points=named)
     return spec, []
 

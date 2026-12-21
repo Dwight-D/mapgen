@@ -272,6 +272,9 @@ def write_json(spec: MapSpec, geoms: MapGeometry, hm: Heightmap, out: str) -> Li
         y = float(heightmod.sample(hm, p.at[0], p.at[1]))
         pois.append({"id": p.id, "type": p.type, "team": p.team, "tier": p.tier, "label": p.label, "r": _r(p.r),
                      "x": _r(p.at[0]), "z": _r(p.at[1]), "y": _r(y)})
+        kr = spec.keepout_r(p)
+        if kr is not None:   # key present only when the spec or the type table sets a keep-out radius
+            pois[-1]["keepout_r"] = _r(kr)
     _dump(os.path.join(out, "pois.json"), pois)
 
     lines = []
@@ -374,6 +377,7 @@ def write_resolved(spec: MapSpec, out: str) -> List[str]:
                        **({"splat_blend": _blend_echo(spec.output.splat_blend)}
                           if spec.output.splat_blend is not None else {})),   # key present only when on
         "auto_crossings": spec.auto_crossings,
+        **({"poi_keepout": dict(spec.poi_keepout)} if spec.poi_keepout else {}),   # key present only when set
         "types": {
             "regions": {k: {kk: _inf(vv) for kk, vv in e.items()} for k, e in spec.types.regions.items()},
             "lines": {k: {kk: _inf(vv) for kk, vv in e.items()} for k, e in spec.types.lines.items()},

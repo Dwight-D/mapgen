@@ -170,9 +170,10 @@ def landcover_doc(name: str, size, regions: List[Dict[str, Any]], lines: List[Di
                 {"landCover": "keepout", "source": "town", "sourceType": "town", "margin": float(margin)},
                 town_ids)
     for p in pois:
-        geom = Point(p["x"], p["z"]).buffer(float(p["r"]) + margin, quad_segs=DISC_QUAD_SEGS)
+        kr = float(p.get("keepout_r", p["r"]))   # spec `poi_keepout` / type `keepout_r` cap, else the POI's radius
+        geom = Point(p["x"], p["z"]).buffer(kr + margin, quad_segs=DISC_QUAD_SEGS)
         keepout(geom, {"landCover": "keepout", "source": "poi", "sourceType": p["type"], "sourceId": p["id"],
-                       "radius": float(p["r"]), "margin": float(margin)})
+                       "radius": kr, "margin": float(margin)})
         attrs = {"poiType": p["type"], "poiId": p["id"], "radius": float(p["r"])}
         if p.get("team"):
             attrs["team"] = p["team"]
