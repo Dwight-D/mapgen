@@ -75,7 +75,7 @@ outside them. Keep-out cells overlap each other and the cover cells; a consumer 
 | `river` | `river` lines | the same, at the nominal width |
 | `cliff`, `wall` | `cliff` and `wall` lines | the same |
 | `water` | `lake` regions | the lake polygons, islands left open, grown by `margin` |
-| `town` | all `town` regions together | their union grown by `margin` (one area for the whole town) |
+| `town` | all `town` regions together | their union grown by `margin` (touching towns form one area; separate towns form separate cells) |
 | `poi` | every POI, team bases included | a disc of radius `r + margin` (32-gon) |
 
 | attribute | type | value |
@@ -83,7 +83,8 @@ outside them. Keep-out cells overlap each other and the cover cells; a consumer 
 | `landCover` | string | `keepout` |
 | `source` | string | the table above |
 | `sourceType` | string | the line, region or POI type (`trail` for a trail under `source: road`) |
-| `sourceId` | string | the line, lake or POI id; absent for `town` |
+| `sourceId` | string | the line, lake or POI id; for `town`, the comma-joined sorted ids of the town regions the cell covers |
+| `label` | string | `town` keep-outs: the comma-joined labels of the covered town regions (absent when none has one) |
 | `width` | float | line keep-outs: the line's nominal width |
 | `splineId` | int | road, trail and river keep-outs: the id of the line's spline |
 | `radius` | float | POI keep-outs: the POI's footprint radius `r` |

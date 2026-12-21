@@ -121,9 +121,11 @@ def landcover_doc(name: str, size, regions: List[Dict[str, Any]], lines: List[Di
                 cell(_ring(pg["holes"][k]), {"landCover": "hole", "parentRegion": r["id"], "parentCover": r["type"],
                                              "area": _area(h.area), "part": part, "hole": k, "paintOrder": order})
 
-    def keepout(geom, attrs):
+    def keepout(geom, attrs, per_piece=None):
         for piece in hole_free(geom.intersection(frame).simplify(SIMPLIFY, preserve_topology=True)):
             a = dict(attrs)
+            if per_piece is not None:
+                a.update(per_piece(piece))
             a["area"] = _area(piece.area)
             cell(_ring(piece.exterior.coords), a)
 
@@ -150,10 +152,23 @@ def landcover_doc(name: str, size, regions: List[Dict[str, Any]], lines: List[Di
                 margin, quad_segs=LINE_QUAD_SEGS)
             keepout(geom, {"landCover": "keepout", "source": "water", "sourceType": "lake", "sourceId": r["id"],
                            "margin": float(margin)})
-    town = [Polygon(pg["outer"], pg["holes"]) for r in regions if r["type"] == "town" for pg in r["polygons"]]
+    town_regions = [r for r in regions if r["type"] == "town"]
+    town = [Polygon(pg["outer"], pg["holes"]) for r in town_regions for pg in r["polygons"]]
     if town:
+        town_geoms = [(r, unary_union([Polygon(pg["outer"], pg["holes"]) for pg in r["polygons"]]))
+                      for r in town_regions]
+
+        def town_ids(piece):
+            hit = [r for r, g in town_geoms if g.buffer(margin, quad_segs=LINE_QUAD_SEGS).intersects(piece.buffer(-0.01))]
+            out = {"sourceId": ",".join(sorted(str(r["id"]) for r in hit))}
+            labels = sorted({str(r["label"]) for r in hit if r.get("label")})
+            if labels:
+                out["label"] = ",".join(labels)
+            return out
+
         keepout(unary_union(town).buffer(margin, quad_segs=LINE_QUAD_SEGS),
-                {"landCover": "keepout", "source": "town", "sourceType": "town", "margin": float(margin)})
+                {"landCover": "keepout", "source": "town", "sourceType": "town", "margin": float(margin)},
+                town_ids)
     for p in pois:
         geom = Point(p["x"], p["z"]).buffer(float(p["r"]) + margin, quad_segs=DISC_QUAD_SEGS)
         keepout(geom, {"landCover": "keepout", "source": "poi", "sourceType": p["type"], "sourceId": p["id"],
