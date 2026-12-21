@@ -24,6 +24,8 @@ NOT_COVER = ("town", "lake")    # region types that are keep-out, not land cover
 LINE_SOURCE = {"road": "road", "trail": "road", "river": "river", "cliff": "cliff", "wall": "wall"}
 SPLINE_TYPES = ("road", "trail", "river")
 SIMPLIFY = 0.05                 # m: keep-out outlines drop vertices within this of the outline (sub-metre edges at joins)
+BUILD_PREFIX = "build_"         # region ids with this prefix are build sites (same default as `mapgen sites`)
+STAGING_SUFFIX = "_staging"     # a build site whose id ends so is a staging site
 MIN_AREA = 0.01                 # m²: split pieces smaller than this are dropped
 LINE_QUAD_SEGS = 4              # buffer arc segments per quarter circle: lines (round caps and joins)
 DISC_QUAD_SEGS = 8              # POI discs: a 32-gon
@@ -110,6 +112,10 @@ def landcover_doc(name: str, size, regions: List[Dict[str, Any]], lines: List[Di
                 attrs["height"] = float(r["height"])
             if r.get("impassable"):
                 attrs["impassable"] = True
+            if str(r["id"]).startswith(BUILD_PREFIX):
+                attrs["buildSite"] = True
+                if str(r["id"]).endswith(STAGING_SUFFIX):
+                    attrs["staging"] = True
             cell(_ring(pg["outer"]), attrs)
             for k, h in enumerate(holes):
                 cell(_ring(pg["holes"][k]), {"landCover": "hole", "parentRegion": r["id"], "parentCover": r["type"],

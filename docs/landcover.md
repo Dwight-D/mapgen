@@ -46,6 +46,8 @@ One cell per polygon of every region whose type is not `town` or `lake` (`field`
 | `label` | string | the region's map name; absent when it has none |
 | `height` | float | authored relief in metres (`hills`, `mountain`, `plateau`); absent otherwise |
 | `impassable` | bool | `true` on impassable regions; absent otherwise |
+| `buildSite` | bool | `true` on every part of a region whose id starts with `build_` (the `mapgen sites` prefix); absent otherwise |
+| `staging` | bool | `true` on build-site cells whose region id ends with `_staging`; absent otherwise |
 
 ## Cells — holes
 
