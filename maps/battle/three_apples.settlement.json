@@ -1,0 +1,4830 @@
+{
+  "centre": [
+    470.0,
+    470.0
+  ],
+  "district_graph": {
+    "edges": [
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p1",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p1",
+        "kind": "adjacent",
+        "length": 35.14,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p11",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p11",
+        "kind": "adjacent",
+        "length": 20.23,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p14",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p14",
+        "kind": "adjacent",
+        "length": 17.31,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p17",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p17",
+        "kind": "adjacent",
+        "length": 13.08,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p2",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p2",
+        "kind": "adjacent",
+        "length": 24.67,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p5",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p5",
+        "kind": "adjacent",
+        "length": 20.37,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p6",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p6",
+        "kind": "adjacent",
+        "length": 41.39,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p0",
+        "b": "mar_d_p8",
+        "gates": [],
+        "id": "mar_d_p0~mar_d_p8",
+        "kind": "adjacent",
+        "length": 21.2,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p10",
+        "b": "mar_d_p13",
+        "gates": [],
+        "id": "mar_d_p10~mar_d_p13",
+        "kind": "adjacent",
+        "length": 34.9,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p10",
+        "b": "mar_d_p2",
+        "gates": [],
+        "id": "mar_d_p10~mar_d_p2",
+        "kind": "adjacent",
+        "length": 11.99,
+        "passable": true,
+        "roads": [
+          "mar_artery_6"
+        ]
+      },
+      {
+        "a": "mar_d_p10",
+        "b": "mar_d_p21",
+        "gates": [],
+        "id": "mar_d_p10~mar_d_p21",
+        "kind": "adjacent",
+        "length": 1.97,
+        "passable": true,
+        "roads": [
+          "mar_artery_3"
+        ]
+      },
+      {
+        "a": "mar_d_p10",
+        "b": "mar_d_p7",
+        "gates": [],
+        "id": "mar_d_p10~mar_d_p7",
+        "kind": "adjacent",
+        "length": 38.55,
+        "passable": true,
+        "roads": [
+          "mar_artery_3"
+        ]
+      },
+      {
+        "a": "mar_d_p10",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p10~outside",
+        "kind": "wall",
+        "length": 43.39,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p11",
+        "b": "mar_d_p14",
+        "gates": [],
+        "id": "mar_d_p11~mar_d_p14",
+        "kind": "adjacent",
+        "length": 38.01,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p11",
+        "b": "mar_d_p8",
+        "gates": [],
+        "id": "mar_d_p11~mar_d_p8",
+        "kind": "adjacent",
+        "length": 38.27,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p11",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p11~outside",
+        "kind": "wall",
+        "length": 37.96,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p12",
+        "b": "mar_d_p15",
+        "gates": [],
+        "id": "mar_d_p12~mar_d_p15",
+        "kind": "adjacent",
+        "length": 33.97,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p12",
+        "b": "mar_d_p4",
+        "gates": [],
+        "id": "mar_d_p12~mar_d_p4",
+        "kind": "adjacent",
+        "length": 5.01,
+        "passable": true,
+        "roads": [
+          "mar_artery_8"
+        ]
+      },
+      {
+        "a": "mar_d_p12",
+        "b": "mar_d_p9",
+        "gates": [],
+        "id": "mar_d_p12~mar_d_p9",
+        "kind": "adjacent",
+        "length": 31.24,
+        "passable": true,
+        "roads": [
+          "mar_artery_2"
+        ]
+      },
+      {
+        "a": "mar_d_p12",
+        "b": "outside",
+        "gates": [
+          "mar_gate_2"
+        ],
+        "id": "mar_d_p12~outside",
+        "kind": "wall",
+        "length": 42.95,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p13",
+        "b": "mar_d_p16",
+        "gates": [],
+        "id": "mar_d_p13~mar_d_p16",
+        "kind": "adjacent",
+        "length": 30.89,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p13",
+        "b": "mar_d_p2",
+        "gates": [],
+        "id": "mar_d_p13~mar_d_p2",
+        "kind": "adjacent",
+        "length": 20.8,
+        "passable": true,
+        "roads": [
+          "mar_artery_7"
+        ]
+      },
+      {
+        "a": "mar_d_p13",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p13~outside",
+        "kind": "wall",
+        "length": 44.07,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p14",
+        "b": "mar_d_p17",
+        "gates": [],
+        "id": "mar_d_p14~mar_d_p17",
+        "kind": "adjacent",
+        "length": 34.04,
+        "passable": true,
+        "roads": [
+          "mar_artery_1"
+        ]
+      },
+      {
+        "a": "mar_d_p14",
+        "b": "outside",
+        "gates": [
+          "mar_gate_1"
+        ],
+        "id": "mar_d_p14~outside",
+        "kind": "wall",
+        "length": 47.27,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p15",
+        "b": "mar_d_p18",
+        "gates": [],
+        "id": "mar_d_p15~mar_d_p18",
+        "kind": "adjacent",
+        "length": 29.23,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p15",
+        "b": "mar_d_p4",
+        "gates": [],
+        "id": "mar_d_p15~mar_d_p4",
+        "kind": "adjacent",
+        "length": 26.71,
+        "passable": true,
+        "roads": [
+          "mar_artery_9"
+        ]
+      },
+      {
+        "a": "mar_d_p15",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p15~outside",
+        "kind": "wall",
+        "length": 45.79,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p16",
+        "b": "mar_d_p19",
+        "gates": [],
+        "id": "mar_d_p16~mar_d_p19",
+        "kind": "adjacent",
+        "length": 21.29,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p16",
+        "b": "mar_d_p2",
+        "gates": [],
+        "id": "mar_d_p16~mar_d_p2",
+        "kind": "adjacent",
+        "length": 13.35,
+        "passable": true,
+        "roads": [
+          "mar_artery_10"
+        ]
+      },
+      {
+        "a": "mar_d_p16",
+        "b": "mar_d_p5",
+        "gates": [],
+        "id": "mar_d_p16~mar_d_p5",
+        "kind": "adjacent",
+        "length": 21.29,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p16",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p16~outside",
+        "kind": "wall",
+        "length": 45.23,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p17",
+        "b": "mar_d_p20",
+        "gates": [],
+        "id": "mar_d_p17~mar_d_p20",
+        "kind": "adjacent",
+        "length": 31.53,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p17",
+        "b": "mar_d_p6",
+        "gates": [],
+        "id": "mar_d_p17~mar_d_p6",
+        "kind": "adjacent",
+        "length": 15.1,
+        "passable": true,
+        "roads": [
+          "mar_artery_12"
+        ]
+      },
+      {
+        "a": "mar_d_p17",
+        "b": "outside",
+        "gates": [
+          "mar_gate_1"
+        ],
+        "id": "mar_d_p17~outside",
+        "kind": "wall",
+        "length": 40.92,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p18",
+        "b": "mar_d_p21",
+        "gates": [],
+        "id": "mar_d_p18~mar_d_p21",
+        "kind": "adjacent",
+        "length": 31.96,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p18",
+        "b": "mar_d_p4",
+        "gates": [],
+        "id": "mar_d_p18~mar_d_p4",
+        "kind": "adjacent",
+        "length": 12.6,
+        "passable": true,
+        "roads": [
+          "mar_artery_11"
+        ]
+      },
+      {
+        "a": "mar_d_p18",
+        "b": "mar_d_p7",
+        "gates": [],
+        "id": "mar_d_p18~mar_d_p7",
+        "kind": "adjacent",
+        "length": 15.41,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p18",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p18~outside",
+        "kind": "wall",
+        "length": 52.5,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p19",
+        "b": "mar_d_p22",
+        "gates": [],
+        "id": "mar_d_p19~mar_d_p22",
+        "kind": "adjacent",
+        "length": 24.2,
+        "passable": true,
+        "roads": [
+          "mar_artery_0"
+        ]
+      },
+      {
+        "a": "mar_d_p19",
+        "b": "mar_d_p5",
+        "gates": [],
+        "id": "mar_d_p19~mar_d_p5",
+        "kind": "adjacent",
+        "length": 26.25,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p19",
+        "b": "mar_d_p8",
+        "gates": [],
+        "id": "mar_d_p19~mar_d_p8",
+        "kind": "adjacent",
+        "length": 6.34,
+        "passable": true,
+        "roads": [
+          "mar_artery_0"
+        ]
+      },
+      {
+        "a": "mar_d_p19",
+        "b": "outside",
+        "gates": [
+          "mar_gate_0"
+        ],
+        "id": "mar_d_p19~outside",
+        "kind": "wall",
+        "length": 56.38,
+        "passable": false,
+        "roads": [
+          "mar_artery_0"
+        ]
+      },
+      {
+        "a": "mar_d_p1",
+        "b": "mar_d_p12",
+        "gates": [],
+        "id": "mar_d_p1~mar_d_p12",
+        "kind": "adjacent",
+        "length": 21.98,
+        "passable": true,
+        "roads": [
+          "mar_artery_8"
+        ]
+      },
+      {
+        "a": "mar_d_p1",
+        "b": "mar_d_p2",
+        "gates": [],
+        "id": "mar_d_p1~mar_d_p2",
+        "kind": "adjacent",
+        "length": 14.21,
+        "passable": true,
+        "roads": [
+          "mar_artery_3"
+        ]
+      },
+      {
+        "a": "mar_d_p1",
+        "b": "mar_d_p4",
+        "gates": [],
+        "id": "mar_d_p1~mar_d_p4",
+        "kind": "adjacent",
+        "length": 36.68,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p1",
+        "b": "mar_d_p6",
+        "gates": [],
+        "id": "mar_d_p1~mar_d_p6",
+        "kind": "adjacent",
+        "length": 6.7,
+        "passable": true,
+        "roads": [
+          "mar_artery_2"
+        ]
+      },
+      {
+        "a": "mar_d_p1",
+        "b": "mar_d_p9",
+        "gates": [],
+        "id": "mar_d_p1~mar_d_p9",
+        "kind": "adjacent",
+        "length": 20.73,
+        "passable": true,
+        "roads": [
+          "mar_artery_2"
+        ]
+      },
+      {
+        "a": "mar_d_p20",
+        "b": "mar_d_p23",
+        "gates": [],
+        "id": "mar_d_p20~mar_d_p23",
+        "kind": "adjacent",
+        "length": 31.2,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p20",
+        "b": "mar_d_p6",
+        "gates": [],
+        "id": "mar_d_p20~mar_d_p6",
+        "kind": "adjacent",
+        "length": 23.67,
+        "passable": true,
+        "roads": [
+          "mar_artery_13"
+        ]
+      },
+      {
+        "a": "mar_d_p20",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p20~outside",
+        "kind": "wall",
+        "length": 49.8,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p21",
+        "b": "mar_d_p7",
+        "gates": [],
+        "id": "mar_d_p21~mar_d_p7",
+        "kind": "adjacent",
+        "length": 22.84,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p21",
+        "b": "outside",
+        "gates": [
+          "mar_gate_3"
+        ],
+        "id": "mar_d_p21~outside",
+        "kind": "wall",
+        "length": 79.86,
+        "passable": false,
+        "roads": [
+          "mar_artery_3"
+        ]
+      },
+      {
+        "a": "mar_d_p22",
+        "b": "mar_d_p8",
+        "gates": [],
+        "id": "mar_d_p22~mar_d_p8",
+        "kind": "adjacent",
+        "length": 31.41,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p22",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p22~outside",
+        "kind": "wall",
+        "length": 83.59,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p23",
+        "b": "mar_d_p6",
+        "gates": [],
+        "id": "mar_d_p23~mar_d_p6",
+        "kind": "adjacent",
+        "length": 8.63,
+        "passable": true,
+        "roads": [
+          "mar_artery_14"
+        ]
+      },
+      {
+        "a": "mar_d_p23",
+        "b": "mar_d_p9",
+        "gates": [],
+        "id": "mar_d_p23~mar_d_p9",
+        "kind": "adjacent",
+        "length": 25.9,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p23",
+        "b": "outside",
+        "gates": [],
+        "id": "mar_d_p23~outside",
+        "kind": "wall",
+        "length": 79.44,
+        "passable": false,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p2",
+        "b": "mar_d_p4",
+        "gates": [],
+        "id": "mar_d_p2~mar_d_p4",
+        "kind": "adjacent",
+        "length": 11.73,
+        "passable": true,
+        "roads": [
+          "mar_artery_3"
+        ]
+      },
+      {
+        "a": "mar_d_p2",
+        "b": "mar_d_p5",
+        "gates": [],
+        "id": "mar_d_p2~mar_d_p5",
+        "kind": "adjacent",
+        "length": 27.81,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p2",
+        "b": "mar_d_p7",
+        "gates": [],
+        "id": "mar_d_p2~mar_d_p7",
+        "kind": "adjacent",
+        "length": 14.66,
+        "passable": true,
+        "roads": [
+          "mar_artery_3"
+        ]
+      },
+      {
+        "a": "mar_d_p4",
+        "b": "mar_d_p7",
+        "gates": [],
+        "id": "mar_d_p4~mar_d_p7",
+        "kind": "adjacent",
+        "length": 36.99,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p5",
+        "b": "mar_d_p8",
+        "gates": [],
+        "id": "mar_d_p5~mar_d_p8",
+        "kind": "adjacent",
+        "length": 33.88,
+        "passable": true,
+        "roads": [
+          "mar_artery_0"
+        ]
+      },
+      {
+        "a": "mar_d_p6",
+        "b": "mar_d_p9",
+        "gates": [],
+        "id": "mar_d_p6~mar_d_p9",
+        "kind": "adjacent",
+        "length": 37.68,
+        "passable": true,
+        "roads": []
+      },
+      {
+        "a": "mar_d_p9",
+        "b": "outside",
+        "gates": [
+          "mar_gate_2"
+        ],
+        "id": "mar_d_p9~outside",
+        "kind": "wall",
+        "length": 17.41,
+        "passable": false,
+        "roads": []
+      }
+    ],
+    "nodes": [
+      {
+        "id": "mar_d_p0",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p1",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p2",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p4",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p5",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p6",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p7",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p8",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p9",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p10",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p11",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p12",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p13",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p14",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p15",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p16",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p17",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p18",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p19",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p20",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p21",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p22",
+        "kind": "district"
+      },
+      {
+        "id": "mar_d_p23",
+        "kind": "district"
+      },
+      {
+        "id": "outside",
+        "kind": "outside"
+      }
+    ]
+  },
+  "districts": [
+    {
+      "area": 2393.77,
+      "id": "mar_d_p0",
+      "inside_wall": true,
+      "key": "p0",
+      "kind": "core",
+      "label": "Central Plaza",
+      "landmarks": [
+        "mar_plaza"
+      ],
+      "polygon": [
+        [
+          477.17,
+          503.05
+        ],
+        [
+          470.93,
+          504.8
+        ],
+        [
+          464.71,
+          506.49
+        ],
+        [
+          459.9,
+          513.22
+        ],
+        [
+          453.46,
+          514.87
+        ],
+        [
+          447.0,
+          516.69
+        ],
+        [
+          440.38,
+          518.54
+        ],
+        [
+          433.0,
+          514.01
+        ],
+        [
+          425.62,
+          509.49
+        ],
+        [
+          423.57,
+          503.19
+        ],
+        [
+          421.53,
+          497.07
+        ],
+        [
+          428.14,
+          490.84
+        ],
+        [
+          434.5,
+          484.49
+        ],
+        [
+          440.64,
+          478.14
+        ],
+        [
+          447.05,
+          471.81
+        ],
+        [
+          447.79,
+          466.38
+        ],
+        [
+          456.46,
+          465.28
+        ],
+        [
+          465.21,
+          464.26
+        ],
+        [
+          474.0,
+          463.17
+        ],
+        [
+          482.67,
+          462.13
+        ],
+        [
+          484.93,
+          470.21
+        ],
+        [
+          486.8,
+          478.19
+        ],
+        [
+          488.47,
+          486.1
+        ],
+        [
+          482.78,
+          494.77
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1212.74,
+      "id": "mar_d_p1",
+      "inside_wall": true,
+      "key": "p1",
+      "kind": "market",
+      "label": "Market Ward 1",
+      "landmarks": [],
+      "polygon": [
+        [
+          488.66,
+          449.25
+        ],
+        [
+          485.64,
+          455.62
+        ],
+        [
+          482.67,
+          462.13
+        ],
+        [
+          474.0,
+          463.17
+        ],
+        [
+          465.21,
+          464.26
+        ],
+        [
+          456.46,
+          465.28
+        ],
+        [
+          447.79,
+          466.38
+        ],
+        [
+          444.32,
+          460.65
+        ],
+        [
+          444.59,
+          453.79
+        ],
+        [
+          444.91,
+          446.88
+        ],
+        [
+          445.13,
+          439.94
+        ],
+        [
+          450.49,
+          434.91
+        ],
+        [
+          455.91,
+          429.87
+        ],
+        [
+          461.19,
+          424.94
+        ],
+        [
+          467.81,
+          430.8
+        ],
+        [
+          474.7,
+          436.86
+        ],
+        [
+          481.47,
+          443.01
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1417.27,
+      "id": "mar_d_p2",
+      "inside_wall": true,
+      "key": "p2",
+      "kind": "residential",
+      "label": "Residential Ward 1",
+      "landmarks": [],
+      "polygon": [
+        [
+          521.5,
+          456.91
+        ],
+        [
+          522.24,
+          463.75
+        ],
+        [
+          522.89,
+          470.67
+        ],
+        [
+          523.55,
+          477.61
+        ],
+        [
+          519.89,
+          483.15
+        ],
+        [
+          516.16,
+          488.73
+        ],
+        [
+          507.01,
+          487.83
+        ],
+        [
+          497.8,
+          486.99
+        ],
+        [
+          488.47,
+          486.1
+        ],
+        [
+          486.8,
+          478.19
+        ],
+        [
+          484.93,
+          470.21
+        ],
+        [
+          482.67,
+          462.13
+        ],
+        [
+          485.64,
+          455.62
+        ],
+        [
+          488.66,
+          449.25
+        ],
+        [
+          494.1,
+          446.88
+        ],
+        [
+          499.39,
+          444.51
+        ],
+        [
+          506.47,
+          446.25
+        ],
+        [
+          513.67,
+          447.83
+        ],
+        [
+          517.64,
+          452.31
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1071.85,
+      "id": "mar_d_p4",
+      "inside_wall": true,
+      "key": "p4",
+      "kind": "residential",
+      "label": "Residential Ward 2",
+      "landmarks": [],
+      "polygon": [
+        [
+          499.39,
+          444.51
+        ],
+        [
+          494.1,
+          446.88
+        ],
+        [
+          488.66,
+          449.25
+        ],
+        [
+          481.47,
+          443.01
+        ],
+        [
+          474.7,
+          436.86
+        ],
+        [
+          467.81,
+          430.8
+        ],
+        [
+          461.19,
+          424.94
+        ],
+        [
+          461.88,
+          419.98
+        ],
+        [
+          468.78,
+          414.93
+        ],
+        [
+          476.12,
+          409.83
+        ],
+        [
+          483.75,
+          404.65
+        ],
+        [
+          489.88,
+          406.19
+        ],
+        [
+          495.98,
+          407.68
+        ],
+        [
+          496.63,
+          416.69
+        ],
+        [
+          497.47,
+          425.8
+        ],
+        [
+          498.42,
+          435.2
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1130.01,
+      "id": "mar_d_p5",
+      "inside_wall": true,
+      "key": "p5",
+      "kind": "market",
+      "label": "Market Ward 2",
+      "landmarks": [],
+      "polygon": [
+        [
+          516.16,
+          488.73
+        ],
+        [
+          517.3,
+          495.8
+        ],
+        [
+          518.27,
+          502.83
+        ],
+        [
+          519.29,
+          509.79
+        ],
+        [
+          513.04,
+          515.91
+        ],
+        [
+          506.64,
+          522.09
+        ],
+        [
+          500.25,
+          527.85
+        ],
+        [
+          494.4,
+          521.46
+        ],
+        [
+          488.75,
+          515.47
+        ],
+        [
+          483.02,
+          509.4
+        ],
+        [
+          477.17,
+          503.05
+        ],
+        [
+          482.78,
+          494.77
+        ],
+        [
+          488.47,
+          486.1
+        ],
+        [
+          497.8,
+          486.99
+        ],
+        [
+          507.01,
+          487.83
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1154.04,
+      "id": "mar_d_p6",
+      "inside_wall": true,
+      "key": "p6",
+      "kind": "market",
+      "label": "Market Ward 3",
+      "landmarks": [],
+      "polygon": [
+        [
+          444.32,
+          460.65
+        ],
+        [
+          447.79,
+          466.38
+        ],
+        [
+          447.05,
+          471.81
+        ],
+        [
+          440.64,
+          478.14
+        ],
+        [
+          434.5,
+          484.49
+        ],
+        [
+          428.14,
+          490.84
+        ],
+        [
+          421.53,
+          497.07
+        ],
+        [
+          414.86,
+          493.56
+        ],
+        [
+          408.13,
+          490.1
+        ],
+        [
+          405.98,
+          482.61
+        ],
+        [
+          403.89,
+          475.1
+        ],
+        [
+          401.81,
+          467.29
+        ],
+        [
+          406.65,
+          460.14
+        ],
+        [
+          416.09,
+          460.4
+        ],
+        [
+          425.44,
+          460.58
+        ],
+        [
+          434.77,
+          460.63
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1049.89,
+      "id": "mar_d_p7",
+      "inside_wall": true,
+      "key": "p7",
+      "kind": "residential",
+      "label": "Residential Ward 3",
+      "landmarks": [],
+      "polygon": [
+        [
+          530.76,
+          413.3
+        ],
+        [
+          526.84,
+          422.38
+        ],
+        [
+          522.56,
+          430.78
+        ],
+        [
+          518.05,
+          439.23
+        ],
+        [
+          513.67,
+          447.83
+        ],
+        [
+          506.47,
+          446.25
+        ],
+        [
+          499.39,
+          444.51
+        ],
+        [
+          498.42,
+          435.2
+        ],
+        [
+          497.47,
+          425.8
+        ],
+        [
+          496.63,
+          416.69
+        ],
+        [
+          495.98,
+          407.68
+        ],
+        [
+          503.25,
+          405.21
+        ],
+        [
+          510.55,
+          402.67
+        ],
+        [
+          517.68,
+          406.42
+        ],
+        [
+          524.38,
+          409.75
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1087.03,
+      "id": "mar_d_p8",
+      "inside_wall": true,
+      "key": "p8",
+      "kind": "market",
+      "label": "Market Ward 4",
+      "landmarks": [],
+      "polygon": [
+        [
+          500.25,
+          527.85
+        ],
+        [
+          499.37,
+          534.13
+        ],
+        [
+          492.32,
+          537.69
+        ],
+        [
+          485.31,
+          541.41
+        ],
+        [
+          478.66,
+          545.52
+        ],
+        [
+          472.07,
+          549.62
+        ],
+        [
+          471.9,
+          549.56
+        ],
+        [
+          468.56,
+          540.1
+        ],
+        [
+          465.54,
+          531.08
+        ],
+        [
+          462.8,
+          522.22
+        ],
+        [
+          459.9,
+          513.22
+        ],
+        [
+          464.71,
+          506.49
+        ],
+        [
+          470.93,
+          504.8
+        ],
+        [
+          477.17,
+          503.05
+        ],
+        [
+          483.02,
+          509.4
+        ],
+        [
+          488.75,
+          515.47
+        ],
+        [
+          494.4,
+          521.46
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1158.67,
+      "id": "mar_d_p9",
+      "inside_wall": true,
+      "key": "p9",
+      "kind": "residential",
+      "label": "Residential Ward 4",
+      "landmarks": [],
+      "polygon": [
+        [
+          445.13,
+          439.94
+        ],
+        [
+          444.91,
+          446.88
+        ],
+        [
+          444.59,
+          453.79
+        ],
+        [
+          444.32,
+          460.65
+        ],
+        [
+          434.77,
+          460.63
+        ],
+        [
+          425.44,
+          460.58
+        ],
+        [
+          416.09,
+          460.4
+        ],
+        [
+          406.65,
+          460.14
+        ],
+        [
+          405.52,
+          451.79
+        ],
+        [
+          404.19,
+          442.99
+        ],
+        [
+          403.02,
+          434.5
+        ],
+        [
+          410.34,
+          429.79
+        ],
+        [
+          417.66,
+          425.08
+        ],
+        [
+          424.7,
+          428.95
+        ],
+        [
+          431.62,
+          432.98
+        ],
+        [
+          438.31,
+          436.42
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1070.97,
+      "id": "mar_d_p10",
+      "inside_wall": true,
+      "key": "p10",
+      "kind": "craft",
+      "label": "Craft Quarter 1",
+      "landmarks": [],
+      "polygon": [
+        [
+          555.89,
+          432.71
+        ],
+        [
+          555.21,
+          439.19
+        ],
+        [
+          554.54,
+          445.68
+        ],
+        [
+          546.62,
+          448.37
+        ],
+        [
+          538.58,
+          451.31
+        ],
+        [
+          530.1,
+          454.1
+        ],
+        [
+          521.5,
+          456.91
+        ],
+        [
+          517.64,
+          452.31
+        ],
+        [
+          513.67,
+          447.83
+        ],
+        [
+          518.05,
+          439.23
+        ],
+        [
+          522.56,
+          430.78
+        ],
+        [
+          526.84,
+          422.38
+        ],
+        [
+          530.76,
+          413.3
+        ],
+        [
+          532.72,
+          413.11
+        ],
+        [
+          538.51,
+          418.01
+        ],
+        [
+          544.31,
+          422.91
+        ],
+        [
+          550.1,
+          427.81
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1097.2,
+      "id": "mar_d_p11",
+      "inside_wall": true,
+      "key": "p11",
+      "kind": "residential",
+      "label": "Residential Ward 5",
+      "landmarks": [],
+      "polygon": [
+        [
+          471.9,
+          549.56
+        ],
+        [
+          463.37,
+          551.73
+        ],
+        [
+          454.83,
+          553.9
+        ],
+        [
+          446.3,
+          556.08
+        ],
+        [
+          437.77,
+          558.25
+        ],
+        [
+          435.89,
+          556.25
+        ],
+        [
+          436.39,
+          546.87
+        ],
+        [
+          437.8,
+          537.76
+        ],
+        [
+          439.23,
+          528.24
+        ],
+        [
+          440.38,
+          518.54
+        ],
+        [
+          447.0,
+          516.69
+        ],
+        [
+          453.46,
+          514.87
+        ],
+        [
+          459.9,
+          513.22
+        ],
+        [
+          462.8,
+          522.22
+        ],
+        [
+          465.54,
+          531.08
+        ],
+        [
+          468.56,
+          540.1
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1223.14,
+      "id": "mar_d_p12",
+      "inside_wall": true,
+      "key": "p12",
+      "kind": "residential",
+      "label": "Residential Ward 6",
+      "landmarks": [],
+      "polygon": [
+        [
+          461.88,
+          419.98
+        ],
+        [
+          461.19,
+          424.94
+        ],
+        [
+          455.91,
+          429.87
+        ],
+        [
+          450.49,
+          434.91
+        ],
+        [
+          445.13,
+          439.94
+        ],
+        [
+          438.31,
+          436.42
+        ],
+        [
+          431.62,
+          432.98
+        ],
+        [
+          424.7,
+          428.95
+        ],
+        [
+          417.66,
+          425.08
+        ],
+        [
+          419.5,
+          415.84
+        ],
+        [
+          421.33,
+          406.6
+        ],
+        [
+          423.17,
+          397.36
+        ],
+        [
+          430.49,
+          396.69
+        ],
+        [
+          437.8,
+          396.03
+        ],
+        [
+          444.05,
+          402.36
+        ],
+        [
+          450.3,
+          408.78
+        ],
+        [
+          456.08,
+          414.45
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1141.66,
+      "id": "mar_d_p13",
+      "inside_wall": true,
+      "key": "p13",
+      "kind": "craft",
+      "label": "Craft Quarter 2",
+      "landmarks": [],
+      "polygon": [
+        [
+          565.93,
+          463.43
+        ],
+        [
+          561.94,
+          469.97
+        ],
+        [
+          557.94,
+          476.5
+        ],
+        [
+          553.95,
+          483.04
+        ],
+        [
+          546.46,
+          481.82
+        ],
+        [
+          539.39,
+          480.68
+        ],
+        [
+          531.52,
+          479.2
+        ],
+        [
+          523.55,
+          477.61
+        ],
+        [
+          522.89,
+          470.67
+        ],
+        [
+          522.24,
+          463.75
+        ],
+        [
+          521.5,
+          456.91
+        ],
+        [
+          530.1,
+          454.1
+        ],
+        [
+          538.58,
+          451.31
+        ],
+        [
+          546.62,
+          448.37
+        ],
+        [
+          554.54,
+          445.68
+        ],
+        [
+          558.34,
+          451.6
+        ],
+        [
+          562.13,
+          457.51
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1190.89,
+      "id": "mar_d_p14",
+      "inside_wall": true,
+      "key": "p14",
+      "kind": "residential",
+      "label": "Residential Ward 7",
+      "landmarks": [],
+      "polygon": [
+        [
+          435.89,
+          556.25
+        ],
+        [
+          428.23,
+          554.4
+        ],
+        [
+          420.56,
+          552.56
+        ],
+        [
+          412.9,
+          550.72
+        ],
+        [
+          405.24,
+          548.87
+        ],
+        [
+          403.4,
+          541.21
+        ],
+        [
+          401.57,
+          533.56
+        ],
+        [
+          407.57,
+          527.74
+        ],
+        [
+          413.78,
+          521.91
+        ],
+        [
+          419.72,
+          515.7
+        ],
+        [
+          425.62,
+          509.49
+        ],
+        [
+          433.0,
+          514.01
+        ],
+        [
+          440.38,
+          518.54
+        ],
+        [
+          439.23,
+          528.24
+        ],
+        [
+          437.8,
+          537.76
+        ],
+        [
+          436.39,
+          546.87
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1234.65,
+      "id": "mar_d_p15",
+      "inside_wall": true,
+      "key": "p15",
+      "kind": "craft",
+      "label": "Craft Quarter 3",
+      "landmarks": [],
+      "polygon": [
+        [
+          483.75,
+          404.65
+        ],
+        [
+          476.12,
+          409.83
+        ],
+        [
+          468.78,
+          414.93
+        ],
+        [
+          461.88,
+          419.98
+        ],
+        [
+          456.08,
+          414.45
+        ],
+        [
+          450.3,
+          408.78
+        ],
+        [
+          444.05,
+          402.36
+        ],
+        [
+          437.8,
+          396.03
+        ],
+        [
+          442.94,
+          390.34
+        ],
+        [
+          448.08,
+          384.65
+        ],
+        [
+          453.22,
+          378.96
+        ],
+        [
+          458.36,
+          373.27
+        ],
+        [
+          465.62,
+          375.39
+        ],
+        [
+          472.87,
+          377.52
+        ],
+        [
+          476.84,
+          386.99
+        ],
+        [
+          480.44,
+          396.38
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1222.12,
+      "id": "mar_d_p16",
+      "inside_wall": true,
+      "key": "p16",
+      "kind": "residential",
+      "label": "Residential Ward 8",
+      "landmarks": [],
+      "polygon": [
+        [
+          553.95,
+          483.04
+        ],
+        [
+          555.86,
+          489.67
+        ],
+        [
+          557.76,
+          496.3
+        ],
+        [
+          559.67,
+          502.93
+        ],
+        [
+          552.92,
+          507.54
+        ],
+        [
+          546.16,
+          512.15
+        ],
+        [
+          539.41,
+          516.76
+        ],
+        [
+          532.77,
+          514.4
+        ],
+        [
+          526.39,
+          512.32
+        ],
+        [
+          519.29,
+          509.79
+        ],
+        [
+          518.27,
+          502.83
+        ],
+        [
+          517.3,
+          495.8
+        ],
+        [
+          516.16,
+          488.73
+        ],
+        [
+          519.89,
+          483.15
+        ],
+        [
+          523.55,
+          477.61
+        ],
+        [
+          531.52,
+          479.2
+        ],
+        [
+          539.39,
+          480.68
+        ],
+        [
+          546.46,
+          481.82
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1229.11,
+      "id": "mar_d_p17",
+      "inside_wall": true,
+      "key": "p17",
+      "kind": "residential",
+      "label": "Residential Ward 9",
+      "landmarks": [],
+      "polygon": [
+        [
+          421.53,
+          497.07
+        ],
+        [
+          423.57,
+          503.19
+        ],
+        [
+          425.62,
+          509.49
+        ],
+        [
+          419.72,
+          515.7
+        ],
+        [
+          413.78,
+          521.91
+        ],
+        [
+          407.57,
+          527.74
+        ],
+        [
+          401.57,
+          533.56
+        ],
+        [
+          394.23,
+          528.96
+        ],
+        [
+          386.9,
+          524.37
+        ],
+        [
+          379.56,
+          519.77
+        ],
+        [
+          379.94,
+          512.3
+        ],
+        [
+          380.33,
+          504.84
+        ],
+        [
+          387.46,
+          501.56
+        ],
+        [
+          394.82,
+          498.31
+        ],
+        [
+          401.48,
+          494.23
+        ],
+        [
+          408.13,
+          490.1
+        ],
+        [
+          414.86,
+          493.56
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1377.12,
+      "id": "mar_d_p18",
+      "inside_wall": true,
+      "key": "p18",
+      "kind": "craft",
+      "label": "Craft Quarter 4",
+      "landmarks": [],
+      "polygon": [
+        [
+          515.14,
+          371.06
+        ],
+        [
+          514.16,
+          379.32
+        ],
+        [
+          513.15,
+          388.0
+        ],
+        [
+          511.81,
+          395.55
+        ],
+        [
+          510.55,
+          402.67
+        ],
+        [
+          503.25,
+          405.21
+        ],
+        [
+          495.98,
+          407.68
+        ],
+        [
+          489.88,
+          406.19
+        ],
+        [
+          483.75,
+          404.65
+        ],
+        [
+          480.44,
+          396.38
+        ],
+        [
+          476.84,
+          386.99
+        ],
+        [
+          472.87,
+          377.52
+        ],
+        [
+          480.56,
+          372.9
+        ],
+        [
+          488.24,
+          368.29
+        ],
+        [
+          495.93,
+          363.68
+        ],
+        [
+          503.61,
+          359.06
+        ],
+        [
+          509.38,
+          365.06
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1242.64,
+      "id": "mar_d_p19",
+      "inside_wall": true,
+      "key": "p19",
+      "kind": "residential",
+      "label": "Residential Ward 10",
+      "landmarks": [],
+      "polygon": [
+        [
+          539.41,
+          516.76
+        ],
+        [
+          540.11,
+          524.41
+        ],
+        [
+          540.82,
+          532.07
+        ],
+        [
+          541.52,
+          539.72
+        ],
+        [
+          542.22,
+          547.37
+        ],
+        [
+          533.75,
+          548.54
+        ],
+        [
+          525.29,
+          549.72
+        ],
+        [
+          516.82,
+          550.89
+        ],
+        [
+          511.05,
+          545.28
+        ],
+        [
+          505.28,
+          539.69
+        ],
+        [
+          499.37,
+          534.13
+        ],
+        [
+          500.25,
+          527.85
+        ],
+        [
+          506.64,
+          522.09
+        ],
+        [
+          513.04,
+          515.91
+        ],
+        [
+          519.29,
+          509.79
+        ],
+        [
+          526.39,
+          512.32
+        ],
+        [
+          532.77,
+          514.4
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1260.55,
+      "id": "mar_d_p20",
+      "inside_wall": true,
+      "key": "p20",
+      "kind": "residential",
+      "label": "Residential Ward 11",
+      "landmarks": [],
+      "polygon": [
+        [
+          408.13,
+          490.1
+        ],
+        [
+          401.48,
+          494.23
+        ],
+        [
+          394.82,
+          498.31
+        ],
+        [
+          387.46,
+          501.56
+        ],
+        [
+          380.33,
+          504.84
+        ],
+        [
+          373.59,
+          498.55
+        ],
+        [
+          366.85,
+          492.25
+        ],
+        [
+          360.11,
+          485.96
+        ],
+        [
+          363.62,
+          479.47
+        ],
+        [
+          367.13,
+          472.98
+        ],
+        [
+          370.64,
+          466.49
+        ],
+        [
+          378.51,
+          466.85
+        ],
+        [
+          386.68,
+          467.47
+        ],
+        [
+          394.31,
+          467.35
+        ],
+        [
+          401.81,
+          467.29
+        ],
+        [
+          403.89,
+          475.1
+        ],
+        [
+          405.98,
+          482.61
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1223.62,
+      "id": "mar_d_p21",
+      "inside_wall": true,
+      "key": "p21",
+      "kind": "craft",
+      "label": "Craft Quarter 5",
+      "landmarks": [],
+      "polygon": [
+        [
+          548.25,
+          373.74
+        ],
+        [
+          550.54,
+          379.08
+        ],
+        [
+          552.82,
+          384.41
+        ],
+        [
+          547.8,
+          391.59
+        ],
+        [
+          542.77,
+          398.76
+        ],
+        [
+          537.75,
+          405.94
+        ],
+        [
+          532.72,
+          413.11
+        ],
+        [
+          530.76,
+          413.3
+        ],
+        [
+          524.38,
+          409.75
+        ],
+        [
+          517.68,
+          406.42
+        ],
+        [
+          510.55,
+          402.67
+        ],
+        [
+          511.81,
+          395.55
+        ],
+        [
+          513.15,
+          388.0
+        ],
+        [
+          514.16,
+          379.32
+        ],
+        [
+          515.14,
+          371.06
+        ],
+        [
+          523.42,
+          371.73
+        ],
+        [
+          531.69,
+          372.4
+        ],
+        [
+          539.97,
+          373.07
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1307.83,
+      "id": "mar_d_p22",
+      "inside_wall": true,
+      "key": "p22",
+      "kind": "residential",
+      "label": "Residential Ward 12",
+      "landmarks": [],
+      "polygon": [
+        [
+          516.82,
+          550.89
+        ],
+        [
+          513.74,
+          558.71
+        ],
+        [
+          510.65,
+          566.52
+        ],
+        [
+          507.57,
+          574.34
+        ],
+        [
+          504.48,
+          582.16
+        ],
+        [
+          497.33,
+          579.61
+        ],
+        [
+          490.17,
+          577.05
+        ],
+        [
+          483.02,
+          574.5
+        ],
+        [
+          479.37,
+          566.21
+        ],
+        [
+          475.72,
+          557.91
+        ],
+        [
+          472.07,
+          549.62
+        ],
+        [
+          478.66,
+          545.52
+        ],
+        [
+          485.31,
+          541.41
+        ],
+        [
+          492.32,
+          537.69
+        ],
+        [
+          499.37,
+          534.13
+        ],
+        [
+          505.28,
+          539.69
+        ],
+        [
+          511.05,
+          545.28
+        ]
+      ],
+      "waterfront": false
+    },
+    {
+      "area": 1453.83,
+      "id": "mar_d_p23",
+      "inside_wall": true,
+      "key": "p23",
+      "kind": "residential",
+      "label": "Residential Ward 13",
+      "landmarks": [],
+      "polygon": [
+        [
+          403.02,
+          434.5
+        ],
+        [
+          404.19,
+          442.99
+        ],
+        [
+          405.52,
+          451.79
+        ],
+        [
+          406.65,
+          460.14
+        ],
+        [
+          401.81,
+          467.29
+        ],
+        [
+          394.31,
+          467.35
+        ],
+        [
+          386.68,
+          467.47
+        ],
+        [
+          378.51,
+          466.85
+        ],
+        [
+          370.64,
+          466.49
+        ],
+        [
+          366.22,
+          457.9
+        ],
+        [
+          361.81,
+          449.31
+        ],
+        [
+          357.39,
+          440.72
+        ],
+        [
+          364.3,
+          437.25
+        ],
+        [
+          371.2,
+          433.79
+        ],
+        [
+          378.11,
+          430.33
+        ],
+        [
+          385.02,
+          426.86
+        ],
+        [
+          394.02,
+          430.68
+        ]
+      ],
+      "waterfront": false
+    }
+  ],
+  "footprint": [
+    [
+      437.8,
+      396.03
+    ],
+    [
+      442.94,
+      390.34
+    ],
+    [
+      448.08,
+      384.65
+    ],
+    [
+      453.22,
+      378.96
+    ],
+    [
+      458.36,
+      373.27
+    ],
+    [
+      465.62,
+      375.39
+    ],
+    [
+      472.87,
+      377.52
+    ],
+    [
+      480.56,
+      372.9
+    ],
+    [
+      488.24,
+      368.29
+    ],
+    [
+      495.93,
+      363.68
+    ],
+    [
+      503.61,
+      359.06
+    ],
+    [
+      509.38,
+      365.06
+    ],
+    [
+      515.14,
+      371.06
+    ],
+    [
+      523.42,
+      371.73
+    ],
+    [
+      531.69,
+      372.4
+    ],
+    [
+      539.97,
+      373.07
+    ],
+    [
+      548.25,
+      373.74
+    ],
+    [
+      550.54,
+      379.08
+    ],
+    [
+      552.82,
+      384.41
+    ],
+    [
+      547.8,
+      391.59
+    ],
+    [
+      542.77,
+      398.76
+    ],
+    [
+      537.75,
+      405.94
+    ],
+    [
+      532.72,
+      413.11
+    ],
+    [
+      538.51,
+      418.01
+    ],
+    [
+      544.31,
+      422.91
+    ],
+    [
+      550.1,
+      427.81
+    ],
+    [
+      555.89,
+      432.71
+    ],
+    [
+      555.21,
+      439.19
+    ],
+    [
+      554.54,
+      445.68
+    ],
+    [
+      558.34,
+      451.6
+    ],
+    [
+      562.13,
+      457.51
+    ],
+    [
+      565.93,
+      463.43
+    ],
+    [
+      561.94,
+      469.97
+    ],
+    [
+      557.94,
+      476.5
+    ],
+    [
+      553.95,
+      483.04
+    ],
+    [
+      555.86,
+      489.67
+    ],
+    [
+      557.76,
+      496.3
+    ],
+    [
+      559.67,
+      502.93
+    ],
+    [
+      552.92,
+      507.54
+    ],
+    [
+      546.16,
+      512.15
+    ],
+    [
+      539.41,
+      516.76
+    ],
+    [
+      540.11,
+      524.41
+    ],
+    [
+      540.82,
+      532.07
+    ],
+    [
+      541.52,
+      539.72
+    ],
+    [
+      542.22,
+      547.37
+    ],
+    [
+      533.75,
+      548.54
+    ],
+    [
+      525.29,
+      549.72
+    ],
+    [
+      516.82,
+      550.89
+    ],
+    [
+      513.74,
+      558.71
+    ],
+    [
+      510.65,
+      566.52
+    ],
+    [
+      507.57,
+      574.34
+    ],
+    [
+      504.48,
+      582.16
+    ],
+    [
+      497.33,
+      579.61
+    ],
+    [
+      490.17,
+      577.05
+    ],
+    [
+      483.02,
+      574.5
+    ],
+    [
+      479.37,
+      566.21
+    ],
+    [
+      475.72,
+      557.91
+    ],
+    [
+      472.07,
+      549.62
+    ],
+    [
+      471.9,
+      549.56
+    ],
+    [
+      463.37,
+      551.73
+    ],
+    [
+      454.83,
+      553.9
+    ],
+    [
+      446.3,
+      556.08
+    ],
+    [
+      437.77,
+      558.25
+    ],
+    [
+      435.89,
+      556.25
+    ],
+    [
+      428.23,
+      554.4
+    ],
+    [
+      420.56,
+      552.56
+    ],
+    [
+      412.9,
+      550.72
+    ],
+    [
+      405.24,
+      548.87
+    ],
+    [
+      403.4,
+      541.21
+    ],
+    [
+      401.57,
+      533.56
+    ],
+    [
+      394.23,
+      528.96
+    ],
+    [
+      386.9,
+      524.37
+    ],
+    [
+      379.56,
+      519.77
+    ],
+    [
+      379.94,
+      512.3
+    ],
+    [
+      380.33,
+      504.84
+    ],
+    [
+      373.59,
+      498.55
+    ],
+    [
+      366.85,
+      492.25
+    ],
+    [
+      360.11,
+      485.96
+    ],
+    [
+      363.62,
+      479.47
+    ],
+    [
+      367.13,
+      472.98
+    ],
+    [
+      370.64,
+      466.49
+    ],
+    [
+      366.22,
+      457.9
+    ],
+    [
+      361.81,
+      449.31
+    ],
+    [
+      357.39,
+      440.72
+    ],
+    [
+      364.3,
+      437.25
+    ],
+    [
+      371.2,
+      433.79
+    ],
+    [
+      378.11,
+      430.33
+    ],
+    [
+      385.02,
+      426.86
+    ],
+    [
+      394.02,
+      430.68
+    ],
+    [
+      403.02,
+      434.5
+    ],
+    [
+      410.34,
+      429.79
+    ],
+    [
+      417.66,
+      425.08
+    ],
+    [
+      419.5,
+      415.84
+    ],
+    [
+      421.33,
+      406.6
+    ],
+    [
+      423.17,
+      397.36
+    ],
+    [
+      430.49,
+      396.69
+    ]
+  ],
+  "format_version": 1,
+  "gates": [
+    {
+      "at": [
+        542.22,
+        547.37
+      ],
+      "id": "mar_gate_0",
+      "kind": "gate",
+      "normal": [
+        0.8338,
+        0.5521
+      ],
+      "road": "mar_artery_0",
+      "wall": "mar_wall_outer"
+    },
+    {
+      "at": [
+        401.57,
+        533.56
+      ],
+      "id": "mar_gate_1",
+      "kind": "gate",
+      "normal": [
+        -0.7507,
+        0.6606
+      ],
+      "road": "mar_artery_1",
+      "wall": "mar_wall_outer"
+    },
+    {
+      "at": [
+        417.66,
+        425.08
+      ],
+      "id": "mar_gate_2",
+      "kind": "gate",
+      "normal": [
+        -0.8781,
+        -0.4785
+      ],
+      "road": "mar_artery_2",
+      "wall": "mar_wall_outer"
+    },
+    {
+      "at": [
+        552.82,
+        384.41
+      ],
+      "id": "mar_gate_3",
+      "kind": "gate",
+      "normal": [
+        0.9287,
+        0.3709
+      ],
+      "road": "mar_artery_3",
+      "wall": "mar_wall_outer"
+    }
+  ],
+  "generator": "voronoi",
+  "graph": {
+    "edges": [
+      {
+        "a": "mar_gate_0",
+        "b": "mar_j_p19p22",
+        "class": "artery",
+        "id": "mar_gate_0~mar_j_p19p22",
+        "length": 25.64,
+        "passable": true,
+        "road": "mar_artery_0"
+      },
+      {
+        "a": "mar_gate_1",
+        "b": "mar_j_p0p14p17",
+        "class": "artery",
+        "id": "mar_gate_1~mar_j_p0p14p17",
+        "length": 34.04,
+        "passable": true,
+        "road": "mar_artery_1"
+      },
+      {
+        "a": "mar_gate_2",
+        "b": "mar_j_p1p9p12",
+        "class": "artery",
+        "id": "mar_gate_2~mar_j_p1p9p12",
+        "length": 31.24,
+        "passable": true,
+        "road": "mar_artery_2"
+      },
+      {
+        "a": "mar_gate_3",
+        "b": "mar_j_p10p21",
+        "class": "artery",
+        "id": "mar_gate_3~mar_j_p10p21",
+        "length": 35.04,
+        "passable": true,
+        "road": "mar_artery_3"
+      },
+      {
+        "a": "mar_j_p0p11p14",
+        "b": "mar_plaza",
+        "class": "artery",
+        "id": "mar_j_p0p11p14~mar_plaza",
+        "length": 32.41,
+        "passable": true,
+        "road": "mar_artery_4"
+      },
+      {
+        "a": "mar_j_p0p14p17",
+        "b": "mar_plaza",
+        "class": "artery",
+        "id": "mar_j_p0p14p17~mar_plaza",
+        "length": 36.03,
+        "passable": true,
+        "road": "mar_artery_1"
+      },
+      {
+        "a": "mar_j_p1p2p4",
+        "b": "mar_j_p0p1p2",
+        "class": "artery",
+        "id": "mar_j_p0p1p2~mar_j_p1p2p4",
+        "length": 14.21,
+        "passable": true,
+        "road": "mar_artery_3"
+      },
+      {
+        "a": "mar_j_p0p1p2",
+        "b": "mar_plaza",
+        "class": "artery",
+        "id": "mar_j_p0p1p2~mar_plaza",
+        "length": 38.67,
+        "passable": true,
+        "road": "mar_artery_3"
+      },
+      {
+        "a": "mar_j_p1p6p9",
+        "b": "mar_j_p0p1p6",
+        "class": "artery",
+        "id": "mar_j_p0p1p6~mar_j_p1p6p9",
+        "length": 6.7,
+        "passable": true,
+        "road": "mar_artery_2"
+      },
+      {
+        "a": "mar_j_p0p1p6",
+        "b": "mar_plaza",
+        "class": "artery",
+        "id": "mar_j_p0p1p6~mar_plaza",
+        "length": 25.17,
+        "passable": true,
+        "road": "mar_artery_2"
+      },
+      {
+        "a": "mar_j_p5p8p19",
+        "b": "mar_j_p0p5p8",
+        "class": "artery",
+        "id": "mar_j_p0p5p8~mar_j_p5p8p19",
+        "length": 33.88,
+        "passable": true,
+        "road": "mar_artery_0"
+      },
+      {
+        "a": "mar_j_p0p5p8",
+        "b": "mar_plaza",
+        "class": "artery",
+        "id": "mar_j_p0p5p8~mar_plaza",
+        "length": 24.76,
+        "passable": true,
+        "road": "mar_artery_0"
+      },
+      {
+        "a": "mar_j_p6p17p20",
+        "b": "mar_j_p0p6p17",
+        "class": "artery",
+        "id": "mar_j_p0p6p17~mar_j_p6p17p20",
+        "length": 15.1,
+        "passable": true,
+        "road": "mar_artery_12"
+      },
+      {
+        "a": "mar_j_p0p6p17",
+        "b": "mar_plaza",
+        "class": "artery",
+        "id": "mar_j_p0p6p17~mar_plaza",
+        "length": 35.19,
+        "passable": true,
+        "road": "mar_artery_12"
+      },
+      {
+        "a": "mar_j_p0p8p11",
+        "b": "mar_plaza",
+        "class": "artery",
+        "id": "mar_j_p0p8p11~mar_plaza",
+        "length": 23.38,
+        "passable": true,
+        "road": "mar_artery_5"
+      },
+      {
+        "a": "mar_j_p10p21",
+        "b": "mar_j_p7p10p21",
+        "class": "artery",
+        "id": "mar_j_p10p21~mar_j_p7p10p21",
+        "length": 1.97,
+        "passable": true,
+        "road": "mar_artery_3"
+      },
+      {
+        "a": "mar_j_p19p22",
+        "b": "mar_j_p8p19p22",
+        "class": "artery",
+        "id": "mar_j_p19p22~mar_j_p8p19p22",
+        "length": 24.2,
+        "passable": true,
+        "road": "mar_artery_0"
+      },
+      {
+        "a": "mar_j_p2p4p7",
+        "b": "mar_j_p1p2p4",
+        "class": "artery",
+        "id": "mar_j_p1p2p4~mar_j_p2p4p7",
+        "length": 11.73,
+        "passable": true,
+        "road": "mar_artery_3"
+      },
+      {
+        "a": "mar_j_p1p4p12",
+        "b": "mar_j_p1p9p12",
+        "class": "artery",
+        "id": "mar_j_p1p4p12~mar_j_p1p9p12",
+        "length": 21.98,
+        "passable": true,
+        "road": "mar_artery_8"
+      },
+      {
+        "a": "mar_j_p4p12p15",
+        "b": "mar_j_p1p4p12",
+        "class": "artery",
+        "id": "mar_j_p1p4p12~mar_j_p4p12p15",
+        "length": 5.01,
+        "passable": true,
+        "road": "mar_artery_8"
+      },
+      {
+        "a": "mar_j_p1p9p12",
+        "b": "mar_j_p1p6p9",
+        "class": "artery",
+        "id": "mar_j_p1p6p9~mar_j_p1p9p12",
+        "length": 20.73,
+        "passable": true,
+        "road": "mar_artery_2"
+      },
+      {
+        "a": "mar_j_p2p13p16",
+        "b": "mar_j_p2p10p13",
+        "class": "artery",
+        "id": "mar_j_p2p10p13~mar_j_p2p13p16",
+        "length": 20.8,
+        "passable": true,
+        "road": "mar_artery_7"
+      },
+      {
+        "a": "mar_j_p2p10p13",
+        "b": "mar_j_p2p7p10",
+        "class": "artery",
+        "id": "mar_j_p2p10p13~mar_j_p2p7p10",
+        "length": 11.99,
+        "passable": true,
+        "road": "mar_artery_6"
+      },
+      {
+        "a": "mar_j_p2p5p16",
+        "b": "mar_j_p2p13p16",
+        "class": "artery",
+        "id": "mar_j_p2p13p16~mar_j_p2p5p16",
+        "length": 13.35,
+        "passable": true,
+        "road": "mar_artery_10"
+      },
+      {
+        "a": "mar_j_p2p7p10",
+        "b": "mar_j_p2p4p7",
+        "class": "artery",
+        "id": "mar_j_p2p4p7~mar_j_p2p7p10",
+        "length": 14.66,
+        "passable": true,
+        "road": "mar_artery_3"
+      },
+      {
+        "a": "mar_j_p7p10p21",
+        "b": "mar_j_p2p7p10",
+        "class": "artery",
+        "id": "mar_j_p2p7p10~mar_j_p7p10p21",
+        "length": 38.55,
+        "passable": true,
+        "road": "mar_artery_3"
+      },
+      {
+        "a": "mar_j_p4p15p18",
+        "b": "mar_j_p4p12p15",
+        "class": "artery",
+        "id": "mar_j_p4p12p15~mar_j_p4p15p18",
+        "length": 26.71,
+        "passable": true,
+        "road": "mar_artery_9"
+      },
+      {
+        "a": "mar_j_p4p7p18",
+        "b": "mar_j_p4p15p18",
+        "class": "artery",
+        "id": "mar_j_p4p15p18~mar_j_p4p7p18",
+        "length": 12.6,
+        "passable": true,
+        "road": "mar_artery_11"
+      },
+      {
+        "a": "mar_j_p8p19p22",
+        "b": "mar_j_p5p8p19",
+        "class": "artery",
+        "id": "mar_j_p5p8p19~mar_j_p8p19p22",
+        "length": 6.34,
+        "passable": true,
+        "road": "mar_artery_0"
+      },
+      {
+        "a": "mar_j_p6p20p23",
+        "b": "mar_j_p6p17p20",
+        "class": "artery",
+        "id": "mar_j_p6p17p20~mar_j_p6p20p23",
+        "length": 23.67,
+        "passable": true,
+        "road": "mar_artery_13"
+      },
+      {
+        "a": "mar_j_p6p9p23",
+        "b": "mar_j_p6p20p23",
+        "class": "artery",
+        "id": "mar_j_p6p20p23~mar_j_p6p9p23",
+        "length": 8.63,
+        "passable": true,
+        "road": "mar_artery_14"
+      }
+    ],
+    "nodes": [
+      {
+        "at": [
+          542.22,
+          547.37
+        ],
+        "districts": [
+          "mar_d_p19"
+        ],
+        "id": "mar_gate_0",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          401.57,
+          533.56
+        ],
+        "districts": [
+          "mar_d_p14",
+          "mar_d_p17"
+        ],
+        "id": "mar_gate_1",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          417.66,
+          425.08
+        ],
+        "districts": [
+          "mar_d_p12",
+          "mar_d_p9"
+        ],
+        "id": "mar_gate_2",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          552.82,
+          384.41
+        ],
+        "districts": [
+          "mar_d_p21"
+        ],
+        "id": "mar_gate_3",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          440.38,
+          518.54
+        ],
+        "districts": [
+          "mar_d_p0",
+          "mar_d_p11",
+          "mar_d_p14"
+        ],
+        "id": "mar_j_p0p11p14",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          425.62,
+          509.49
+        ],
+        "districts": [
+          "mar_d_p0",
+          "mar_d_p14",
+          "mar_d_p17"
+        ],
+        "id": "mar_j_p0p14p17",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          482.67,
+          462.13
+        ],
+        "districts": [
+          "mar_d_p0",
+          "mar_d_p1",
+          "mar_d_p2"
+        ],
+        "id": "mar_j_p0p1p2",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          447.79,
+          466.38
+        ],
+        "districts": [
+          "mar_d_p0",
+          "mar_d_p1",
+          "mar_d_p6"
+        ],
+        "id": "mar_j_p0p1p6",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          477.17,
+          503.05
+        ],
+        "districts": [
+          "mar_d_p0",
+          "mar_d_p5",
+          "mar_d_p8"
+        ],
+        "id": "mar_j_p0p5p8",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          421.53,
+          497.07
+        ],
+        "districts": [
+          "mar_d_p0",
+          "mar_d_p17",
+          "mar_d_p6"
+        ],
+        "id": "mar_j_p0p6p17",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          459.9,
+          513.22
+        ],
+        "districts": [
+          "mar_d_p0",
+          "mar_d_p11",
+          "mar_d_p8"
+        ],
+        "id": "mar_j_p0p8p11",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          532.72,
+          413.11
+        ],
+        "districts": [
+          "mar_d_p10",
+          "mar_d_p21"
+        ],
+        "id": "mar_j_p10p21",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          516.82,
+          550.89
+        ],
+        "districts": [
+          "mar_d_p19",
+          "mar_d_p22"
+        ],
+        "id": "mar_j_p19p22",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          488.66,
+          449.25
+        ],
+        "districts": [
+          "mar_d_p1",
+          "mar_d_p2",
+          "mar_d_p4"
+        ],
+        "id": "mar_j_p1p2p4",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          461.19,
+          424.94
+        ],
+        "districts": [
+          "mar_d_p1",
+          "mar_d_p12",
+          "mar_d_p4"
+        ],
+        "id": "mar_j_p1p4p12",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          444.32,
+          460.65
+        ],
+        "districts": [
+          "mar_d_p1",
+          "mar_d_p6",
+          "mar_d_p9"
+        ],
+        "id": "mar_j_p1p6p9",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          445.13,
+          439.94
+        ],
+        "districts": [
+          "mar_d_p1",
+          "mar_d_p12",
+          "mar_d_p9"
+        ],
+        "id": "mar_j_p1p9p12",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          521.5,
+          456.91
+        ],
+        "districts": [
+          "mar_d_p10",
+          "mar_d_p13",
+          "mar_d_p2"
+        ],
+        "id": "mar_j_p2p10p13",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          523.55,
+          477.61
+        ],
+        "districts": [
+          "mar_d_p13",
+          "mar_d_p16",
+          "mar_d_p2"
+        ],
+        "id": "mar_j_p2p13p16",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          499.39,
+          444.51
+        ],
+        "districts": [
+          "mar_d_p2",
+          "mar_d_p4",
+          "mar_d_p7"
+        ],
+        "id": "mar_j_p2p4p7",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          516.16,
+          488.73
+        ],
+        "districts": [
+          "mar_d_p16",
+          "mar_d_p2",
+          "mar_d_p5"
+        ],
+        "id": "mar_j_p2p5p16",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          513.67,
+          447.83
+        ],
+        "districts": [
+          "mar_d_p10",
+          "mar_d_p2",
+          "mar_d_p7"
+        ],
+        "id": "mar_j_p2p7p10",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          461.88,
+          419.98
+        ],
+        "districts": [
+          "mar_d_p12",
+          "mar_d_p15",
+          "mar_d_p4"
+        ],
+        "id": "mar_j_p4p12p15",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          483.75,
+          404.65
+        ],
+        "districts": [
+          "mar_d_p15",
+          "mar_d_p18",
+          "mar_d_p4"
+        ],
+        "id": "mar_j_p4p15p18",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          495.98,
+          407.68
+        ],
+        "districts": [
+          "mar_d_p18",
+          "mar_d_p4",
+          "mar_d_p7"
+        ],
+        "id": "mar_j_p4p7p18",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          500.25,
+          527.85
+        ],
+        "districts": [
+          "mar_d_p19",
+          "mar_d_p5",
+          "mar_d_p8"
+        ],
+        "id": "mar_j_p5p8p19",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          408.13,
+          490.1
+        ],
+        "districts": [
+          "mar_d_p17",
+          "mar_d_p20",
+          "mar_d_p6"
+        ],
+        "id": "mar_j_p6p17p20",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          401.81,
+          467.29
+        ],
+        "districts": [
+          "mar_d_p20",
+          "mar_d_p23",
+          "mar_d_p6"
+        ],
+        "id": "mar_j_p6p20p23",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          406.65,
+          460.14
+        ],
+        "districts": [
+          "mar_d_p23",
+          "mar_d_p6",
+          "mar_d_p9"
+        ],
+        "id": "mar_j_p6p9p23",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          530.76,
+          413.3
+        ],
+        "districts": [
+          "mar_d_p10",
+          "mar_d_p21",
+          "mar_d_p7"
+        ],
+        "id": "mar_j_p7p10p21",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          499.37,
+          534.13
+        ],
+        "districts": [
+          "mar_d_p19",
+          "mar_d_p22",
+          "mar_d_p8"
+        ],
+        "id": "mar_j_p8p19p22",
+        "kind": "choke"
+      },
+      {
+        "at": [
+          456.03,
+          490.16
+        ],
+        "districts": [
+          "mar_d_p0"
+        ],
+        "id": "mar_plaza",
+        "kind": "zone"
+      }
+    ]
+  },
+  "id": "mar",
+  "landmarks": [
+    {
+      "at": [
+        456.03,
+        490.16
+      ],
+      "district": "mar_d_p0",
+      "id": "mar_plaza",
+      "kind": "square",
+      "label": "Central Plaza",
+      "r": 14.97
+    }
+  ],
+  "params": {
+    "anisotropy": 1.191,
+    "cell_warp": 0.02,
+    "centre_bias": 1.2,
+    "citadel": false,
+    "gates": 4,
+    "jitter": 0.1,
+    "lloyd": 3,
+    "merge_prob": 0.0,
+    "min_district_area": 1000.0,
+    "patches": 24,
+    "plaza_frac": 0.0748,
+    "radius_frac": 0.3,
+    "rotation": 137.1691,
+    "spiral_tightness": 0.9298,
+    "warp": {
+      "amp": 0.036,
+      "fine_amp": 0.0024,
+      "fine_wavelength": 0.15,
+      "fort_damp": 0.8,
+      "scale": 1.0,
+      "seed": 1037908214,
+      "step": 10.0,
+      "wavelength": 1.2
+    }
+  },
+  "roads": [
+    {
+      "class": "artery",
+      "id": "mar_artery_0",
+      "nodes": [
+        "mar_gate_0",
+        "mar_j_p19p22",
+        "mar_j_p8p19p22",
+        "mar_j_p5p8p19",
+        "mar_j_p0p5p8",
+        "mar_plaza"
+      ],
+      "polyline": [
+        [
+          542.22,
+          547.37
+        ],
+        [
+          533.75,
+          548.54
+        ],
+        [
+          525.29,
+          549.72
+        ],
+        [
+          516.82,
+          550.89
+        ],
+        [
+          511.05,
+          545.28
+        ],
+        [
+          505.28,
+          539.69
+        ],
+        [
+          499.37,
+          534.13
+        ],
+        [
+          500.25,
+          527.85
+        ],
+        [
+          494.4,
+          521.46
+        ],
+        [
+          488.75,
+          515.47
+        ],
+        [
+          483.02,
+          509.4
+        ],
+        [
+          477.17,
+          503.05
+        ],
+        [
+          470.15,
+          498.92
+        ],
+        [
+          463.08,
+          494.44
+        ],
+        [
+          456.03,
+          490.16
+        ]
+      ],
+      "width": 14.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_1",
+      "nodes": [
+        "mar_gate_1",
+        "mar_j_p0p14p17",
+        "mar_plaza"
+      ],
+      "polyline": [
+        [
+          401.57,
+          533.56
+        ],
+        [
+          407.57,
+          527.74
+        ],
+        [
+          413.78,
+          521.91
+        ],
+        [
+          419.72,
+          515.7
+        ],
+        [
+          425.62,
+          509.49
+        ],
+        [
+          433.29,
+          504.62
+        ],
+        [
+          440.98,
+          499.77
+        ],
+        [
+          448.53,
+          494.89
+        ],
+        [
+          456.03,
+          490.16
+        ]
+      ],
+      "width": 14.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_10",
+      "nodes": [
+        "mar_j_p2p5p16",
+        "mar_j_p2p13p16"
+      ],
+      "polyline": [
+        [
+          516.16,
+          488.73
+        ],
+        [
+          519.89,
+          483.15
+        ],
+        [
+          523.55,
+          477.61
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_11",
+      "nodes": [
+        "mar_j_p4p7p18",
+        "mar_j_p4p15p18"
+      ],
+      "polyline": [
+        [
+          495.98,
+          407.68
+        ],
+        [
+          489.88,
+          406.19
+        ],
+        [
+          483.75,
+          404.65
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_12",
+      "nodes": [
+        "mar_j_p6p17p20",
+        "mar_j_p0p6p17",
+        "mar_plaza"
+      ],
+      "polyline": [
+        [
+          408.13,
+          490.1
+        ],
+        [
+          414.86,
+          493.56
+        ],
+        [
+          421.53,
+          497.07
+        ],
+        [
+          430.32,
+          495.21
+        ],
+        [
+          438.99,
+          493.48
+        ],
+        [
+          447.46,
+          491.75
+        ],
+        [
+          456.03,
+          490.16
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_13",
+      "nodes": [
+        "mar_j_p6p20p23",
+        "mar_j_p6p17p20"
+      ],
+      "polyline": [
+        [
+          401.81,
+          467.29
+        ],
+        [
+          403.89,
+          475.1
+        ],
+        [
+          405.98,
+          482.61
+        ],
+        [
+          408.13,
+          490.1
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_14",
+      "nodes": [
+        "mar_j_p6p9p23",
+        "mar_j_p6p20p23"
+      ],
+      "polyline": [
+        [
+          406.65,
+          460.14
+        ],
+        [
+          401.81,
+          467.29
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_2",
+      "nodes": [
+        "mar_gate_2",
+        "mar_j_p1p9p12",
+        "mar_j_p1p6p9",
+        "mar_j_p0p1p6",
+        "mar_plaza"
+      ],
+      "polyline": [
+        [
+          417.66,
+          425.08
+        ],
+        [
+          424.7,
+          428.95
+        ],
+        [
+          431.62,
+          432.98
+        ],
+        [
+          438.31,
+          436.42
+        ],
+        [
+          445.13,
+          439.94
+        ],
+        [
+          444.91,
+          446.88
+        ],
+        [
+          444.59,
+          453.79
+        ],
+        [
+          444.32,
+          460.65
+        ],
+        [
+          447.79,
+          466.38
+        ],
+        [
+          450.56,
+          474.1
+        ],
+        [
+          453.36,
+          482.05
+        ],
+        [
+          456.03,
+          490.16
+        ]
+      ],
+      "width": 14.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_3",
+      "nodes": [
+        "mar_gate_3",
+        "mar_j_p10p21",
+        "mar_j_p7p10p21",
+        "mar_j_p2p7p10",
+        "mar_j_p2p4p7",
+        "mar_j_p1p2p4",
+        "mar_j_p0p1p2",
+        "mar_plaza"
+      ],
+      "polyline": [
+        [
+          552.82,
+          384.41
+        ],
+        [
+          547.8,
+          391.59
+        ],
+        [
+          542.77,
+          398.76
+        ],
+        [
+          537.75,
+          405.94
+        ],
+        [
+          532.72,
+          413.11
+        ],
+        [
+          530.76,
+          413.3
+        ],
+        [
+          526.84,
+          422.38
+        ],
+        [
+          522.56,
+          430.78
+        ],
+        [
+          518.05,
+          439.23
+        ],
+        [
+          513.67,
+          447.83
+        ],
+        [
+          506.47,
+          446.25
+        ],
+        [
+          499.39,
+          444.51
+        ],
+        [
+          494.1,
+          446.88
+        ],
+        [
+          488.66,
+          449.25
+        ],
+        [
+          485.64,
+          455.62
+        ],
+        [
+          482.67,
+          462.13
+        ],
+        [
+          476.14,
+          469.34
+        ],
+        [
+          469.38,
+          476.38
+        ],
+        [
+          462.6,
+          483.26
+        ],
+        [
+          456.03,
+          490.16
+        ]
+      ],
+      "width": 14.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_4",
+      "nodes": [
+        "mar_j_p0p11p14",
+        "mar_plaza"
+      ],
+      "polyline": [
+        [
+          440.38,
+          518.54
+        ],
+        [
+          444.29,
+          511.37
+        ],
+        [
+          448.21,
+          504.28
+        ],
+        [
+          452.14,
+          497.15
+        ],
+        [
+          456.03,
+          490.16
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_5",
+      "nodes": [
+        "mar_j_p0p8p11",
+        "mar_plaza"
+      ],
+      "polyline": [
+        [
+          459.9,
+          513.22
+        ],
+        [
+          458.66,
+          505.66
+        ],
+        [
+          457.41,
+          497.85
+        ],
+        [
+          456.03,
+          490.16
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_6",
+      "nodes": [
+        "mar_j_p2p10p13",
+        "mar_j_p2p7p10"
+      ],
+      "polyline": [
+        [
+          521.5,
+          456.91
+        ],
+        [
+          517.64,
+          452.31
+        ],
+        [
+          513.67,
+          447.83
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_7",
+      "nodes": [
+        "mar_j_p2p13p16",
+        "mar_j_p2p10p13"
+      ],
+      "polyline": [
+        [
+          523.55,
+          477.61
+        ],
+        [
+          522.89,
+          470.67
+        ],
+        [
+          522.24,
+          463.75
+        ],
+        [
+          521.5,
+          456.91
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_8",
+      "nodes": [
+        "mar_j_p4p12p15",
+        "mar_j_p1p4p12",
+        "mar_j_p1p9p12"
+      ],
+      "polyline": [
+        [
+          461.88,
+          419.98
+        ],
+        [
+          461.19,
+          424.94
+        ],
+        [
+          455.91,
+          429.87
+        ],
+        [
+          450.49,
+          434.91
+        ],
+        [
+          445.13,
+          439.94
+        ]
+      ],
+      "width": 10.0
+    },
+    {
+      "class": "artery",
+      "id": "mar_artery_9",
+      "nodes": [
+        "mar_j_p4p15p18",
+        "mar_j_p4p12p15"
+      ],
+      "polyline": [
+        [
+          483.75,
+          404.65
+        ],
+        [
+          476.12,
+          409.83
+        ],
+        [
+          468.78,
+          414.93
+        ],
+        [
+          461.88,
+          419.98
+        ]
+      ],
+      "width": 10.0
+    }
+  ],
+  "seed": 52,
+  "size": [
+    640.0,
+    640.0
+  ],
+  "walls": [
+    {
+      "id": "mar_wall_outer",
+      "kind": "outer",
+      "open_shore": [],
+      "polyline": [
+        [
+          437.8,
+          396.03
+        ],
+        [
+          442.94,
+          390.34
+        ],
+        [
+          448.08,
+          384.65
+        ],
+        [
+          453.22,
+          378.96
+        ],
+        [
+          458.36,
+          373.27
+        ],
+        [
+          465.62,
+          375.39
+        ],
+        [
+          472.87,
+          377.52
+        ],
+        [
+          480.56,
+          372.9
+        ],
+        [
+          488.24,
+          368.29
+        ],
+        [
+          495.93,
+          363.68
+        ],
+        [
+          503.61,
+          359.06
+        ],
+        [
+          509.38,
+          365.06
+        ],
+        [
+          515.14,
+          371.06
+        ],
+        [
+          523.42,
+          371.73
+        ],
+        [
+          531.69,
+          372.4
+        ],
+        [
+          539.97,
+          373.07
+        ],
+        [
+          548.25,
+          373.74
+        ],
+        [
+          550.54,
+          379.08
+        ],
+        [
+          552.82,
+          384.41
+        ],
+        [
+          547.8,
+          391.59
+        ],
+        [
+          542.77,
+          398.76
+        ],
+        [
+          537.75,
+          405.94
+        ],
+        [
+          532.72,
+          413.11
+        ],
+        [
+          538.51,
+          418.01
+        ],
+        [
+          544.31,
+          422.91
+        ],
+        [
+          550.1,
+          427.81
+        ],
+        [
+          555.89,
+          432.71
+        ],
+        [
+          555.21,
+          439.19
+        ],
+        [
+          554.54,
+          445.68
+        ],
+        [
+          558.34,
+          451.6
+        ],
+        [
+          562.13,
+          457.51
+        ],
+        [
+          565.93,
+          463.43
+        ],
+        [
+          561.94,
+          469.97
+        ],
+        [
+          557.94,
+          476.5
+        ],
+        [
+          553.95,
+          483.04
+        ],
+        [
+          555.86,
+          489.67
+        ],
+        [
+          557.76,
+          496.3
+        ],
+        [
+          559.67,
+          502.93
+        ],
+        [
+          552.92,
+          507.54
+        ],
+        [
+          546.16,
+          512.15
+        ],
+        [
+          539.41,
+          516.76
+        ],
+        [
+          540.11,
+          524.41
+        ],
+        [
+          540.82,
+          532.07
+        ],
+        [
+          541.52,
+          539.72
+        ],
+        [
+          542.22,
+          547.37
+        ],
+        [
+          533.75,
+          548.54
+        ],
+        [
+          525.29,
+          549.72
+        ],
+        [
+          516.82,
+          550.89
+        ],
+        [
+          513.74,
+          558.71
+        ],
+        [
+          510.65,
+          566.52
+        ],
+        [
+          507.57,
+          574.34
+        ],
+        [
+          504.48,
+          582.16
+        ],
+        [
+          497.33,
+          579.61
+        ],
+        [
+          490.17,
+          577.05
+        ],
+        [
+          483.02,
+          574.5
+        ],
+        [
+          479.37,
+          566.21
+        ],
+        [
+          475.72,
+          557.91
+        ],
+        [
+          472.07,
+          549.62
+        ],
+        [
+          471.9,
+          549.56
+        ],
+        [
+          463.37,
+          551.73
+        ],
+        [
+          454.83,
+          553.9
+        ],
+        [
+          446.3,
+          556.08
+        ],
+        [
+          437.77,
+          558.25
+        ],
+        [
+          435.89,
+          556.25
+        ],
+        [
+          428.23,
+          554.4
+        ],
+        [
+          420.56,
+          552.56
+        ],
+        [
+          412.9,
+          550.72
+        ],
+        [
+          405.24,
+          548.87
+        ],
+        [
+          403.4,
+          541.21
+        ],
+        [
+          401.57,
+          533.56
+        ],
+        [
+          394.23,
+          528.96
+        ],
+        [
+          386.9,
+          524.37
+        ],
+        [
+          379.56,
+          519.77
+        ],
+        [
+          379.94,
+          512.3
+        ],
+        [
+          380.33,
+          504.84
+        ],
+        [
+          373.59,
+          498.55
+        ],
+        [
+          366.85,
+          492.25
+        ],
+        [
+          360.11,
+          485.96
+        ],
+        [
+          363.62,
+          479.47
+        ],
+        [
+          367.13,
+          472.98
+        ],
+        [
+          370.64,
+          466.49
+        ],
+        [
+          366.22,
+          457.9
+        ],
+        [
+          361.81,
+          449.31
+        ],
+        [
+          357.39,
+          440.72
+        ],
+        [
+          364.3,
+          437.25
+        ],
+        [
+          371.2,
+          433.79
+        ],
+        [
+          378.11,
+          430.33
+        ],
+        [
+          385.02,
+          426.86
+        ],
+        [
+          394.02,
+          430.68
+        ],
+        [
+          403.02,
+          434.5
+        ],
+        [
+          410.34,
+          429.79
+        ],
+        [
+          417.66,
+          425.08
+        ],
+        [
+          419.5,
+          415.84
+        ],
+        [
+          421.33,
+          406.6
+        ],
+        [
+          423.17,
+          397.36
+        ],
+        [
+          430.49,
+          396.69
+        ],
+        [
+          437.8,
+          396.03
+        ]
+      ],
+      "thickness": 8.0
+    }
+  ],
+  "water": {}
+}
