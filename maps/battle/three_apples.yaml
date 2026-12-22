@@ -121,7 +121,7 @@ regions:
   - { id: orchard_south, type: field, shape: blob, at: [132, 86], r: 30, rough: 0.3, squash: 0.8, angle: 10, warp: 5, label: Orchard }
   - { id: apple_paddock, type: meadow, shape: blob, at: [224, 62], r: 30, rough: 0.4, squash: 0.75, angle: 15, warp: 8, label: paddock }
   - { id: long_acre, type: field, shape: band, path: [[228, 100], [272, 118], [306, 145]], width: 40, warp: 8, label: Long Acre }
-  - { id: three_apples_farm, type: town, shape: blob, at: obj_three_apples, r: 24, rough: 0.3, squash: 0.8, warp: 5, label: Three Apples }
+  - { id: three_apples_farm, type: town, shape: blob, at: obj_three_apples, r: 32, rough: 0.3, squash: 0.8, warp: 5, label: Three Apples }
   # ---- Crossways: the hamlet at the centre ----
   - { id: linfield_west, type: field, shape: blob, at: [238, 604], r: 30, rough: 0.4, squash: 0.6, angle: 5, warp: 8, label: Linfields }
   - { id: linfield_south, type: field, shape: blob, at: [306, 468], r: 32, rough: 0.4, squash: 0.65, angle: -25, warp: 8 }
