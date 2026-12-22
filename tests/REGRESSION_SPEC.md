@@ -489,7 +489,7 @@ teams:
 | `not_mapping` | `- a`, `- b` (two lines) | 1 | `: expected a mapping, got list` |
 | `empty_file` | empty file | 1 | `: expected a mapping, got NoneType` |
 | `yaml_syntax` | `name: tiny` / `size: [1000, 1000` / `teams: {}` | 1 | *prefix* `<yaml>: while parsing a flow sequence`; the error is a single line labelled with the literal `<yaml>:` (not the spec path), matched by prefix |
-| `unknown_top_key` | BASE + `colour: red` | 1 | `colour: unknown key (allowed: format_version, name, brief, size, seed, terrain, teams, points, regions, lines, crossings, pois, scatter, analysis, output, auto_crossings)` |
+| `unknown_top_key` | BASE + `colour: red` | 1 | `colour: unknown key (allowed: format_version, name, brief, size, seed, terrain, teams, points, regions, lines, crossings, pois, scatter, analysis, output, auto_crossings, poi_keepout, noise_origin)` |
 | `missing_teams` | `name: tiny` / `size: [1000, 1000]` | 1 | `teams: missing required key` |
 | `bad_name` | BASE with `name: tiny` → `name: Tiny-Map` | 1 | `name: must match [a-z0-9_]+ (got 'Tiny-Map')` |
 | `size_too_small` | BASE with `size: [1000, 1000]` → `size: [100, 1000]` | 1 | `size: each dimension must be 200..20000 metres (got [100, 1000])` |
@@ -513,7 +513,7 @@ teams:
 | `duplicate_key_points` | BASE + `points:` / `  j: [5, 5]` / `  j: [6, 6]` | 1 | `<yaml>: line 10: duplicate key 'j'` |
 | `duplicate_key_teams` | BASE + `  A: {base: [200, 200]}` | 1 | `<yaml>: line 8: duplicate key 'A'` |
 | `duplicate_key_region` | BASE + a block-style region whose `r` key appears twice | 1 | `<yaml>: line 14: duplicate key 'r'` |
-| `two_errors` | BASE with `seed: 1` → `seed: abc`, + `colour: red` | 2 | `colour: unknown key (allowed: format_version, name, brief, size, seed, terrain, teams, points, regions, lines, crossings, pois, scatter, analysis, output, auto_crossings)` then `seed: expected an integer, got 'abc'` |
+| `two_errors` | BASE with `seed: 1` → `seed: abc`, + `colour: red` | 2 | `colour: unknown key (allowed: format_version, name, brief, size, seed, terrain, teams, points, regions, lines, crossings, pois, scatter, analysis, output, auto_crossings, poi_keepout, noise_origin)` then `seed: expected an integer, got 'abc'` |
 
 Additional tests in the same file:
 

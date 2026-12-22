@@ -219,7 +219,7 @@ def band_polygon(reg: Region, seed: int) -> BaseGeometry:
     return poly
 
 
-def warp_geometry(geom: BaseGeometry, warp: float, scale: float, seed: int) -> BaseGeometry:
+def warp_geometry(geom: BaseGeometry, warp: float, scale: float, seed: int, origin=(0.0, 0.0)) -> BaseGeometry:
     """2D domain warp: densify to <= WARP_SEGMENT and move every vertex by `warp` * (fbm2, fbm2) sampled at
     (x / scale, y / scale) with two independent seeds. The result may be invalid; callers clean it."""
     if warp <= 0 or geom.is_empty:
@@ -227,7 +227,7 @@ def warp_geometry(geom: BaseGeometry, warp: float, scale: float, seed: int) -> B
     dense = shapely.segmentize(geom, WARP_SEGMENT)
 
     def fn(c: np.ndarray) -> np.ndarray:
-        x, y = c[:, 0] / scale, c[:, 1] / scale
+        x, y = (c[:, 0] - origin[0]) / scale, (c[:, 1] - origin[1]) / scale
         return c + warp * np.column_stack([noise.fbm2(x, y, seed, octaves=3), noise.fbm2(x, y, seed + 7919, octaves=3)])
 
     return shapely.transform(dense, fn)
@@ -290,7 +290,8 @@ def field_to_polygons(f: np.ndarray, x0: float, y1: float, cs: float, min_area: 
     return g
 
 
-def fragment_geometry(reg: Region, g: BaseGeometry, seed: int, warnings: Optional[List[str]] = None) -> BaseGeometry:
+def fragment_geometry(reg: Region, g: BaseGeometry, seed: int, warnings: Optional[List[str]] = None,
+                      origin=(0.0, 0.0)) -> BaseGeometry:
     """Break a region into patches with clearings and ragged edges (`fragment` = fraction of area removed).
     The largest patch always survives; a warning is appended when far more than `fragment` of the area is lost."""
     if g.is_empty or reg.fragment <= 0:
@@ -308,7 +309,7 @@ def fragment_geometry(reg: Region, g: BaseGeometry, seed: int, warnings: Optiona
     y1 = y0 + rows * cs
     xs = x0 + (np.arange(cols) + 0.5) * cs
     ys = y1 - (np.arange(rows) + 0.5) * cs
-    n = noise.fbm2_grid(xs / scale, ys / scale, seed + 6000 + region_key(reg), octaves=4)
+    n = noise.fbm2_grid((xs - origin[0]) / scale, (ys - origin[1]) / scale, seed + 6000 + region_key(reg), octaves=4)
     n = n - 0.6 * (1.0 - _smoothstep(0.0, scale, d))
     q = float(np.quantile(n[m], reg.fragment))
     out = field_to_polygons(n - q, x0, y1, cs, FRAGMENT_MIN_AREA, 3.0, hole_min=0.2 * FRAGMENT_MIN_AREA)
@@ -327,7 +328,8 @@ def fragment_geometry(reg: Region, g: BaseGeometry, seed: int, warnings: Optiona
     return out
 
 
-def region_geometry(reg: Region, seed: int, bounds: BaseGeometry, warnings: Optional[List[str]] = None) -> BaseGeometry:
+def region_geometry(reg: Region, seed: int, bounds: BaseGeometry, warnings: Optional[List[str]] = None,
+                    origin=(0.0, 0.0)) -> BaseGeometry:
     if reg.shape == "blob":
         g = blob_polygon(reg, seed)
     elif reg.shape == "poly":
@@ -336,9 +338,9 @@ def region_geometry(reg: Region, seed: int, bounds: BaseGeometry, warnings: Opti
         g = band_polygon(reg, seed)
     warp, wscale = _warp_params(reg, g)
     if warp > 0:
-        g = warp_geometry(g, warp, wscale, seed + 3000 + 2 * region_key(reg))
+        g = warp_geometry(g, warp, wscale, seed + 3000 + 2 * region_key(reg), origin)
     g = drop_small_parts(clean_polygon(g, bounds))
-    return fragment_geometry(reg, g, seed, warnings)
+    return fragment_geometry(reg, g, seed, warnings, origin)
 
 
 def catmull_rom(points: Sequence[Tuple[float, float]], step: float = SPLINE_STEP) -> Tuple[np.ndarray, List[int]]:
@@ -594,7 +596,7 @@ def scatter_geometry(sc: Scatter, spec: MapSpec, bounds: BaseGeometry, blockers:
         if a > 0:
             # irregular clearance: the plain `avoid` buffer is the floor; a warped, wider buffer makes it uneven
             core = nu.buffer(a)
-            wide = clean_polygon(warp_geometry(nu.buffer(CLEARANCE_OUTER * a), 0.5 * a, 3.0 * a, sd + 53), bounds)
+            wide = clean_polygon(warp_geometry(nu.buffer(CLEARANCE_OUTER * a), 0.5 * a, 3.0 * a, sd + 53, spec.noise_origin), bounds)
             blocked.append(unary_union([core, wide]) if not wide.is_empty else core)
         else:
             blocked.append(nu)
@@ -606,8 +608,8 @@ def scatter_geometry(sc: Scatter, spec: MapSpec, bounds: BaseGeometry, blockers:
     ok = area & ~bm
     if sc.coverage <= 0 or not ok.any():
         return Polygon()
-    xs = (np.arange(cols) + 0.5) * grid.cell_size_x
-    ys = spec.size[1] - (np.arange(rows) + 0.5) * grid.cell_size_y
+    xs = (np.arange(cols) + 0.5) * grid.cell_size_x - spec.noise_origin[0]
+    ys = spec.size[1] - (np.arange(rows) + 0.5) * grid.cell_size_y - spec.noise_origin[1]
     n = noise.fbm2_grid(xs / sc.scale, ys / sc.scale, sd, octaves=4) * (1.0 - 0.4 * sc.clump)
     if sc.clump > 0:
         n = n + 1.2 * sc.clump * noise.fbm2_grid(xs / (4.0 * sc.scale), ys / (4.0 * sc.scale), sd + 31, octaves=2)
@@ -734,7 +736,7 @@ def build_geometries(spec: MapSpec) -> MapGeometry:
     bounds = box(0.0, 0.0, spec.size[0], spec.size[1])
     types = spec.types
     spec.warnings = []
-    regions = [region_geometry(r, spec.seed, bounds, spec.warnings) for r in spec.regions]
+    regions = [region_geometry(r, spec.seed, bounds, spec.warnings, spec.noise_origin) for r in spec.regions]
     lines: List[Optional[LineGeom]] = [None] * len(spec.lines)
     by_id = {ln.id: k for k, ln in enumerate(spec.lines) if ln.id}
     for k in line_order(spec.lines):

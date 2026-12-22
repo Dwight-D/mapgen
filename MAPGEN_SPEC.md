@@ -175,6 +175,7 @@ authoring keys (`meander_scale`, `join`, band crossings, `ramp`, `edge`, `cleari
 | `points` | no | mapping of name to point: named positions shared by several features (§4.9) |
 | `regions`, `lines`, `crossings`, `pois`, `scatter` | no | lists, defined below |
 | `auto_crossings` | no (`true`) | `true`/`false`: generate bridges and fords where roads and trails cross water (§4.7) |
+| `noise_origin` | no | `[x, y]` in metres, default `[0, 0]`: the map point where the region warp and fragment noise, scatter noise and height noise have their origin. A map whose coordinates are all shifted by `[x, y]` keeps its outlines and relief when `noise_origin` is `[x, y]`. The `splat_blend` noise of the export is not covered. Anything but two numbers is a validation error |
 | `poi_keepout` | no | mapping of POI type (§5) to metres, each a positive number: the radius of that type's land-cover keep-out disc (`export-landcover`, docs/landcover.md), e.g. `poi_keepout: { base: 40, supply: 14 }`. A POI's keep-out radius is min(its `r`, `poi_keepout[type]`) when the map sets the type, else min(`r`, the type's `keepout_r`, §5) when the type table sets one, else `r`. It does not change `r` (symbol, travel and analysis radius). An unknown type or a non-positive value is a validation error |
 | `analysis`, `output` | no | parameters (§4 example shows all keys and defaults) |
 

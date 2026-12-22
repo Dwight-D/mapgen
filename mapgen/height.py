@@ -147,7 +147,7 @@ def synthesize(spec: MapSpec, geoms: MapGeometry) -> Heightmap:
     grid = Grid(spec.size[0], spec.size[1], res, res)
     t = spec.terrain
     X, Y = _coords(grid)
-    xs, ys = X[0], Y[:, 0]
+    xs, ys = X[0] - spec.noise_origin[0], Y[:, 0] - spec.noise_origin[1]     # noise coordinates
     types = spec.types
 
     # 1. base relief

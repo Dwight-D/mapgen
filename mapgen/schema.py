@@ -364,6 +364,7 @@ class MapSpec:
     scatter_applied: bool = False  # set by geometry.build_geometries once scatter regions are in `regions`
     auto_crossings: bool = True
     poi_keepout: Dict[str, float] = field(default_factory=dict)  # POI type -> landcover keep-out disc radius cap (m)
+    noise_origin: Tuple[float, float] = (0.0, 0.0)  # map point where region, scatter and height noise has its origin (m)
     auto_applied: bool = False     # set by geometry.build_geometries once auto crossings are in `crossings`
     warnings: List[str] = field(default_factory=list)   # spec/geometry warnings, merged into the report
     points: Dict[str, Point] = field(default_factory=dict)  # named coordinates of the `points` section, spec order
@@ -683,7 +684,7 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                   % (raw["format_version"], versions))
             return None, v.errors
     top = ["format_version", "name", "brief", "size", "seed", "terrain", "teams", "points", "regions", "lines", "crossings",
-           "pois", "scatter", "analysis", "output", "auto_crossings", "poi_keepout"]
+           "pois", "scatter", "analysis", "output", "auto_crossings", "poi_keepout", "noise_origin"]
     if not v.keys(raw, "", top, ["name", "size", "teams"]):
         return None, v.errors
 
@@ -722,6 +723,14 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
             v.err("size", "each dimension must be 200..20000 metres (got %r)" % (sz,))
         else:
             size = (float(sz[0]), float(sz[1]))
+
+    noise_origin = (0.0, 0.0)
+    if "noise_origin" in raw:
+        no = raw["noise_origin"]
+        if not isinstance(no, (list, tuple)) or len(no) != 2 or not all(v.is_num(c) for c in no):
+            v.err("noise_origin", "expected [x, y] of two numbers, got %r" % (no,))
+        else:
+            noise_origin = (float(no[0]), float(no[1]))
 
     seed = 0
     if "seed" in raw:
@@ -1043,7 +1052,7 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
     spec = MapSpec(name=name, brief=brief, size=size, seed=seed, terrain=terrain, teams=teams, regions=regions,
                    lines=lines, crossings=crossings, pois=pois, analysis=analysis, output=output, types=types,
                    palette=palette, scatter=scatter, auto_crossings=auto_crossings,
-                   poi_keepout=poi_keepout,
+                   poi_keepout=poi_keepout, noise_origin=noise_origin,
                    format_version=raw["format_version"], points=named)
     return spec, []
 
