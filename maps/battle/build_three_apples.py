@@ -1,7 +1,9 @@
 """Regenerate three_apples.yaml: python maps/battle/build_three_apples.py  (run from tools/mapgen).
 
-Generates the walled town Marrowgate (voronoi generator, seed 52, sid `mar`, centred on (470, 470) in the 640 x 640 m
-map frame; radius_frac 0.30 gives a town about 210 m across), writes the settlement sidecar
+Generates the walled town Marrowgate (voronoi generator, seed 52, sid `mar`; radius_frac 0.30 gives a town about 210 m
+across) in its own 640 x 640 m frame, centred on (470, 470), and moves it by SHIFT into the 832 x 832 m map frame, where
+its centre is (598, 598). The generator's streets depend on the frame it runs in, so SIZE and SHIFT place the town, not
+the generator arguments. Writes the settlement sidecar
 `three_apples.settlement.json` (read by `mapgen build` for export/settlements.json) and merges the town's spec fragment
 into `src/three_apples.base.yaml` -> `three_apples.yaml`. Edit terrain in the base file; the generated spec is
 overwritten. The town's feature ids all start with `mar_`; its gates are `mar_gate_0` (north-east postern),
@@ -16,12 +18,14 @@ import sys
 sys.path.insert(0, os.getcwd())
 from mapgen.town import check, emit_spec, generate, render_png  # noqa: E402
 from mapgen.town.embed import merge  # noqa: E402
+from mapgen.town.model import Settlement  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = "three_apples"
 TOWN = dict(gen="voronoi", seed=52, sid="mar", size=(640.0, 640.0), centre=(470.0, 470.0),
             params=dict(warp="0.2", radius_frac="0.30", gates="4", citadel="false", lloyd="3", patches="24",
                         min_district_area="1000", jitter="0.1", merge_prob="0", cell_warp="0.02", centre_bias="1.2"))
+SHIFT, SIZE = (128, 128), (832.0, 832.0)    # town frame -> map frame, map size (m)
 GATES = {"marrowgate_gate_ne": "mar_gate_0", "marrowgate_gate_nw": "mar_gate_1", "marrowgate_gate_sw": "mar_gate_2",
          "marrowgate_gate_se": "mar_gate_3"}
 
@@ -30,8 +34,27 @@ def _num(v):
     return repr(float(v)) if v != int(v) else "%d.0" % v
 
 
+def translated(s, dx, dy, size):
+    """The settlement moved by (dx, dy) into a map of `size`: every coordinate; normals, sizes and lengths stay."""
+    d = s.to_dict()
+
+    def mv(p):
+        return [round(p[0] + dx, 2), round(p[1] + dy, 2)]
+    d["size"], d["centre"], d["footprint"] = list(size), mv(d["centre"]), [mv(p) for p in d["footprint"]]
+    for k, f in (("districts", "polygon"), ("roads", "polyline"), ("walls", "polyline")):
+        for it in d[k]:
+            it[f] = [mv(p) for p in it[f]]
+    for w in d["walls"]:
+        if "towers" in w:
+            w["towers"] = [mv(p) for p in w["towers"]]
+    for it in d["gates"] + d["landmarks"] + d["graph"]["nodes"]:
+        it["at"] = mv(it["at"])
+    return Settlement.from_dict(d)
+
+
 def main():
     s = generate(TOWN["gen"], TOWN["seed"], TOWN["size"], TOWN["params"], TOWN["sid"], TOWN["centre"])
+    s = translated(s, SHIFT[0], SHIFT[1], SIZE)
     errs = check(s)
     assert not errs, errs
     with open(os.path.join(HERE, "src", "%s.base.yaml" % NAME), encoding="utf-8") as f:
