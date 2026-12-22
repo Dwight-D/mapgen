@@ -43,6 +43,7 @@ points:
   marrowgate_gate_sw: [417.66, 425.08]
   marrowgate_gate_se: [552.82, 384.41]
   # junctions
+  orchard_stile: [105, 150]    # west_track, applegarth_track
   farm_east: [212, 128]        # kings_way, barley_lane
   hollin_fork: [86, 468]       # orchard_road, dell_path
   linfield_fork: [262, 515]    # hart_road, cross_lane
@@ -66,12 +67,14 @@ regions:
   - { id: barley_swells, seed: 6181, type: hills, shape: poly, points: [[285, 15], [470, 10], [495, 120], [460, 215], [370, 255], [315, 205]], warp: 30, warp_scale: 140, height: 7 }
   - { id: barley_downs, seed: 6181, type: meadow, shape: poly, points: [[285, 15], [470, 10], [495, 120], [460, 215], [370, 255], [315, 205]], warp: 30, warp_scale: 140, label: Barley Downs }
   # ---- the King's Oak hill (beside the farm, on the brook's B side) ----
-  - { id: oak_hill, type: hills, shape: blob, at: kings_oak, r: 92, rough: 0.35, squash: 0.85, angle: 35, warp: 22, height: 16, label: "King's Oak Hill" }
+  - { id: oak_mound, type: plateau, shape: blob, at: [238, 217], r: 58, rough: 0.25, squash: 0.85, angle: 38, warp: 8, height: 9, edge: 42 }
+  - { id: oak_crown, type: plateau, shape: blob, at: kings_oak, r: 21, rough: 0.2, squash: 0.9, warp: 3, height: 6.6, edge: 16 }
+  - { id: oak_hill, type: hills, shape: blob, at: [240, 217], r: 80, rough: 0.25, squash: 0.85, angle: 38, warp: 10, height: 0, label: "King's Oak Hill" }
   # ---- Marrowgate's low rise (the town flattens its own footprint on top) ----
   - { id: marrow_rise, seed: 6182, type: hills, shape: blob, at: [470, 470], r: 160, rough: 0.3, squash: 0.9, warp: 30, height: 9 }
   - { id: marrow_slopes, seed: 6182, type: meadow, shape: blob, at: [470, 470], r: 160, rough: 0.3, squash: 0.9, warp: 30, label: Marrow Rise }
   # ---- woods ----
-  - { id: oakdell, type: forest, shape: band, path: [[198, 515], [207, 430], [222, 355], [212, 290]], width: 78, warp: 16, fragment: 0.18, fragment_scale: 50, label: Oakdell }
+  - { id: oakdell, type: forest, shape: band, path: [[198, 515], [207, 430], [222, 355], [214, 318]], width: 78, warp: 16, fragment: 0.18, fragment_scale: 50, label: Oakdell }
   - { id: hollin_wood, type: forest, shape: poly, points: [[0, 222], [58, 230], [78, 300], [68, 400], [42, 470], [0, 482]], warp: 18, fragment: 0.15, fragment_scale: 50, label: Hollin Wood }
   - { id: boar_glade, type: clearing, shape: blob, at: boar_den, r: 24, rough: 0.5, squash: 0.8, warp: 6 }
   - { id: applegarth_wood, type: forest, shape: poly, points: [[0, 0], [112, 0], [104, 40], [76, 70], [48, 112], [0, 146]], warp: 16, fragment: 0.12, fragment_scale: 45, label: Applegarth Wood }
@@ -81,16 +84,18 @@ regions:
   - { id: lin_copse_gate, type: forest, shape: blob, at: [362, 452], r: 14, rough: 0.5, squash: 0.75, angle: 30, warp: 5 }
   - { id: lin_copse_north, type: forest, shape: blob, at: [334, 556], r: 12, rough: 0.5, squash: 0.75, angle: -10, warp: 5 }
   - { id: lin_copse_west, type: forest, shape: blob, at: [256, 452], r: 12, rough: 0.5, squash: 0.75, angle: 60, warp: 5 }
-  - { id: foot_copse, type: forest, shape: blob, at: [204, 204], r: 14, rough: 0.5, squash: 0.75, angle: -40, warp: 5 }
+  - { id: foot_copse, type: forest, shape: blob, at: [274, 184], r: 13, rough: 0.5, squash: 0.75, angle: 30, warp: 5 }
+  - { id: brook_copse, type: forest, shape: blob, at: [192, 240], r: 14, rough: 0.5, squash: 0.75, angle: 40, warp: 5 }
   - { id: barley_copse, type: forest, shape: blob, at: [345, 108], r: 16, rough: 0.5, squash: 0.75, angle: 20, warp: 5 }
   - { id: poacher_glade, type: clearing, shape: blob, at: poacher_camp, r: 24, rough: 0.5, squash: 0.8, warp: 6 }
   # ---- Three Apples: the farmstead in its three orchards, paddock and Long Acre ----
-  - { id: orchard_north, type: field, shape: blob, at: [104, 176], r: 25, rough: 0.3, squash: 0.85, angle: 20, warp: 5, label: Orchard }
-  - { id: orchard_east, type: field, shape: blob, at: [188, 160], r: 27, rough: 0.3, squash: 0.8, angle: -30, warp: 5, label: Orchard }
-  - { id: orchard_south, type: field, shape: blob, at: [132, 86], r: 30, rough: 0.3, squash: 0.8, angle: 10, warp: 5, label: Orchard }
-  - { id: apple_paddock, type: meadow, shape: blob, at: [224, 62], r: 30, rough: 0.4, squash: 0.75, angle: 15, warp: 8, label: paddock }
+  - { id: orchard_north, type: field, shape: poly, points: [[62, 186], [84, 168], [112, 156], [122, 162], [118, 184], [110, 204], [86, 201]], warp: 3, label: Orchard }
+  - { id: orchard_west, type: field, shape: poly, points: [[54, 172], [78, 154], [99, 145], [95, 122], [84, 102], [62, 114], [46, 140]], warp: 3, label: Orchard }
+  - { id: orchard_east, type: field, shape: poly, points: [[168, 140], [206, 138], [212, 152], [198, 172], [184, 192], [172, 214], [152, 226], [136, 214], [136, 184], [150, 172], [162, 158]], warp: 3, label: Orchard }
+  - { id: orchard_south, type: field, shape: poly, points: [[98, 98], [122, 104], [164, 106], [194, 110], [206, 92], [204, 60], [174, 42], [122, 40], [100, 60]], warp: 3, label: Orchard }
+  - { id: apple_paddock, type: meadow, shape: blob, at: [252, 58], r: 24, rough: 0.4, squash: 0.75, angle: 15, warp: 6, label: paddock }
   - { id: long_acre, type: field, shape: band, path: [[228, 100], [272, 118], [306, 145]], width: 40, warp: 8, label: Long Acre }
-  - { id: three_apples_farm, type: town, shape: blob, at: obj_three_apples, r: 32, rough: 0.3, squash: 0.8, warp: 5, label: Three Apples }
+  - { id: three_apples_farm, type: town, shape: blob, at: obj_three_apples, r: 34, rough: 0.3, squash: 0.85, warp: 5, label: Three Apples }
   # ---- Crossways: the hamlet at the centre ----
   - { id: linfield_west, type: field, shape: blob, at: [238, 604], r: 30, rough: 0.4, squash: 0.6, angle: 5, warp: 8, label: Linfields }
   - { id: linfield_south, type: field, shape: blob, at: [306, 468], r: 32, rough: 0.4, squash: 0.65, angle: -25, warp: 8 }
@@ -104,7 +109,7 @@ regions:
   - { id: build_linfields, type: plateau, shape: blob, at: [292, 572], r: 37, rough: 0.2, squash: 0.9, warp: 4, height: 0, edge: 12 }   # A forward: town approach over Linfields
   - { id: build_barley, type: plateau, shape: blob, at: [392, 158], r: 37, rough: 0.2, squash: 0.9, warp: 4, height: 0, edge: 12 }   # B forward: Barley Downs, hill and farm approach
   - { id: build_ravenholt, type: plateau, shape: blob, at: [503, 296], r: 37, rough: 0.2, squash: 0.9, warp: 4, height: 0, edge: 12 }   # B forward: Ravenholt clearing, town approach
-  - { id: build_oak_shoulder, type: plateau, shape: blob, at: [298, 292], r: 37, rough: 0.2, squash: 0.9, warp: 4, height: 0, edge: 12 }   # shared: the hill's NE shoulder over the Crossways
+  - { id: build_oak_shoulder, type: plateau, shape: blob, at: [276, 248], r: 39, rough: 0.12, squash: 0.95, warp: 3, height: 2.5, edge: 9 }   # the hill's terrace, 8 m under the crown, on its far side from the farm
 
 lines:
   - { id: dell_brook, type: river, path: [[200, 508], dell_ford_at, [224, 356], [212, 296], [176, 252], mill_bridge_at, [78, 206], hollin_ford_at, [0, 190]], width: 4, meander: 4, meander_scale: 60, width_var: 0.2, label: Dell Brook }
@@ -116,9 +121,10 @@ lines:
   - { id: cross_lane, type: road, path: [linfield_fork, [300, 420], crossways, [440, 255], fen_fork], width: 6, wobble: 8, wobble_scale: 120, label: Cross Lane }
   - { id: fen_road, type: road, path: [base_B, [568, 150], fen_fork, [562, 322], marrowgate_gate_se], width: 7, wobble: 8, wobble_scale: 120, label: Fen Road }
   # trails
-  - { id: dell_path, type: trail, path: [hollin_fork, [152, 452], dell_ford_at, [238, 372], [246, 318], kings_oak], width: 3, wobble: 5, wobble_scale: 80 }
-  - { id: oak_lane, type: trail, path: [oak_foot, [290, 222], kings_oak], width: 3 }
-  - { id: west_track, type: trail, path: [base_A, [34, 492], boar_den, [36, 262], hollin_ford_at, [78, 162], obj_three_apples], width: 3, wobble: 5, wobble_scale: 80 }
+  - { id: dell_path, type: trail, path: [hollin_fork, [152, 452], dell_ford_at, [238, 372], [256, 326], [266, 288]], width: 3, wobble: 5, wobble_scale: 80 }
+  - { id: oak_lane, type: trail, path: [oak_foot, [302, 194], [287, 212]], width: 3 }
+  - { id: west_track, type: trail, path: [base_A, [34, 492], boar_den, [36, 262], hollin_ford_at, [78, 162], orchard_stile, obj_three_apples], width: 3, wobble: 5, wobble_scale: 80 }
+  - { id: applegarth_track, type: trail, path: [[282, 92], [240, 74], [216, 42], [160, 30], [104, 40], [86, 74], [92, 104], [103, 126], orchard_stile], width: 3, wobble: 4, wobble_scale: 80 }
   - { id: north_track, type: trail, path: [base_A, [190, 616], [330, 622], [462, 606], marrowgate_gate_ne], width: 3, wobble: 6, wobble_scale: 100 }
   - { id: raven_path, type: trail, path: [base_B, [618, 178], poacher_camp, raven_fork, [612, 452], [580, 520], marrowgate_gate_ne], width: 3, wobble: 6, wobble_scale: 100 }
 
@@ -138,7 +144,7 @@ pois:
   - { id: supply_a, type: supply, at: [140, 528], team: A }
   - { id: supply_b, type: supply, at: [508, 112], team: B }
   # landmarks
-  - { id: kings_oak, type: landmark, at: [250, 242], label: "King's Oak" }
+  - { id: kings_oak, type: landmark, at: [222, 204], label: "King's Oak" }
   - { id: apple_mill, type: landmark, at: [100, 226], label: Apple Mill }
   - { id: crossways_inn, type: landmark, at: [352, 334], label: Crossways Inn }
   # Marrowgate's tall buildings (defenders' high ground): tower houses behind the NW and SE gates, the bell tower by the square
