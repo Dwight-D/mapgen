@@ -118,10 +118,10 @@ regions:
   - { id: linfield_west, type: field, shape: blob, at: [366, 732], r: 30, rough: 0.4, squash: 0.6, angle: 5, warp: 8, label: Linfields }
   - { id: linfield_south, type: field, shape: blob, at: [434, 596], r: 32, rough: 0.4, squash: 0.65, angle: -25, warp: 8 }
   - { id: crossways_fields, type: field, shape: blob, at: [508, 428], r: 40, rough: 0.5, squash: 0.7, angle: -20, warp: 10 }
-  - { id: belt_field_west, type: field, shape: poly, points: [[6, 278], [56, 276], [62, 240], [50, 212], [10, 216]], warp: 5 }
+  - { id: belt_field_west, type: field, shape: poly, points: [[38, 262], [62, 270], [66, 240], [54, 208], [24, 206], [22, 232]], warp: 5 }
   - { id: belt_field_west2, type: field, shape: poly, points: [[4, 350], [52, 354], [58, 398], [36, 426], [2, 420]], warp: 5 }
   - { id: belt_field_northwest, type: field, shape: poly, points: [[10, 684], [66, 674], [84, 644], [58, 622], [12, 634]], warp: 5 }
-  - { id: belt_field_southwest, type: field, shape: poly, points: [[194, 52], [256, 56], [264, 10], [214, 6], [186, 24]], warp: 5 }
+  - { id: belt_field_southwest, type: field, shape: poly, points: [[192, 66], [254, 68], [256, 40], [222, 26], [188, 32]], warp: 5 }
   - { id: belt_field_south, type: field, shape: poly, points: [[286, 70], [334, 82], [368, 54], [354, 14], [288, 20]], warp: 5 }
   - { id: belt_field_southeast, type: field, shape: poly, points: [[500, 108], [560, 114], [562, 84], [566, 36], [512, 38], [490, 72]], warp: 5 }
   - { id: belt_field_southeast2, type: field, shape: poly, points: [[584, 82], [646, 88], [674, 58], [658, 22], [592, 26]], warp: 5 }
@@ -156,15 +156,16 @@ lines:
   - { id: applegarth_track, type: trail, path: [[410, 220], [368, 202], [344, 170], [288, 158], [232, 168], [214, 202], [220, 232], [231, 254], orchard_stile], width: 3, wobble: 4, wobble_scale: 80 }
   - { id: north_track, type: trail, path: [base_A, [318, 744], [458, 750], [590, 734], marrowgate_gate_ne], width: 3, wobble: 6, wobble_scale: 100 }
   - { id: raven_path, type: trail, path: [base_B, [746, 306], poacher_camp, raven_fork, [740, 580], [708, 648], marrowgate_gate_ne], width: 3, wobble: 6, wobble_scale: 100 }
-  # ways that leave the map through the belt (dead ends)
-  - { id: hartwell_road, type: road, path: [base_A, [146, 716], [80, 694], [0, 708]], width: 6, wobble: 6, wobble_scale: 120 }
-  - { id: fenmoor_road, type: road, path: [base_B, [754, 176], [832, 190]], width: 6, wobble: 6, wobble_scale: 120 }
-  - { id: south_road, type: road, path: [[606.2, 188.4], [598, 142], [572, 82], [586, 0]], width: 6, wobble: 6, wobble_scale: 120 }
-  - { id: hollin_lane, type: trail, path: [hollin_ford_at, [132, 300], [70, 288], [0, 302]], width: 3, wobble: 5, wobble_scale: 80 }
-  - { id: applegarth_lane, type: trail, path: [[287.9, 159.1], [294, 114], [268, 62], [278, 0]], width: 3, wobble: 5, wobble_scale: 80 }
-  - { id: north_lane, type: trail, path: [[458.0, 749.3], [474, 788], [462, 832]], width: 3, wobble: 4, wobble_scale: 80 }
-  - { id: raven_lane, type: trail, path: [raven_fork, [784, 472], [832, 462]], width: 3, wobble: 4, wobble_scale: 80 }
-  - { id: barley_end_track, type: trail, path: [[553.6, 385.8], [548, 374]], width: 3 }
+  # ways that leave the map through the belt (dead ends): each turns by about 60 deg some 45 m before the edge, so the trees of the
+  # map-edge band close the view along it (OdTreeline Exits plants them)
+  - { id: hartwell_road, type: road, path: [base_A, [146, 716], [80, 694], [42, 702], [22, 724], [0, 758]], width: 6, wobble: 6, wobble_scale: 120 }
+  - { id: fenmoor_road, type: road, path: [base_B, [754, 176], [790, 182], [810, 162], [832, 126]], width: 6, wobble: 6, wobble_scale: 120 }
+  - { id: south_road, type: road, path: [[606.2, 188.4], [598, 142], [572, 82], [578, 42], [558, 22], [522, 0]], width: 6, wobble: 6, wobble_scale: 120 }
+  - { id: hollin_lane, type: trail, path: [hollin_ford_at, [132, 300], [70, 288], [42, 290], [22, 270], [0, 234]], width: 3, wobble: 5, wobble_scale: 80 }
+  - { id: applegarth_lane, type: trail, path: [[287.9, 159.1], [294, 114], [268, 62], [272, 40], [252, 20], [216, 0]], width: 3, wobble: 5, wobble_scale: 80 }
+  - { id: north_lane, type: trail, path: [[458.0, 749.3], [470, 788], [488, 810], [524, 832]], width: 3, wobble: 4, wobble_scale: 80 }
+  - { id: raven_lane, type: trail, path: [raven_fork, [784, 472], [798, 470], [814, 490], [832, 526]], width: 3, wobble: 4, wobble_scale: 80 }
+  - { id: barley_end_track, type: trail, path: [[553.6, 385.8], [548, 374], [537, 369]], width: 3 }
 
 crossings:
   - { id: dell_ford, type: ford, at: dell_ford_at, r: 12 }
