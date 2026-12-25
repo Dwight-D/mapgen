@@ -357,8 +357,10 @@ Construction (the first of up to 100 seeded attempts, stages `water0`..., whose 
    `bridges[]` (bridge road ids), `bridge_nodes[]`.
 
 Edge river (`water=edge`): the river lies outside the settlement. Its lane is the footprint, small bays closed, widened by 16 m of
-quay plus half the river width; the river follows it over 50-75 degrees to either side of `water_angle` and leaves the map on
-both ends turning away from the settlement. Districts, roads, walls and gates stay as generated, with no bridges. Districts whose
+quay plus half the river width; the river follows that outline, sampled every 6 m, over 50-75 degrees to either side of
+`water_angle` and leaves the map on both ends on a 40 m curve and a straight, 35-55 degrees further round, less where the straight would
+run into the settlement. The nearest bank is 6-24 m from the footprint, for any settlement size. The river is clipped to the map, so
+where the settlement reaches the map edge on that side it is cut there and only the part nearest the settlement remains. Districts, roads, walls and gates stay as generated, with no bridges. Districts whose
 outline lies within about 26 m of the river are `waterfront`; the one with the longest frontage (not core, citadel, temple or a plaza
 district) becomes the `harbour` district with the `docks` landmark. A gate on that side opens onto the quay; a road the map spec leads
 across the river gets its crossing from the map (`MAPGEN_SPEC.md` 4.7). `water` holds `kind: edge`, one river and empty `bridges`.

@@ -42,16 +42,18 @@ def test_both_passes(base):
 
 
 @pytest.mark.parametrize("base", BASES + ["organic"])
-@pytest.mark.parametrize("seed", [1, 2, 3, 4])
-def test_edge_river_rounds_the_town(base, seed):
-    where = dict(size=(2000, 2000), params={"radius": 210, "water_angle": 270})
+@pytest.mark.parametrize("seed", SEEDS[:10])
+@pytest.mark.parametrize("place", [{"radius": 210}, {"radius": 300}, {}], ids=["r210", "r300", "default"])
+def test_edge_river_rounds_the_town(base, seed, place):
+    where = dict(size=(2000, 2000), params=dict(place, water_angle=270))
     s = _gen(base, seed, "edge", **where)
     assert town.check(s) == [] and town.check_determinism(s) == []
     assert s.water["kind"] == "edge" and len(s.water["rivers"]) == 1 and s.water["bridges"] == []
     river, foot = Polygon(s.water["rivers"][0]["polygon"]), Polygon(s.footprint)
     assert 0 < river.distance(foot) < 40
     assert not river.intersects(LineString([s.centre, (s.centre[0], 2000)]))        # 270 degrees: the river is south of the town
-    assert river.intersects(LineString([s.centre, (s.centre[0], 0)]))
+    if foot.bounds[1] > 60:                                                         # else the lane there is off the map
+        assert river.intersects(LineString([s.centre, (s.centre[0], 0)]))
     quay = [d for d in s.districts if d.kind == "harbour"]
     assert len(quay) == 1 and quay[0].waterfront
     assert any(l.kind == "docks" for l in s.landmarks)
@@ -60,6 +62,18 @@ def test_edge_river_rounds_the_town(base, seed):
     assert [d.polygon for d in s.districts] == [d.polygon for d in dry.districts]
     assert [r.polyline for r in s.roads] == [r.polyline for r in dry.roads]
     assert [g.at for g in s.gates] == [g.at for g in dry.gates]
+
+
+@pytest.mark.parametrize("base", BASES + ["organic"])
+@pytest.mark.parametrize("angle", [0, 90, 120, 200])
+def test_edge_river_follows_the_outline_at_any_angle(base, angle):
+    for place in ({"radius": 300}, {}):
+        for seed in SEEDS[:10]:
+            s = _gen(base, seed, "edge", size=(2000, 2000), params=dict(place, water_angle=angle))
+            river = s.water["rivers"][0]
+            assert s.water["angle"] == angle
+            assert 0.4 * water.QUAY <= Polygon(river["polygon"]).distance(Polygon(s.footprint)) <= 1.5 * water.QUAY
+            assert LineString(river["polyline"]).is_simple
 
 
 def test_none_is_the_plain_settlement():

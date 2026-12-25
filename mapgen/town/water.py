@@ -32,6 +32,8 @@ DOC = {
 }
 ATTEMPTS = 100
 QUAY = 16.0                # m: ground between the footprint and an `edge` river
+LANE_STEP = 6.0            # m: point spacing of an `edge` river along the outline
+TURN = 40.0                # m: length of the curve on which an `edge` river leaves the outline, each side of the corner
 MIN_PIECE = 600.0          # m2: a clipped district piece below this is dropped when it has no neighbour to merge into
 NODE_GAP = 10.0           # m: a bank or bridge node closer than this to an existing node is rejected
 BANK_TOUCH = 3.0           # m: a non-bridge road end this close to a river is drawn as a bridge by the map renderer
@@ -713,25 +715,37 @@ def _edge_river(s: Settlement, foot: Polygon, hub: Pt, width: float, ang: float,
     """(polyline, polygon) of a river that rounds the footprint on the side `ang`, QUAY m outside it, and leaves the map on
     both ends turning away from the settlement."""
     lane = foot.buffer(60.0).buffer(-60.0).buffer(QUAY + width / 2.0)      # small bays of the outline closed
-    lane = Polygon(lane.exterior)
+    lane = orient(Polygon(lane.exterior), 1.0)
     half = math.radians(rng.uniform(50.0, 75.0))
-    n = 12
-    ctrl: List[Pt] = []
-    for k in range(-n, n + 1):
-        a = ang + half * k / n
+    ring = lane.exterior
+    marks = []
+    for a in (ang - half, ang, ang + half):
         q = _ray_exit(lane, hub, (math.cos(a), math.sin(a)))
         if q is None:
             raise _Reject("no river lane outside the footprint")
-        ctrl.append(q)
+        marks.append(ring.project(Point(q)))
+    span = (marks[2] - marks[0]) % ring.length
+    if (marks[1] - marks[0]) % ring.length > span:
+        raise _Reject("the river lane folds back on itself")
+    n = max(8, int(math.ceil(span / LANE_STEP)))
+    arc = [ring.interpolate((marks[0] + span * k / n) % ring.length) for k in range(n + 1)]
+    arc = [(q.x, q.y) for q in arc]
     far = 2.0 * (s.size[0] + s.size[1])
-    ends = []
-    for q, side in ((ctrl[0], -1.0), (ctrl[-1], 1.0)):
-        a = ang + side * (half + math.radians(rng.uniform(35.0, 55.0)))
-        step = 0.6 * math.sqrt(foot.area / math.pi)
-        ends.append([(q[0] + t * math.cos(a), q[1] + t * math.sin(a)) for t in (step, far)])
+    cut = max(1, min(n // 3, int(round(TURN / (span / n)))))          # arc points each turn-off replaces by its curve
+    turns = []
+    for q, back, side in ((arc[0], arc[cut], -1.0), (arc[-1], arc[-1 - cut], 1.0)):
+        turn = math.radians(rng.uniform(35.0, 55.0))
+        for k in range(5):                          # turned back toward the ray from the hub until the way out is clear
+            a = ang + side * (half + turn * (1.0 - k / 4.0))
+            u = (math.cos(a), math.sin(a))
+            if LineString([q, (q[0] + far * u[0], q[1] + far * u[1])]).distance(foot) >= width / 2.0 + 0.6 * QUAY:
+                break
+        out = (q[0] + TURN * u[0], q[1] + TURN * u[1])
+        curve = [tuple((1 - f) ** 2 * back[j] + 2 * f * (1 - f) * q[j] + f * f * out[j] for j in range(2))
+                 for f in [k / 12.0 for k in range(1, 13)]]
+        turns.append(curve + [(q[0] + far * u[0], q[1] + far * u[1])])
     mapbox = box(0.0, 0.0, s.size[0], s.size[1])
-    line = LineString(_catmull(ends[0][:1] + ctrl + ends[1][:1]))
-    line = LineString([ends[0][1]] + list(line.coords) + [ends[1][1]]).intersection(mapbox)
+    line = LineString(turns[0][::-1] + arc[cut:-cut] + turns[1]).intersection(mapbox)
     parts = [g for g in getattr(line, "geoms", [line]) if g.geom_type == "LineString" and g.length > 1.0]
     if not parts:
         raise _Reject("river leaves the map")
