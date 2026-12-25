@@ -146,14 +146,12 @@ def _route(adj: Dict[tuple, List[Tuple[tuple, float]]], src: tuple, targets: Set
     raise _Retry()
 
 
-def _build(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tuple[float, float], sid: str,
-           attempt: int) -> Settlement:
-    N = int(p["patches"])
+def _layout(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tuple[float, float], sid: str, vor: Voronoi,
+            cells: List[List[int]], live: List[int]) -> Tuple[Dict[int, Polygon], Set[int]]:
+    """(polygons of the `live` cells in map metres, the ones joined to the plaza cell)."""
     warp = p["cell_warp"]
-    vor, cells = _seeds(p, seed, sid, attempt, p["jitter"], int(p["lloyd"]))
-
-    # normalise: mean radius of the town 1, centred on the union's centroid, then warp and rotate
-    raw = [Polygon([vor.vertices[v] for v in cells[i]]) for i in range(N)]
+    # normalise: mean radius of the `live` cells 1, centred on their centroid, then warp and rotate
+    raw = [Polygon([vor.vertices[v] for v in cells[i]]) for i in live]
     union_raw = unary_union(raw)
     rho = math.sqrt(union_raw.area / math.pi)
     c0 = union_raw.centroid
@@ -169,7 +167,7 @@ def _build(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tupl
         wy = y + warp * math.sin(2 * math.pi * kk[1] * x + ph[1])
         return wx * cr - wy * sr, wx * sr + wy * cr
 
-    used = sorted({v for c in cells for v in c})
+    used = sorted({v for i in live for v in cells[i]})
     nu = {v: to_norm(vor.vertices[v]) for v in used}
     ex = max(abs(q[0]) for q in nu.values())
     ey = max(abs(q[1]) for q in nu.values())
@@ -180,7 +178,7 @@ def _build(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tupl
     mp = {v: pt(centre[0] + f * q[0], centre[1] + f * q[1]) for v, q in nu.items()}
 
     polys: Dict[int, Polygon] = {}
-    for i in range(N):
+    for i in live:
         ring: List[List[float]] = []
         for v in cells[i]:
             if not ring or ring[-1] != mp[v]:
@@ -198,6 +196,19 @@ def _build(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tupl
             if j not in reach:
                 reach.add(j)
                 todo.append(j)
+    return polys, reach
+
+
+def _build(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tuple[float, float], sid: str,
+           attempt: int) -> Settlement:
+    N = int(p["patches"])
+    vor, cells = _seeds(p, seed, sid, attempt, p["jitter"], int(p["lloyd"]))
+
+    live = list(range(N))
+    polys, reach = _layout(p, seed, size, centre, sid, vor, cells, live)
+    while "radius" in p and len(reach) < len(live):     # an absolute radius sizes and centres the cells that remain
+        live = sorted(reach)
+        polys, reach = _layout(p, seed, size, centre, sid, vor, cells, live)
     polys = {k: q for k, q in polys.items() if k in reach}
     total = sum(q.area for q in polys.values())
     min_area = float(p["min_district_area"])

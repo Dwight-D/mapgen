@@ -219,7 +219,9 @@ Construction: seeds on a Vogel spiral (`r = ((i+0.5)/N)^(0.5*centre_bias)`, angl
 (stage `seeds`; seed 0 stays on the origin), continued by ghost seeds and a far ring so every town cell is bounded, relaxed
 by `lloyd` passes; the first `patches` cells are the town. Cells are normalised to unit mean radius, warped (stage `warp`),
 rotated, scaled and rounded once per vertex so neighbours share bit-identical vertices. Cells that touch the plaza cell only at
-a corner are dropped. Cell 0 absorbs neighbours until it reaches `plaza_frac`; cells under `min_district_area` merge; then each
+a corner, and cells joined only through those, are dropped. With `radius` the normalisation is repeated on the cells that remain, so the
+town has that mean radius and its centroid lies on the requested centre up to the warp; with `radius_frac` it is not, so a seed that drops
+cells gives a smaller town beside the centre. Cell 0 absorbs neighbours until it reaches `plaza_frac`; cells under `min_district_area` merge; then each
 district merges with a random neighbour with probability `merge_prob` (stage `merge`). District key `p<lowest cell index>`;
 plaza `p0` (kind core). Kinds: nearest fifth market, wall districts of the outer quarter craft, citadel, else residential.
 The wall is the exterior ring of the union, unsmoothed (so it lies exactly on district borders), thickness 8. Gates are wall

@@ -21,7 +21,7 @@ def _gen(gen, seed=3, size=SIZE, centre=CENTRE, **params):
 
 
 @pytest.mark.parametrize("gen", GENS)
-@pytest.mark.parametrize("seed", [1, 3, 5])       # voronoi seeds 2, 4 and 8 lose cells after being centred and lie 0.8 R off
+@pytest.mark.parametrize("seed", [1, 2, 3, 4, 5, 8])       # voronoi seeds 2, 4 and 8 drop cells that do not join the plaza
 def test_town_lies_round_the_requested_centre(gen, seed):
     s = _gen(gen, seed)
     foot = Polygon(s.footprint)
@@ -31,6 +31,13 @@ def test_town_lies_round_the_requested_centre(gen, seed):
     assert town.check(s) == []
     assert town.check_determinism(s) == []
     assert town.Settlement.from_json(s.to_json()).to_json() == s.to_json()
+
+
+def test_voronoi_radius_holds_when_cells_are_dropped():
+    for seed in range(1, 31):
+        foot = Polygon(_gen("voronoi", seed).footprint)
+        assert foot.centroid.distance(Point(CENTRE)) < 0.05 * R, seed
+        assert math.sqrt(foot.area / math.pi) == pytest.approx(R, rel=0.03), seed
 
 
 @pytest.mark.parametrize("gen", GENS)
