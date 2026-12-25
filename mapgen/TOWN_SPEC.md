@@ -120,8 +120,16 @@ generate(generator: str, seed: int, size=(1000, 1000), params=None, sid="town", 
 ```
 
 Validates arguments (`ParamError` with every problem: unknown generator, seed outside 0-4294967295, `sid` form, `size` each
-400-3000 m), resolves parameters, calls the generator. `centre` defaults to the map centre. The generator raises
+400-3000 m, `centre` inside the map), resolves parameters, calls the generator. `centre` defaults to the map centre and every
+generator builds around it; the `organic` hub lies `hub_offset * R` from it, so an organic settlement placed off the map centre
+stores the requested centre as `origin` (`centre` in the JSON is the hub). The generator raises
 `GenerationError` when no layout fits (for example a map too small for the settlement).
+
+**Absolute size.** Every generator takes the parameter `radius`: the base radius in metres (at least 60) in place of the fraction of
+the map's shorter half (`radius_frac`, `extent_frac` for `grid`), so a town keeps its size whatever the map's size. It is echoed
+in `params` instead of the fraction; giving both is an error. A settlement that would come within 10 m of the map edge is shrunk
+to fit (`organic`: the attempt is rejected). `town generate voronoi --size 2400 2000 --centre 1190 1090 --param radius=210` places a
+town of 210 m mean radius at (1190, 1090).
 
 `GENERATORS: Dict[str, Generator]`, `Generator(name, defs, build, doc)` with
 `build(params, seed, size, centre, sid) -> Settlement`. A new generator is a module `gen_<name>.py` exporting `DEFS` and
@@ -491,7 +499,7 @@ diamonds, the plaza a ring with a cross, each district shows its key. View: the 
 ## 11. CLI (`mapgen/town/cli.py`, wired in `__main__.py`)
 
 ```
-town generate <generator> [--seed N=1] [--size X Y=1000 1000] [--id SID=town] [--param NAME=VALUE ...] [--out DIR]
+town generate <generator> [--seed N=1] [--size X Y=1000 1000] [--centre X Y=map centre] [--id SID=town] [--param NAME=VALUE ...] [--out DIR]
 town check    <settlement.json>...
 town preview  <settlement.json>... --out <png> [--force]
 town list

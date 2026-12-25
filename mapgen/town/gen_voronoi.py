@@ -15,7 +15,7 @@ from shapely.ops import unary_union
 from . import graph as G
 from .gen_radial import GenerationError
 from .model import District, Gate, GraphNode, Landmark, Road, Settlement, Wall, pt, r2
-from .params import ParamDef, stage_rng
+from .params import ParamDef, base_radius, stage_rng
 
 NAME = "voronoi"
 GOLDEN = 2.399963229728653          # golden angle, radians
@@ -174,7 +174,7 @@ def _build(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tupl
     ex = max(abs(q[0]) for q in nu.values())
     ey = max(abs(q[1]) for q in nu.values())
     f_fit = min((min(centre[0], size[0] - centre[0]) - 10.0) / ex, (min(centre[1], size[1] - centre[1]) - 10.0) / ey)
-    f = min(p["radius_frac"] * min(size) / 2.0, f_fit)
+    f = min(base_radius(p, "radius_frac", size), f_fit)
     if f < 60.0:
         raise GenerationError("map %gx%g is too small for a settlement (town radius %.1f m < 60 m)" % (size[0], size[1], f))
     mp = {v: pt(centre[0] + f * q[0], centre[1] + f * q[1]) for v, q in nu.items()}

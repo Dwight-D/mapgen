@@ -13,7 +13,7 @@ from shapely.ops import polygonize, unary_union
 from . import graph as G
 from .gen_radial import GenerationError
 from .model import District, Gate, GraphNode, Landmark, Road, Settlement, Wall, pt, r2
-from .params import ParamDef, stage_rng
+from .params import ParamDef, base_radius, stage_rng
 
 NAME = "grid"
 OUTLINE_N = 120          # vertices of the outline before crossings are inserted
@@ -173,7 +173,7 @@ def _build(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tupl
 
     # outline: superellipse in the layout frame, centred on the map centre, scaled to stay 10 m inside the map
     margin = min(centre[0], centre[1], size[0] - centre[0], size[1] - centre[1]) - 10.0
-    R = p["extent_frac"] * min(size) / 2.0
+    R = base_radius(p, "extent_frac", size)
     asp, n = float(p["aspect"]), float(p["roundness"])
     a, b = R * math.sqrt(asp), R / math.sqrt(asp)
 

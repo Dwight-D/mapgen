@@ -1,16 +1,21 @@
 """Generator registry and the public `generate` entry point (design: mapgen/TOWN_SPEC.md section 6)."""
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import fort, gen_grid, gen_organic, gen_radial, gen_voronoi, layers, layers_params, warp, water
-from .model import Settlement
+from .model import Settlement, pt
 from .params import ParamDef, ParamError, resolve
 
 DEFAULT_SIZE = (1000.0, 1000.0)
 MIN_SIZE, MAX_SIZE = 400.0, 3000.0
+MIN_RADIUS = 60.0       # m: the smallest settlement radius the generators build
+RADIUS_DOC = ("base radius in metres (at least %g), in place of the size fraction radius_frac / extent_frac; a settlement that would "
+              "come within 10 m of the map edge is shrunk (organic: rejected)" % MIN_RADIUS)
+FRACTION = {"grid": "extent_frac"}      # generator -> the parameter `radius` replaces (default radius_frac)
 _SID = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")
 SID_MAX_LEN = 16
 
@@ -35,6 +40,22 @@ GENERATORS: Dict[str, Generator] = {
 }
 
 
+def _radius(params: Dict[str, Any], frac: str) -> Optional[float]:
+    """Take `radius` (metres) out of the generator parameters; None when absent. It replaces the size fraction `frac`."""
+    if "radius" not in params:
+        return None
+    raw = params.pop("radius")
+    if frac in params:
+        raise ParamError(["params.radius: give radius or %s, not both" % frac])
+    try:
+        v = float("nan") if isinstance(raw, bool) else float(raw)
+    except (TypeError, ValueError):
+        v = float("nan")
+    if not math.isfinite(v) or v < MIN_RADIUS:
+        raise ParamError(["params.radius: expected metres, at least %g (got %r)" % (MIN_RADIUS, raw)])
+    return v
+
+
 def generate(generator: str, seed: int, size: Sequence[float] = DEFAULT_SIZE, params: Optional[Dict[str, Any]] = None,
              sid: str = "town", centre: Optional[Sequence[float]] = None) -> Settlement:
     """Deterministic: the same arguments give the same Settlement. Raises ParamError (bad arguments, `.errors` lists
@@ -49,10 +70,13 @@ def generate(generator: str, seed: int, size: Sequence[float] = DEFAULT_SIZE, pa
                       % (SID_MAX_LEN, sid))
     if len(size) != 2 or not all(MIN_SIZE <= float(v) <= MAX_SIZE for v in size):
         errors.append("size: expected [x, y] metres, each %g-%g, got %r" % (MIN_SIZE, MAX_SIZE, list(size)))
+    if centre is not None and (len(centre) != 2 or not all(0.0 <= float(v) <= float(m) for v, m in zip(centre, size))):
+        errors.append("centre: expected [x, y] metres inside the %s map, got %r" % ("x".join("%g" % v for v in size), list(centre)))
     if errors:
         raise ParamError(errors)
     sz = (float(size[0]), float(size[1]))
-    c = (sz[0] / 2.0, sz[1] / 2.0) if centre is None else (float(centre[0]), float(centre[1]))
+    mid = (sz[0] / 2.0, sz[1] / 2.0)
+    c = mid if centre is None else (float(centre[0]), float(centre[1]))
     gen = GENERATORS[generator]
     wp = water.resolve({k: v for k, v in (params or {}).items() if water.is_water_param(k)})
     base_params = {k: v for k, v in (params or {}).items() if not fort.is_fort_param(k) and not water.is_water_param(k)
@@ -67,10 +91,16 @@ def generate(generator: str, seed: int, size: Sequence[float] = DEFAULT_SIZE, pa
         if edge == "open" and fort.active(fp):
             raise ParamError(["params.fort: the fort add-on needs an outer wall (edge=wall)"])
     defs = gen.defs + gen_organic.FADE_DEFS if edge == "fade" else gen.defs
+    radius = _radius(base_params, FRACTION.get(generator, "radius_frac"))
     p = resolve(defs, seed, sid, generator, base_params)
+    if radius is not None:
+        del p[FRACTION.get(generator, "radius_frac")]
+        p["radius"] = radius
     if edge is not None:
         p["edge"] = edge
     s = gen.build(p, seed, sz, c, sid)
+    if generator == "organic" and c != mid:
+        s.origin = pt(c[0], c[1])       # `centre` is the hub, beside the requested centre
     if water.active(wp):
         s = water.apply(s, wp)
     if fort.active(fp):

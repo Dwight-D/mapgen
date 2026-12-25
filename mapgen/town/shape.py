@@ -242,16 +242,17 @@ def _guards(P: Optional[Polygon], size: Tuple[float, float], R: float, min_solid
 def footprint(size: Tuple[float, float], seed: int, sid: str = "town", params: Optional[Dict[str, Any]] = None,
               edge: str = "wall", axes: Optional[Sequence[Sequence[Pt]]] = None,
               suitability: Optional[Callable[[np.ndarray, np.ndarray], np.ndarray]] = None,
-              generator: str = "organic") -> Shape:
-    """Build the footprint. `params` holds any of DEFS (absent keys are drawn from stream `params`). `axes` are the
+              generator: str = "organic", centre: Optional[Pt] = None, radius: Optional[float] = None) -> Shape:
+    """Build the footprint around `centre` (default the map centre; the hub lies `hub_offset * R` from it). `radius` is the
+    base radius in metres (default `radius_frac` of the map's shorter half). `params` holds any of DEFS (absent keys are drawn from stream `params`). `axes` are the
     generator's arteries (hub-to-tip polylines) whose first `ribbons` grow tongues; None draws standalone axes.
     `edge="fade"` relaxes `min_solidity` to 0.5 when it is not given and keeps satellite parcels (else dropped)."""
     given = dict(params or {})
     if edge == "fade" and "min_solidity" not in given:
         given["min_solidity"] = 0.5
     p = resolve(given, stage_rng(sid, generator, seed, "params"))
-    R = p["radius_frac"] * min(size) / 2.0
-    cx, cy = size[0] / 2.0, size[1] / 2.0
+    R = p["radius_frac"] * min(size) / 2.0 if radius is None else float(radius)
+    cx, cy = (size[0] / 2.0, size[1] / 2.0) if centre is None else centre
     why: List[str] = []
     for attempt in range(ATTEMPTS):
         rng = stage_rng(sid, generator, seed, "shape" if attempt == 0 else "shape%d" % attempt)

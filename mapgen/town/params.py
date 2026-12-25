@@ -31,6 +31,11 @@ def stage_rng(settlement_id: str, generator: str, seed: int, stage: str) -> rand
     return random.Random(int.from_bytes(h[:8], "big"))
 
 
+def base_radius(p: Dict[str, Any], frac_key: str, size) -> float:
+    """The settlement's base radius in metres: `radius` when given, else `frac_key` of the map's shorter half."""
+    return float(p["radius"]) if "radius" in p else p[frac_key] * min(size) / 2.0
+
+
 def _coerce(d: ParamDef, v: Any) -> Any:
     if d.type == "bool":
         if isinstance(v, bool):

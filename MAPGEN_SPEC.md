@@ -900,7 +900,7 @@ python -m mapgen spec delete <spec.yaml> <path> [...] [--detach-refs] [--dry-run
 python -m mapgen spec rename <spec.yaml> <old> <new> [--dry-run] [--diff]   # an id and every reference to it
 python -m mapgen spec-edit <spec.yaml> [--port N] [--no-open] [--preview-px N]   # browser editor (127.0.0.1 only)
 python -m mapgen --version              # mapgen version and the spec format versions it reads
-python -m mapgen town generate <radial> [--seed N] [--size X Y] [--id SID] [--param NAME=VALUE ...] [--out DIR]   # settlement layout -> settlement.json, preview.png, spec and flowgraph fragments (`town check | preview | list` too; `mapgen/TOWN_SPEC.md`)
+python -m mapgen town generate <radial> [--seed N] [--size X Y] [--centre X Y] [--id SID] [--param NAME=VALUE ...] [--out DIR]   # settlement layout -> settlement.json, preview.png, spec and flowgraph fragments (`town check | preview | list` too; `mapgen/TOWN_SPEC.md`)
 python -m mapgen types                  # print the type table
 python -m mapgen palette [--palette palette.yaml]   # L* legibility matrix of the palette (§5.1)
 ```

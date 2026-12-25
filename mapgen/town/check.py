@@ -361,7 +361,8 @@ def check_determinism(s: Settlement) -> List[str]:
     """Regenerate from the settlement's own arguments and compare the canonical JSON byte for byte; also round trip it."""
     from .registry import generate
     errs: List[str] = []
-    again = generate(s.generator, s.seed, s.size, s.params, s.id, s.centre)
+    centre = s.origin or (None if s.generator == "organic" else s.centre)     # organic: `centre` is the hub
+    again = generate(s.generator, s.seed, s.size, s.params, s.id, centre)
     if again.to_json() != s.to_json():
         errs.append("regenerating %s from its own parameters gives different JSON" % s.id)
     if Settlement.from_json(s.to_json()).to_json() != s.to_json():

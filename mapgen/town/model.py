@@ -144,6 +144,7 @@ class Settlement:
     district_nodes: List[DistrictNode] = field(default_factory=list)
     district_edges: List[DistrictEdge] = field(default_factory=list)
     layers: List[LayerNode] = field(default_factory=list)       # key "layers" in JSON, omitted when empty
+    origin: Point = field(default_factory=list)     # requested centre when `centre` is the hub beside it (organic); omitted when empty
 
     def to_dict(self) -> Dict[str, Any]:
         def lst(items):
@@ -183,6 +184,8 @@ class Settlement:
         }
         if self.layers:
             out["layers"] = [asdict(n) for n in self.layers]
+        if self.origin:
+            out["origin"] = self.origin
         return out
 
     def to_json(self) -> str:
@@ -210,7 +213,7 @@ class Settlement:
             gates=mk(Gate, d["gates"]), landmarks=mk(Landmark, d["landmarks"]), water=d.get("water", {}),
             graph_nodes=mk(GraphNode, g["nodes"]), graph_edges=mk(GraphEdge, g["edges"]),
             district_nodes=mk(DistrictNode, dg["nodes"]), district_edges=mk(DistrictEdge, dg["edges"]),
-            layers=mk(LayerNode, d.get("layers", [])))
+            layers=mk(LayerNode, d.get("layers", [])), origin=d.get("origin", []))
 
     @staticmethod
     def from_json(text: str) -> "Settlement":

@@ -11,7 +11,7 @@ from shapely.geometry import Point, Polygon
 from ..noise import fbm1_periodic
 from . import graph as G
 from .model import District, Gate, GraphNode, Landmark, Road, Settlement, Wall, pt, r2
-from .params import ParamDef, stage_rng
+from .params import ParamDef, base_radius, stage_rng
 
 NAME = "radial"
 GRID_DEG = 5.0                  # angular step of the shared vertex grid
@@ -63,7 +63,7 @@ class _Geo:
         self.cos, self.sin = math.cos(rot), math.sin(rot)
         irr = float(p["wall_irregularity"])
         margin = min(centre[0], centre[1], size[0] - centre[0], size[1] - centre[1]) - 10.0
-        R = p["radius_frac"] * min(size) / 2.0
+        R = base_radius(p, "radius_frac", size)
         R = min(R, margin / ((1.0 + irr) * self.sx))
         if R < 60.0:
             raise GenerationError("map %gx%g is too small for a settlement (wall radius %.1f m < 60 m)" % (size[0], size[1], R))

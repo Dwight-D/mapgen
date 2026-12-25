@@ -37,7 +37,7 @@ DEFS = [
     ParamDef("arcs", "int", 0, 3, "partial cross arcs between adjacent arteries", draw_lo=1, draw_hi=3),
     ParamDef("plaza_frac", "float", 0.05, 0.2, "plaza radius as a fraction of the base radius (at least 25 m)",
              draw_lo=0.07, draw_hi=0.12),
-    ParamDef("hub_offset", "float", 0.0, 0.3, "hub distance from the map centre as a fraction of the base radius",
+    ParamDef("hub_offset", "float", 0.0, 0.3, "hub distance from the settlement centre as a fraction of the base radius",
              draw_lo=0.0, draw_hi=0.15),
     ParamDef("min_solidity", "float", 0.4, 0.9, "smallest footprint area / convex hull area", default=0.62),
     ParamDef("min_district_area", "float", 100.0, 20000.0, "smallest allowed district, m2", default=1600.0),
@@ -442,8 +442,8 @@ def _assemble(p, seed, size, sid, sh, hub, rp, ring, pl, arts, arcs, gates_at, k
 def generate(p: Dict[str, Any], seed: int, size: Tuple[float, float], centre: Tuple[float, float], sid: str) -> Settlement:
     """Build from resolved parameters (`edge` included). A layout failing a rule redraws from the next attempt stream
     (arcs are dropped one at a time first); after ATTEMPTS failures raises GenerationError."""
-    sp = {k: p[k] for k in SHAPE_KEYS}
-    sh = shape.footprint(size, seed, sid, sp, edge=p["edge"], generator=NAME)
+    sp = {k: p[k] for k in SHAPE_KEYS if k in p}
+    sh = shape.footprint(size, seed, sid, sp, edge=p["edge"], generator=NAME, centre=centre, radius=p.get("radius"))
     why: List[str] = []
     for attempt in range(ATTEMPTS):
         for n_arcs in range(int(p["arcs"]), -1, -1):
