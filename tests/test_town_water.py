@@ -41,6 +41,27 @@ def test_both_passes(base):
         assert s.water["rivers"] and s.water["bays"]
 
 
+@pytest.mark.parametrize("base", BASES + ["organic"])
+@pytest.mark.parametrize("seed", [1, 2, 3, 4])
+def test_edge_river_rounds_the_town(base, seed):
+    where = dict(size=(2000, 2000), params={"radius": 210, "water_angle": 270})
+    s = _gen(base, seed, "edge", **where)
+    assert town.check(s) == [] and town.check_determinism(s) == []
+    assert s.water["kind"] == "edge" and len(s.water["rivers"]) == 1 and s.water["bridges"] == []
+    river, foot = Polygon(s.water["rivers"][0]["polygon"]), Polygon(s.footprint)
+    assert 0 < river.distance(foot) < 40
+    assert not river.intersects(LineString([s.centre, (s.centre[0], 2000)]))        # 270 degrees: the river is south of the town
+    assert river.intersects(LineString([s.centre, (s.centre[0], 0)]))
+    quay = [d for d in s.districts if d.kind == "harbour"]
+    assert len(quay) == 1 and quay[0].waterfront
+    assert any(l.kind == "docks" for l in s.landmarks)
+    # the town itself is the one without water
+    dry = _gen(base, seed, "none", **where)
+    assert [d.polygon for d in s.districts] == [d.polygon for d in dry.districts]
+    assert [r.polyline for r in s.roads] == [r.polyline for r in dry.roads]
+    assert [g.at for g in s.gates] == [g.at for g in dry.gates]
+
+
 def test_none_is_the_plain_settlement():
     for base in BASES:
         assert _gen(base, 3, "none").to_json() == town.generate(base, 3).to_json()
