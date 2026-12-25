@@ -28,6 +28,7 @@ STR_PT = "%s: expected a point [x, y] of two numbers, got %r (" + PL + ")"
 
 REGION_SEED = "regions:\n  - {id: r0, seed: %s, type: forest, shape: blob, at: [500, 500], r: 100}\n"
 REGION = BASE + "regions:\n  - {id: r0, type: forest, shape: blob, at: [500, 500], r: 100, %s}\n"
+HILLS = BASE + "regions:\n  - {id: r0, type: hills, shape: blob, at: [500, 500], r: 100, %s}\n"
 
 
 class P(str):
@@ -231,6 +232,10 @@ CASES = [
     _case("zone_wall_height_zero", REGION % "wall_height: 0", [P("regions[0].wall_height: ")]),
     _case("zone_preset_unknown", REGION % "preset: canyon", [P("regions[0].preset: ")]),
     _case("staging_not_bool", BASE.replace("{base: [100, 100]}", "{base: [100, 100], staging: near}"), [P("teams.A.staging: ")]),
+    _case("hills_edge_side_without_edge", HILLS % "edge_side: 90", [P("regions[0].edge_side: ")]),
+    _case("hills_edge_zero", HILLS % "edge: 0", [P("regions[0].edge: ")]),
+    _case("hills_edge_side_range", HILLS % "edge: 50, edge_side: 400", [P("regions[0].edge_side: ")]),
+    _case("edge_side_on_plateau", (HILLS % "edge: 50, edge_side: 90").replace("hills", "plateau"), [P("regions[0].edge_side: ")]),
 ]
 
 
