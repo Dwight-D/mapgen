@@ -303,6 +303,7 @@ def cmd_probe(args) -> int:
     """Per point: each team's travel time, the spread, the cost cell and what lies there. Writes no files."""
     from . import build as buildmod
     from .analysis import probe_point
+    from .height import sample, slope_at
     from .render import fmt_time
 
     pts = []
@@ -337,8 +338,10 @@ def cmd_probe(args) -> int:
         spread = "%.0f%%" % (100 * r["spread"]) if r["spread"] is not None else "-"
         cost = "inf" if r["cost"] == float("inf") else "%.2f" % r["cost"]
         print("(%g, %g)  %s  spread %s  cost %s%s" % (x, y, times, spread, cost, "  fair" if r["fair"] else ""))
-        print("    region: %s | lines: %s | crossings: %s" % (
-            r["region"] or "-", ", ".join(r["lines"]) or "-", ", ".join(r["crossings"]) or "-"))
+        slope, aspect = slope_at(hm, x, y)
+        print("    region: %s | lines: %s | crossings: %s | height %.1f m, slope %.1f deg%s" % (
+            r["region"] or "-", ", ".join(r["lines"]) or "-", ", ".join(r["crossings"]) or "-",
+            float(sample(hm, x, y)), slope, " facing %.0f" % (aspect % 360) if aspect is not None else ""))
     return 0
 
 

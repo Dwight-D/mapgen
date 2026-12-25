@@ -248,6 +248,9 @@ class Region:
     label_at: Optional[Point] = None     # pinned label position
     edge: Optional[float] = None         # flatten/raise_flat blend radius, metres (None for other types)
     impassable: bool = False             # cells get cost infinity whatever the type (FLOWGRAPH_SPEC 13)
+    build_site: Optional[Dict[str, float]] = None   # {"min_side": m, "max_slope": deg}: the region is a build site
+    site_team: Optional[str] = None      # team whose `staging` key generated this pad
+    zone: Dict[str, Any] = field(default_factory=dict)  # terrain-toolkit keys given (ZONE_KEYS)
 
 
 @dataclass
@@ -368,6 +371,7 @@ class MapSpec:
     auto_applied: bool = False     # set by geometry.build_geometries once auto crossings are in `crossings`
     warnings: List[str] = field(default_factory=list)   # spec/geometry warnings, merged into the report
     points: Dict[str, Point] = field(default_factory=dict)  # named coordinates of the `points` section, spec order
+    generated: List[str] = field(default_factory=list)      # ids of features expanded from a spec key, not written in the spec
 
     def all_pois(self) -> List[Poi]:
         """Team bases (id `base_<team>`, type `base`) followed by the explicit POIs."""
@@ -566,7 +570,12 @@ def _feature_seed_of(v: "_V", d: Dict[str, Any], path: str, fid: Optional[str]) 
     return feature_seed(fid) if fid is not None else 0
 
 _REGION_COMMON = ["type", "shape", "label", "label_at", "id", "seed", "height", "edge", "warp", "warp_scale", "fragment",
-                  "fragment_scale", "impassable"]
+                  "fragment_scale", "impassable", "build_site", "facing", "cliffiness", "wall_height", "preset"]
+ZONE_KEYS = ("facing", "cliffiness", "wall_height", "preset")   # terrain-toolkit intent; any of them makes the region a toolkit zone
+ZONE_PRESETS = ("rocky", "quarry", "gorge")
+SITE_DEFAULTS = {"min_side": 40.0, "max_slope": 5.0}
+STAGING_R = 46.0            # m: default radius of a team's staging pad
+STAGING_REACH = 90.0        # m: default distance of the pad from the base
 _REGION_SHAPE_KEYS = {
     "blob": (["at", "r", "rough", "squash", "angle"], ["at", "r"]),
     "poly": (["points", "rough"], ["points"]),
@@ -593,6 +602,93 @@ def allowed_keys(kind: str, shape: Optional[str] = None) -> Tuple[List[str], Lis
              "poi": (POI_KEYS, POI_REQUIRED), "scatter": (SCATTER_KEYS, SCATTER_REQUIRED)}
     allowed, req = table[kind]
     return list(allowed), list(req)
+
+
+def _build_site(v: "_V", r: Dict[str, Any], path: str) -> Optional[Dict[str, float]]:
+    """A region's `build_site`: absent/false = none, true = defaults, a mapping overrides min_side / max_slope."""
+    raw = r.get("build_site", False)
+    if raw is False:
+        return None
+    p = path + ".build_site"
+    if raw is not True and not isinstance(raw, dict):
+        v.err(p, "expected true, false or a mapping of min_side and max_slope, got %r" % (raw,))
+        return None
+    d = {} if raw is True else raw
+    v.keys(d, p, list(SITE_DEFAULTS), [])
+    return {k: v.num(d, k, p, dflt, positive=True) for k, dflt in SITE_DEFAULTS.items()}
+
+
+def _zone(v: "_V", r: Dict[str, Any], path: str) -> Dict[str, Any]:
+    """The terrain-toolkit keys given on a region."""
+    out: Dict[str, Any] = {}
+    if "facing" in r:
+        out["facing"] = v.num(r, "facing", path, 0.0, lo=0.0, hi=360.0) % 360.0
+    if "cliffiness" in r:
+        out["cliffiness"] = v.num(r, "cliffiness", path, 0.0, lo=0.0, hi=1.0)
+    if "wall_height" in r:
+        out["wall_height"] = v.num(r, "wall_height", path, 0.0, positive=True)
+    if "preset" in r:
+        if r["preset"] not in ZONE_PRESETS:
+            v.err(path + ".preset", "unknown preset %r (known: %s)" % (r["preset"], ", ".join(ZONE_PRESETS)))
+        else:
+            out["preset"] = r["preset"]
+    return out
+
+
+def _staging_at(base: Point, foes: List[Point], r: float, size: Tuple[float, float]) -> Point:
+    """Default pad centre: STAGING_REACH from the base, away from the other bases; turned in 15 degree steps (nearest
+    heading first) until the pad lies inside the map."""
+    fx, fy = sum(p[0] for p in foes) / len(foes), sum(p[1] for p in foes) / len(foes)
+    away = math.atan2(base[1] - fy, base[0] - fx)
+    reach = max(STAGING_REACH, r + 40.0)
+    at = base
+    for k in range(25):
+        a = away + math.radians(15.0 * ((k + 1) // 2) * (1 if k % 2 else -1))
+        at = (round(base[0] + reach * math.cos(a), 1), round(base[1] + reach * math.sin(a), 1))
+        if all(r + 5.0 <= c <= s - r - 5.0 for c, s in zip(at, size)):
+            return at
+    return at
+
+
+def _expand_staging(v: "_V", raw: Dict[str, Any], teams: Dict[str, "Team"], size: Tuple[float, float],
+                    add) -> Dict[str, str]:
+    """Team `staging` keys -> a flattened build-site pad `build_<team>_staging` and the supply POI `supply_<team>`.
+    Returns {pad id: team id}. `add(section, items, label)` appends the generated items."""
+    pads: Dict[str, str] = {}
+    for tid, team in teams.items():
+        st = raw["teams"][next(k for k in raw["teams"] if str(k) == tid)].get("staging", False)
+        p = "teams.%s.staging" % tid
+        if st is False:
+            continue
+        if st is not True and not isinstance(st, dict):
+            v.err(p, "expected true, false or a mapping of at, r and supply, got %r" % (st,))
+            continue
+        d = {} if st is True else st
+        v.keys(d, p, ["at", "r", "supply"], [])
+        r = v.num(d, "r", p, STAGING_R, positive=True)
+        slug = tid.lower()
+        if not _valid_id("build_%s_staging" % slug):
+            v.err(p, "team id %r gives no valid feature id (needs letters, digits and underscores)" % tid)
+            continue
+        foes = [t.base for k, t in teams.items() if k != tid] or [(size[0] / 2.0, size[1] / 2.0)]
+        at = v.point(d["at"], p + ".at", size) if "at" in d else _staging_at(team.base, foes, r, size)
+        if at is None or r <= 0:
+            continue
+        rid = "build_%s_staging" % slug
+        pads[rid] = tid
+        add("regions", [{"id": rid, "type": "plateau", "shape": "blob", "at": list(at), "r": r, "rough": 0.2, "squash": 0.9,
+                         "warp": 6, "height": 0, "edge": 18, "build_site": True}], p)
+        sup = d.get("supply", True)
+        if sup is False:
+            continue
+        if sup is True:     # on the pad's rim toward the base, clear of the flat square
+            dx, dy = team.base[0] - at[0], team.base[1] - at[1]
+            h = math.hypot(dx, dy) or 1.0
+            sup = [round(at[0] + 0.85 * r * dx / h, 1), round(at[1] + 0.85 * r * dy / h, 1)]
+        elif v.point(sup, p + ".supply", size) is None:
+            continue
+        add("pois", [{"id": "supply_%s" % slug, "type": "supply", "at": list(sup), "team": tid}], p)
+    return pads
 
 
 def _path_middle(path: List[Point]) -> Point:
@@ -766,7 +862,7 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
             for i, (tid, tv) in enumerate(traw.items()):
                 tid = str(tid)
                 p = "teams.%s" % tid
-                if not v.keys(tv, p, ["base", "color", "name"], ["base"]):
+                if not v.keys(tv, p, ["base", "color", "name", "staging"], ["base"]):
                     continue
                 base = v.point(tv["base"], p + ".base", size) if "base" in tv else None
                 color = palette.teams[i % len(palette.teams)]
@@ -778,6 +874,21 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                 tname = v.text(tv, "name", p) or tid
                 if base is not None:
                     teams[tid] = Team(id=tid, base=base, color=color, name=tname)
+
+    # features expanded from spec keys, appended after the written items of their section (so written items keep their index)
+    generated: Dict[Tuple[str, int], str] = {}      # (section, index) -> path of the key that generated the item
+    raw = dict(raw)
+
+    def add(sect: str, items: List[Dict[str, Any]], label: str) -> None:
+        have = raw.get(sect)
+        if have is not None and not isinstance(have, list):
+            return      # reported by the section's own check
+        have = list(have or [])
+        for it in items:
+            generated[(sect, len(have))] = label
+            have.append(it)
+        raw[sect] = have
+    pads = _expand_staging(v, raw, teams, size, add) if isinstance(traw, dict) else {}
 
     # points: named coordinates, the targets of point references besides POIs and spawn bases
     named: Dict[str, Point] = {}
@@ -831,6 +942,9 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                     v.err(p + ".impassable", "expected true or false, got %r" % (r["impassable"],))
                 else:
                     reg.impassable = r["impassable"]
+            reg.build_site = _build_site(v, r, p)
+            reg.site_team = pads.get(reg.id) if ("regions", i) in generated else None
+            reg.zone = _zone(v, r, p)
             if "label_at" in r:
                 reg.label_at = v.point(r["label_at"], p + ".label_at", size)
             if rtype is not None and types.regions[rtype].get("height_mode") in ("raise_flat", "flatten"):
@@ -1010,7 +1124,7 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
     for sect in ("regions", "lines", "scatter", "crossings", "pois"):
         items = raw.get(sect)
         if isinstance(items, list):
-            holders += [("%s[%d].id" % (sect, i), it.get("id") if isinstance(it, dict) else None)
+            holders += [(generated.get((sect, i)) or "%s[%d].id" % (sect, i), it.get("id") if isinstance(it, dict) else None)
                         for i, it in enumerate(items)]
     for p, fid in holders:
         if not _valid_id(fid):
@@ -1053,7 +1167,8 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                    lines=lines, crossings=crossings, pois=pois, analysis=analysis, output=output, types=types,
                    palette=palette, scatter=scatter, auto_crossings=auto_crossings,
                    poi_keepout=poi_keepout, noise_origin=noise_origin,
-                   format_version=raw["format_version"], points=named)
+                   format_version=raw["format_version"], points=named,
+                   generated=[raw[sect][i]["id"] for sect, i in generated])
     return spec, []
 
 

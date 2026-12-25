@@ -266,6 +266,32 @@ def _polys(geom):
     return [g for g in getattr(geom, "geoms", []) if isinstance(g, Polygon)]
 
 
+def _region_intent(reg) -> dict:
+    """Optional authoring keys of a region, present only when the spec sets them."""
+    out = dict({"build_site": dict(reg.build_site)} if reg.build_site else {})
+    out.update(reg.zone)
+    return out
+
+
+def write_build_sites(an: AnalysisResult, out: str) -> List[str]:
+    """build_sites.json: one record per region with `build_site`; a map without any gets no file."""
+    path = os.path.join(out, "build_sites.json")
+    if not an.sites:
+        if os.path.exists(path):    # an earlier build of this map had sites
+            os.remove(path)
+        return []
+    rows = []
+    for s in an.sites:
+        sq = None if not s["square"] else {"side": s["square"], "x": s["square_centre"][0], "z": s["square_centre"][1],
+                                           "spread": s["square_spread"], "slope_max": s["square_slope_max"]}
+        rows.append({"id": s["id"], "label": s["label"], "staging": s["staging"], "team": s["team"],
+                     "min_side": s["min_side"], "max_slope": s["max_slope"], "x": s["centre"][0], "z": s["centre"][1],
+                     "y": s["height"], "extent": s["extent"], "slope_p50": s["slope_p50"], "slope_p90": s["slope_p90"],
+                     "square": sq, "pass": s["pass"]})
+    _dump(path, rows)
+    return ["build_sites.json"]
+
+
 def write_json(spec: MapSpec, geoms: MapGeometry, hm: Heightmap, out: str) -> List[str]:
     pois = []
     for p in spec.all_pois():
@@ -300,6 +326,7 @@ def write_json(spec: MapSpec, geoms: MapGeometry, hm: Heightmap, out: str) -> Li
                         "water_surface": None if ws is None else _r(ws), "polygons": polys})
         if reg.impassable:
             regions[-1]["impassable"] = True
+        regions[-1].update(_region_intent(reg))
     _dump(os.path.join(out, "regions.json"), regions)
 
     crossings = []
@@ -334,6 +361,7 @@ def write_resolved(spec: MapSpec, out: str) -> List[str]:
              "label_at": pt(r.label_at), "height": r.height, "edge": r.edge, "scatter": r.scatter is not None}
         if r.impassable:
             e["impassable"] = True
+        e.update(_region_intent(r))
         if r.scatter is not None:
             sc = r.scatter
             e["scatter_params"] = {"coverage": sc.coverage, "scale": sc.scale, "clump": sc.clump, "avoid": sc.avoid,
@@ -421,6 +449,7 @@ def export_all(spec: MapSpec, geoms: MapGeometry, hm: Heightmap, an: AnalysisRes
     files += write_splats(spec, geoms, hm, out)
     files += write_masks(spec, geoms, an, out)
     files += write_json(spec, geoms, hm, out)
+    files += write_build_sites(an, out)
     files += write_resolved(spec, out)
     files += export_settlements.write_settlements(spec, out, out_dir, an.warnings)   # town maps with a settlement file only
     files += write_meta(spec, out)

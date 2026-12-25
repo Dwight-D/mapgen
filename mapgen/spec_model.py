@@ -47,7 +47,10 @@ class Model:
         spec, raw = self.spec, self.raw
         for t in spec.teams.values():
             self._add("base", "teams.%s.base" % t.id, "base_" + t.id, "base", t.base, label=t.name, team=t.id)
+        generated = set(spec.generated)     # expanded from a spec key: no text to move
         for p in spec.pois:
+            if p.id in generated:
+                continue
             self._add("poi", "pois.%s.at" % p.id, p.id, p.type, p.at, label=p.label)
         for name, pt in spec.points.items():
             self._add("point", "points.%s" % name, name, "point", pt)
@@ -242,6 +245,11 @@ PROPS = {
     "tier": {"t": "int", "step": 1, "default": 1},
     "seed": {"t": "int", "min": 0, "max": 4294967295, "step": 1, "default": 1},
     "impassable": {"t": "bool", "default": True},
+    "build_site": {"t": "bool", "default": True},
+    "facing": {"t": "num", "min": 0, "max": 360, "step": 5, "default": 180},
+    "cliffiness": {"t": "num", "min": 0, "max": 1, "step": 0.05, "default": 0.6},
+    "wall_height": {"t": "num", "min": 1, "step": 0.5, "default": 9},
+    "preset": {"t": "enum", "values": list(schema.ZONE_PRESETS), "default": "rocky"},
     "smooth": {"t": "bool", "default": True},
     "label": {"t": "text", "default": "New label"},
     "join_end": {"t": "enum", "values": ["start", "end"], "default": "end"},

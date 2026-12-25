@@ -49,6 +49,8 @@ class AnalysisResult:
     openness_mean: float = 0.0               # map-wide mean openness
     team_openness: Dict[str, float] = field(default_factory=dict)   # mean openness over each team's territory
     route_constriction: Dict[str, float] = field(default_factory=dict)  # "A-B" -> max constriction along the route
+    sites: List[dict] = field(default_factory=list)     # build-site records (sites.check_spec)
+    zones: List[dict] = field(default_factory=list)     # toolkit-zone records (zones.check_spec)
     mcps: Dict[str, "MCP_Geometric"] = field(default_factory=dict)       # team id -> cost-path tracer (route to any cell)
 
 

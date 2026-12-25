@@ -69,6 +69,8 @@ tools/mapgen/
     height.py             heightmap synthesis
     analysis.py           cost grid, travel times, territory, balance, fair zone, traffic, chokepoints, openness,
                           point probe
+    sites.py              build-site check (§4.2) and the `sites` command
+    zones.py              toolkit-zone checks for the report (§4.2)
     render.py             map.png and overlay images (map area plus side panel)
     export.py             heightmap, splatmaps, masks, JSON exports, resolved spec, meta
     build.py              orchestrates the pipeline for one spec; writes the report
@@ -171,13 +173,20 @@ authoring keys (`meander_scale`, `join`, band crossings, `ramp`, `edge`, `cleari
 | `size` | yes | `[x, y]` metres, each 200–20000 |
 | `seed` | no (0) | integer; drives all noise |
 | `terrain` | no | height synthesis parameters (§4 example shows all keys and defaults; `detail` and `detail_scale` shape §6.2 step 1) |
-| `teams` | yes | 2 or 3 entries: `base` (point, required), `color` (hex, default: the palette `teams` entry at the team's position, §5.1), `name` (default the id) |
+| `teams` | yes | 2 or 3 entries: `base` (point, required), `color` (hex, default: the palette `teams` entry at the team's position, §5.1), `name` (default the id), `staging` (optional, below) |
 | `points` | no | mapping of name to point: named positions shared by several features (§4.9) |
 | `regions`, `lines`, `crossings`, `pois`, `scatter` | no | lists, defined below |
 | `auto_crossings` | no (`true`) | `true`/`false`: generate bridges and fords where roads and trails cross water (§4.7) |
 | `noise_origin` | no | `[x, y]` in metres, default `[0, 0]`: the map point where the region warp and fragment noise, scatter noise and height noise have their origin. A map whose coordinates are all shifted by `[x, y]` keeps its outlines and relief when `noise_origin` is `[x, y]`. The `splat_blend` noise of the export is not covered. Anything but two numbers is a validation error |
 | `poi_keepout` | no | mapping of POI type (§5) to metres, each a positive number: the radius of that type's land-cover keep-out disc (`export-landcover`, docs/landcover.md), e.g. `poi_keepout: { base: 40, supply: 14 }`. A POI's keep-out radius is min(its `r`, `poi_keepout[type]`) when the map sets the type, else min(`r`, the type's `keepout_r`, §5) when the type table sets one, else `r`. It does not change `r` (symbol, travel and analysis radius). An unknown type or a non-positive value is a validation error |
 | `analysis`, `output` | no | parameters (§4 example shows all keys and defaults) |
+
+**Team staging pad: `staging`.** `teams.<id>.staging: true` (or a mapping) adds a flattened pad beside the base and the
+team's supply depot on it: a region `build_<id>_staging` (`plateau`, `height: 0`, blob, `edge` 18, `build_site: true`, §4.2) and
+a POI `supply_<id>` (`supply`, owned by the team), with the team id in lower case. Mapping keys, all optional: `at` (literal point,
+default 90 m from the base, away from the other bases, turned until the pad lies inside the map), `r` (default 46 m), `supply`
+(literal point; default on the pad's rim toward the base, clear of the flat square; `false` adds no POI). Both features are
+appended after the written ones, are exported like them, share the id namespace (§4.8) and can be named in point references.
 
 A point is `[x, y]` in metres; in the places listed in §4.9 it may also be a point reference. A path is a list of ≥ 2
 points.
@@ -198,6 +207,22 @@ blocks can serve as walls this way. Render: the region keeps its type colour and
 strike-through hatch (§6.4, palette `impassable_pattern`); the legend lists "impassable". Export: `regions.json` and
 `spec.resolved.json` carry `"impassable": true` on flagged regions only (the key is absent otherwise), and
 `masks/impassable.png` includes the region's cells. A crossing still overrides passability (§6.3).
+
+**Build site: `build_site`.** `true`, or a mapping of `min_side` (metres, default 40) and `max_slope` (degrees, default 5): the
+region must hold an axis-aligned square of side `min_side` whose every cell is at most `max_slope` steep and which keeps
+2 m clear of every road, trail, river, cliff and wall. The key flattens nothing by itself: use a `plateau` with `height: 0`
+(flattened to its median) and a small `edge` (18). The build checks every site (`mapgen/sites.py`), adds a "Build sites" report section, a
+warning per failing site and `export/build_sites.json`; `mapgen sites` checks the bundle with the same limits. `regions.json` and
+`spec.resolved.json` carry `"build_site": {"min_side", "max_slope"}` on flagged regions only.
+
+**Terrain-toolkit zone: `facing`, `cliffiness`, `wall_height`, `preset`.** Intent for the consumer's terrain toolkit; they do not
+change mapgen's relief. `facing`: compass direction the steep face looks toward, i.e. downhill (degrees, 0 = north, 90 = east);
+`cliffiness`: 0–1; `wall_height`: metres, > 0; `preset`: `rocky`, `quarry` or `gorge`. Each is exported in `regions.json` and
+`spec.resolved.json` only when set. A region with any of them is a toolkit zone: the report gets a "Toolkit zones" section
+and a warning per failed rule (`mapgen/zones.py`). Rules: area at least 1 ha; the zone's top at least 15 m below the
+highest ground within 150 m of it; at least 20 m from every trail and river centreline; with `facing`, a band of ground of at least
+25° whose downhill lies within 45° of `facing`, wide enough to hold a 40 m circle. A zone with `preset: gorge` has one rule instead: the
+river reach inside it has sinuosity (length / chord) of at least 1.3.
 
 | shape | keys | geometry |
 |---|---|---|
@@ -845,6 +870,7 @@ Into `out/<name>/export/`:
 | `regions.json` | `[{id, type, label, height, scatter, water_surface, polygons: [{outer: [[x, z], ...], holes: [[[x, z], ...], ...]}, ...]}]` — final region geometry in paint order, each part an outer ring plus its holes (clearings in fragmented forests, islands in lakes); `scatter` is `true` for regions generated from a `scatter` entry, which carry that entry's `id`; `water_surface` = for lakes, the flat water-plane height in metres, else `null` |
 | `crossings.json` | `[{id, type, auto, r, width, x, z, y, points}]` — every crossing, explicit and automatic (`auto: true`); a disc has `r` and `width: null, points: null`; a band has `width`, `r: null` and `points` = its smoothed centreline `[[x, z, y], ...]` resampled at 10 m; `x, z` = disc centre or band middle, `y` = terrain height there |
 | `spec.resolved.json` | the fully resolved spec: every default applied, scatter regions and automatic crossings expanded (in paint order), team colours, POI footprints (bases included), analysis and output parameters, the type table in use; point references appear as their resolved coordinates; importers read this instead of YAML |
+| `build_sites.json` | maps with a `build_site` region only (§4.2): per site its limits, centre, extent, height, slopes, largest flat square and `pass`; contract in EXPORT_FORMAT.md §3.12 |
 | `settlements.json` | town maps with a settlement file only (`<spec stem>.settlement.json` beside the spec, else `out/<name>/settlement.json`; written by `export_settlements.py` when its district and road ids match the spec): per settlement the leaf districts (kind, density, layer depth/parent, top-level name, polygon, per-edge facing road `{road, class, width, offset}` or `null`), layer nodes, roads (class, width, plan polyline), walls (polyline, `wall` line ids, towers), gates (position, outward normal, kind, wall, road), bridges (position, road, span direction), landmarks; own `format: mapgen-settlements`, `format_version: 1`; contract in EXPORT_FORMAT.md §3.10 |
 | `meta.json` | `size`, `height_max`, `heightmap_res`, `splat_res`, `splat_layers` with channel assignment (`{"grass": "splat_0.r", ...}`), `terrain_layers` (`[{name, channel, image}]` per splat layer, e.g. `{"name": "grass", "channel": "r", "image": "splat_0.png"}`), `water_level` (`null`: there is no global sea level; lakes and rivers have per-feature surfaces), axis convention text, `seed`, sha256 of the spec file, mapgen version |
 
@@ -884,8 +910,12 @@ switch the single step off. `spec.resolved.json` echoes the settings as `output.
 5. Chokepoints: top 5 with coordinates, path count, constriction, score, nearest feature (or "open ground - no
    chokepoint"), and the routes that are open ground.
 6. Automatic crossings (when any): id, type, position, what they cross.
-7. Openness: map-wide mean, each team's territory mean, each base-to-base route.
-8. File list.
+7. Build sites (when any region has `build_site`, §4.2): one row per site with its largest flat square; `report.json` key
+   `build_sites`.
+8. Toolkit zones (when any region has a toolkit key, §4.2): one row per zone with each rule's value; `report.json` key
+   `toolkit_zones`.
+9. Openness: map-wide mean, each team's territory mean, each base-to-base route.
+10. File list.
 
 ## 7. CLI (`__main__.py`)
 
@@ -908,7 +938,8 @@ python -m mapgen palette [--palette palette.yaml]   # L* legibility matrix of th
 - `build` on a directory builds every `*.yaml` in it.
 - `probe` runs geometry, heightmap and analysis (no render, export or report) and writes no files. For each point it
   prints each team's travel time (`m:ss`), the spread `(max − min) / min`, the cost-grid value of the cell (and `fair`
-  when the cell is in the fair zone), and the topmost region, the lines and the crossings at the point. A POI id may
+  when the cell is in the fair zone), the topmost region, the lines and the crossings at the point, and the ground's height, slope
+  in degrees and the compass direction it faces (downhill, 0 = north). A POI id may
   stand in for an `x y` pair.
 - `diff` reads two build directories, never the spec, and prints a JSON report (default) or a text summary
   (`--text`): changed/added/removed files, heightmap and raster texel changes, JSON path changes, objective time

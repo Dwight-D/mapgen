@@ -153,6 +153,10 @@ regions are on top of earlier ones where they overlap).
 - `impassable`: `true` on regions authored with `impassable: true` and on the patches of scatter entries with `impassable: true` (cost infinity for every cell of the region,
   whatever the type; also set in `masks/impassable.png`). The key is **absent** on all other regions; treat a missing
   key as `false`. Added without a version bump: it is an optional key an importer may ignore.
+- `build_site`: `{min_side, max_slope}` on regions authored as build sites (§3.12); absent otherwise.
+- `facing` (compass degrees, 0 = north, the downhill direction of the steep face), `cliffiness` (0–1), `wall_height` (metres),
+  `preset` (`rocky`, `quarry`, `gorge`): terrain-toolkit intent, each present only when authored. `spec.resolved.json` regions carry
+  the same optional keys.
 - `height`: metres for `hills` / `mountain` / `plateau` (the authored relief), else `null`.
 - `water_surface`: for `lake`, the flat water-plane height in metres; else `null`.
 
@@ -312,6 +316,22 @@ frame (export `(x, z)`, y = 0).
 | `<name>.nlayout.json` | `mapgen export-nlayout` | `settlements.json` (town maps) | one cell per block, one spline per road, gates and landmarks as points | `docs/nlayout.md` |
 | `<name>.landcover.nlayout.json` | `mapgen export-landcover` | `regions.json`, `lines.json`, `pois.json` (every map) | one cell per land-cover polygon (`landCover` = region type), one per polygon hole (`landCover: hole`), keep-out cells around roads, trails, rivers, cliffs, walls, lakes, the town and POIs (`landCover: keepout`, `source`); road/trail/river splines; POI points | `docs/landcover.md` |
 | `<name>.wall.nlayout.json` | `mapgen export-wall` | `settlements.json` (town maps) | one linear spline per solid wall run (`kind: wall`, `wallId`, `wallKind`, `wallWidth` = thickness, `runIndex`; `closed` for a ring with no open shore), one point per gate in a wall (`gateId` = the id after `_gate_`, `gateRef`, `kind`, `wallId`, `roadId`, `roadWidth`, `width`, `rotationY` = out of town); no cells | `docs/wall.md` |
+
+### 3.12 `build_sites.json` — build sites
+
+Present only when a region has `build_site`; an importer that ignores it loses nothing in the other files.
+`[{id, label, staging, team, min_side, max_slope, x, z, y, extent, slope_p50, slope_p90, square, pass}]` in paint order.
+
+| key | meaning |
+|---|---|
+| `id`, `label` | the region in `regions.json` |
+| `staging`, `team` | `true` for a staging pad; the team whose `staging` key made it, else `null` |
+| `min_side`, `max_slope` | what the site needs: side of the flat square in metres, steepest cell in degrees |
+| `x`, `z`, `y` | centre of the region's cells and its median ground height |
+| `extent` | `[x, z]` size of the region's bounding box |
+| `slope_p50`, `slope_p90` | median and 90th percentile slope inside the region, degrees |
+| `square` | the largest axis-aligned flat square clear of roads, trails, rivers, cliffs and walls: `{side, x, z, spread, slope_max}` (centre, height spread in metres, steepest cell in degrees), or `null` when no cell qualifies |
+| `pass` | `square.side >= min_side` |
 
 ## 4. What the bundle does not contain
 

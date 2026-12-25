@@ -1,7 +1,8 @@
 """Build-site check over an export bundle (`mapgen sites`).
 
-A build site is a region whose id starts with a prefix (default `build_`, usually a `plateau` with `height: 0`, which
-flattens to the local median). For each site the check finds the largest axis-aligned square (in metres; on a
+A build site is a region with the spec key `build_site` or whose id starts with a prefix (default `build_`), usually a
+`plateau` with `height: 0`, which flattens to the local median. A `build_site` region brings its own `min_side` and
+`max_slope`; the options below apply to the others. For each site the check finds the largest axis-aligned square (in metres; on a
 non-square map the heightmap cells are resampled to square cells first) that lies inside the region, has every cell
 at or below `max_slope` degrees, and keeps clear of roads, trails, rivers, cliffs and walls by their half width plus
 `clear` metres. A site passes when that square's side is at least
@@ -89,19 +90,65 @@ def _largest_square(ok: np.ndarray) -> Tuple[int, int, int]:
 
 def check_sites(d: str, prefix: str = "build_", min_side: float = 40.0, max_slope: float = 5.0,
                 clear: float = 2.0) -> List[Dict[str, Any]]:
+    """The check over an export bundle directory."""
     meta = _load(d, "meta.json")
-    regions = _load(d, "regions.json")
     lines = _load(d, "lines.json") if os.path.isfile(os.path.join(d, "lines.json")) else []
-    h = _heights(d, meta)
+
+    def limits(reg):
+        if reg.get("build_site"):
+            return reg["build_site"]["min_side"], reg["build_site"]["max_slope"]
+        return (min_side, max_slope) if str(reg.get("id", "")).startswith(prefix) else None
+    return check_regions(_heights(d, meta), meta["size"], _load(d, "regions.json"), lines, limits, clear)
+
+
+def exported_heights(spec, hm) -> np.ndarray:
+    """The heights as the bundle carries them (16-bit steps), row 0 = south."""
+    hmax = spec.terrain.height_max
+    return (np.clip(np.rint(hm.h / hmax * 65535.0), 0, 65535) / 65535.0 * hmax)[::-1]
+
+
+def check_spec(spec, geoms, hm, clear: float = 2.0) -> List[Dict[str, Any]]:
+    """The check over a build in memory: every region with the `build_site` key. Records add label, staging, team and limits."""
+    picked = {r.id: r for r in spec.regions if r.build_site}
+    if not picked:
+        return []
+    from .geometry import _resample
+    regions = [{"id": r.id, "polygons": polygons(geoms.regions[i])} for i, r in enumerate(spec.regions) if r.build_site]
+    lines = [{"type": ln.type, "width": ln.width, "points": _resample(np.asarray(geoms.lines[i].centreline.coords), 10.0)[0]}
+             for i, ln in enumerate(spec.lines) if ln.type in BLOCKING and not geoms.lines[i].centreline.is_empty]
+    rows = check_regions(exported_heights(spec, hm), spec.size, regions, lines,
+                         lambda reg: (picked[reg["id"]].build_site["min_side"], picked[reg["id"]].build_site["max_slope"]), clear)
+    for r in rows:
+        reg = picked[r["id"]]
+        r.update(label=reg.label, staging=reg.site_team is not None or r["id"].endswith("_staging"), team=reg.site_team)
+    return rows
+
+
+def polygons(geom) -> List[Dict[str, Any]]:
+    """A region geometry as `regions.json` polygons."""
+    parts = [g for g in getattr(geom, "geoms", [geom]) if g.geom_type == "Polygon" and not g.is_empty]
+    return [{"outer": list(p.exterior.coords), "holes": [list(h.coords) for h in p.interiors]} for p in parts]
+
+
+def warnings(rows: List[Dict[str, Any]]) -> List[str]:
+    return ["build site %s: largest flat clear square is %g m (needs %g m at <= %g deg)"
+            % (r["id"], r["square"], r["min_side"], r["max_slope"]) for r in rows if not r["pass"]]
+
+
+def check_regions(h: np.ndarray, size, regions: List[Dict[str, Any]], lines: List[Dict[str, Any]], limits,
+                  clear: float) -> List[Dict[str, Any]]:
+    """Site records of the regions for which `limits(region)` gives (min_side, max_slope); heights with row 0 = south."""
     res = h.shape[0]
-    cs = (float(meta["size"][0]) / res, float(meta["size"][1]) / res)
+    cs = (float(size[0]) / res, float(size[1]) / res)
     gy, gx = np.gradient(h, cs[1], cs[0])
     slope = np.degrees(np.arctan(np.hypot(gx, gy)))
     blocked = _blocked_mask(lines, res, cs, clear)
     out = []
     for reg in regions:
-        if not str(reg.get("id", "")).startswith(prefix):
+        lim = limits(reg)
+        if lim is None:
             continue
+        min_side, max_slope = lim
         inside = _region_mask(reg, res, cs)
         if not inside.any():
             continue
@@ -125,7 +172,9 @@ def check_sites(d: str, prefix: str = "build_", min_side: float = 40.0, max_slop
             "square_centre": None,
             "square_spread": None,
             "square_slope_max": None,
-            "pass": n * step >= min_side,
+            "min_side": min_side,
+            "max_slope": max_slope,
+            "pass": bool(n * step >= min_side),
         }
         if n:
             wr, wc = ri[sr:sr + n], ci[sc:sc + n]
@@ -138,18 +187,17 @@ def check_sites(d: str, prefix: str = "build_", min_side: float = 40.0, max_slop
     return out
 
 
-def _table(rows: List[Dict[str, Any]], min_side: float, max_slope: float) -> str:
-    head = ("| id | centre | extent | height | slope p50 / p90 | best square (spread, max slope) | ok |\n"
-            "|---|---|---|---|---|---|---|")
+def table(rows: List[Dict[str, Any]]) -> str:
+    head = ("| id | centre | extent | height | slope p50 / p90 | best square (spread, max slope) | needs | ok |\n"
+            "|---|---|---|---|---|---|---|---|")
     body = []
     for r in rows:
         sq = "%g m (%g m, %g deg)" % (r["square"], r["square_spread"], r["square_slope_max"]) if r["square"] else "-"
-        body.append("| `%s` | (%g, %g) | %g x %g m | %g | %g / %g deg | %s | %s |" % (
+        body.append("| `%s` | (%g, %g) | %g x %g m | %g | %g / %g deg | %s | %g m at <= %g deg | %s |" % (
             r["id"], r["centre"][0], r["centre"][1], r["extent"][0], r["extent"][1], r["height"], r["slope_p50"],
-            r["slope_p90"], sq, "PASS" if r["pass"] else "FAIL"))
+            r["slope_p90"], sq, r["min_side"], r["max_slope"], "PASS" if r["pass"] else "FAIL"))
     n_ok = sum(1 for r in rows if r["pass"])
-    foot = "\nsites %d/%d pass (square >= %g m, every cell <= %g deg, clear of lines)" % (n_ok, len(rows), min_side,
-                                                                                        max_slope)
+    foot = "\n\nsites %d/%d pass (a square of the needed side, every cell within the slope limit, clear of lines)" % (n_ok, len(rows))
     return head + "\n" + "\n".join(body) + foot
 
 
@@ -167,12 +215,12 @@ def cmd_sites(args) -> int:
     if args.json:
         print(json.dumps(rows, indent=1))
     else:
-        print(_table(rows, args.min_side, args.max_slope) if rows else "no regions with prefix %r" % args.prefix)
+        print(table(rows) if rows else "no build_site regions and none with prefix %r" % args.prefix)
     return 0 if rows and all(r["pass"] for r in rows) else 1
 
 
 def add_parser(sub) -> None:
-    p = sub.add_parser("sites", help="check build sites (regions build_*): largest flat square clear of lines, per site")
+    p = sub.add_parser("sites", help="check build sites (regions with build_site or named build_*): largest flat square clear of lines, per site")
     p.add_argument("target", help="a built map spec (reads <out>/<name>/export/), or a build/bundle directory")
     p.add_argument("--out", default="out", help="build root for a spec target (default out)")
     p.add_argument("--prefix", default="build_", help="region id prefix of the sites (default build_)")

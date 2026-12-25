@@ -1,8 +1,9 @@
 """Heightmap synthesis (spec 6.2). All heights in metres, float32, row 0 = north."""
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 from scipy import ndimage
@@ -97,6 +98,16 @@ def sample(hm: Heightmap, x, y) -> np.ndarray:
     shape = col.shape
     out = ndimage.map_coordinates(hm.h, [row.reshape(-1), col.reshape(-1)], order=1, mode="nearest")
     return out.reshape(shape)
+
+
+def slope_at(hm: Heightmap, x: float, y: float) -> Tuple[float, Optional[float]]:
+    """(slope in degrees, aspect) of the ground at a point, from the heights one heightmap cell to each side. The aspect is
+    the compass direction the slope faces, i.e. downhill (0 = north, 90 = east); None on level ground."""
+    dx, dy = hm.grid.cell_size_x, hm.grid.cell_size_y
+    z = sample(hm, np.array([x - dx, x + dx, x, x]), np.array([y, y, y - dy, y + dy]))
+    gx, gy = float(z[1] - z[0]) / (2.0 * dx), float(z[3] - z[2]) / (2.0 * dy)
+    s = math.hypot(gx, gy)
+    return math.degrees(math.atan(s)), (math.degrees(math.atan2(-gx, -gy)) % 360.0 if s > 1e-6 else None)
 
 
 def slope_grid(h: np.ndarray, grid: Grid) -> np.ndarray:

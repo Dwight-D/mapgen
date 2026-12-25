@@ -7,7 +7,7 @@ import os
 import time
 from typing import Callable, Dict, List, Optional
 
-from . import analysis, export, geometry, height, render, schema
+from . import analysis, export, geometry, height, render, schema, sites, zones
 from .analysis import AnalysisResult
 from .render import fmt_time
 
@@ -28,7 +28,12 @@ def _clean(o):
 
 
 def report_data(spec: schema.MapSpec, an: AnalysisResult, files: List[str]) -> dict:
-    return _clean({
+    extra = {}      # keys present only when the spec has build sites / toolkit zones
+    if an.sites:
+        extra["build_sites"] = an.sites
+    if an.zones:
+        extra["toolkit_zones"] = an.zones
+    return _clean(dict({
         "name": spec.name,
         "size": [spec.size[0], spec.size[1]],
         "seed": spec.seed,
@@ -51,7 +56,7 @@ def report_data(spec: schema.MapSpec, an: AnalysisResult, files: List[str]) -> d
                             "r": None if c.path is not None else c.r, "width": c.width if c.path is not None else None,
                             "crosses": c.note} for c in spec.crossings if c.auto],
         "files": files,
-    })
+    }, **extra))
 
 
 def report_markdown(spec: schema.MapSpec, an: AnalysisResult, files: List[str]) -> str:
@@ -131,6 +136,10 @@ def report_markdown(spec: schema.MapSpec, an: AnalysisResult, files: List[str]) 
             L.append("| %s | %s%s | %d | %d | %s |" % (c.id, c.type, " (band)" if c.path is not None else "",
                                                        round(c.at[0]), round(c.at[1]), c.note))
         L.append("")
+    if an.sites:
+        L += ["## Build sites", "", sites.table(an.sites), ""]
+    if an.zones:
+        L += ["## Toolkit zones", "", zones.table(an.zones), ""]
     L.append("## Openness")
     L.append("")
     L.append("1.0 = fully open, 0.0 = fully covered.")
@@ -187,6 +196,9 @@ def build(spec_path: str, out_root: str = "out", only: Optional[str] = None,
     geoms = stage("geometry", lambda: geometry.build_geometries(spec))
     hm = stage("heightmap", lambda: height.synthesize(spec, geoms))
     an = stage("analysis", lambda: analysis.analyze(spec, geoms, hm))
+    an.sites = sites.check_spec(spec, geoms, hm)
+    an.zones = zones.check_spec(spec, geoms, hm)
+    an.warnings += sites.warnings(an.sites) + zones.warnings(an.zones)
     if only in (None, "render"):
         stage("render", lambda: render.render_all(spec, geoms, hm, an, out_dir))
     if only in (None, "export"):
