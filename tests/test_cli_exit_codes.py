@@ -1,5 +1,6 @@
 """Command exit codes of build, validate, probe, types and palette, through real subprocesses."""
 import os
+import re
 import subprocess
 import sys
 
@@ -125,6 +126,12 @@ def test_probe_ok(tiny):
     all_lines = out.splitlines()
     assert len(all_lines) == 4, out
     assert all_lines[1].startswith(" ") and all_lines[3].startswith(" "), out
+
+
+def test_probe_prints_height_and_slope(tiny):
+    rc, out, _ = run("probe", tiny, 500, 500)
+    assert rc == 0
+    assert re.search(r"height -?\d+\.\d m, slope \d+\.\d deg", out), out
 
 
 def test_probe_odd_coords(tiny):

@@ -27,6 +27,7 @@ STR_PT = "%s: expected a point [x, y] of two numbers, got %r (" + PL + ")"
 
 
 REGION_SEED = "regions:\n  - {id: r0, seed: %s, type: forest, shape: blob, at: [500, 500], r: 100}\n"
+REGION = BASE + "regions:\n  - {id: r0, type: forest, shape: blob, at: [500, 500], r: 100, %s}\n"
 
 
 class P(str):
@@ -222,6 +223,14 @@ CASES = [
           ["<yaml>: line 14: duplicate key 'r'"]),
     _case("two_errors", BASE.replace("seed: 1", "seed: abc") + "colour: red\n",
           [UNKNOWN_COLOUR, SEED_ERR]),
+    _case("build_site_not_bool", REGION % "build_site: 40", [P("regions[0].build_site: ")]),
+    _case("build_site_unknown_key", REGION % "build_site: {side: 40}", [P("regions[0].build_site.side: unknown key")]),
+    _case("build_site_negative", REGION % "build_site: {min_side: -1}", [P("regions[0].build_site.min_side: ")]),
+    _case("zone_facing_range", REGION % "facing: 400", [P("regions[0].facing: ")]),
+    _case("zone_cliffiness_range", REGION % "cliffiness: 1.5", [P("regions[0].cliffiness: ")]),
+    _case("zone_wall_height_zero", REGION % "wall_height: 0", [P("regions[0].wall_height: ")]),
+    _case("zone_preset_unknown", REGION % "preset: canyon", [P("regions[0].preset: ")]),
+    _case("staging_not_bool", BASE.replace("{base: [100, 100]}", "{base: [100, 100], staging: near}"), [P("teams.A.staging: ")]),
 ]
 
 
