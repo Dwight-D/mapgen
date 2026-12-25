@@ -179,6 +179,7 @@ authoring keys (`meander_scale`, `join`, band crossings, `ramp`, `edge`, `cleari
 | `auto_crossings` | no (`true`) | `true`/`false`: generate bridges and fords where roads and trails cross water (§4.7) |
 | `noise_origin` | no | `[x, y]` in metres, default `[0, 0]`: the map point where the region warp and fragment noise, scatter noise and height noise have their origin. A map whose coordinates are all shifted by `[x, y]` keeps its outlines and relief when `noise_origin` is `[x, y]`. The `splat_blend` noise of the export is not covered. Anything but two numbers is a validation error |
 | `poi_keepout` | no | mapping of POI type (§5) to metres, each a positive number: the radius of that type's land-cover keep-out disc (`export-landcover`, docs/landcover.md), e.g. `poi_keepout: { base: 40, supply: 14 }`. A POI's keep-out radius is min(its `r`, `poi_keepout[type]`) when the map sets the type, else min(`r`, the type's `keepout_r`, §5) when the type table sets one, else `r`. It does not change `r` (symbol, travel and analysis radius). An unknown type or a non-positive value is a validation error |
+| `settlements` | no | list of generated towns, expanded into the sections above when the spec loads (§4.10) |
 | `analysis`, `output` | no | parameters (§4 example shows all keys and defaults) |
 
 **Team staging pad: `staging`.** `teams.<id>.staging: true` (or a mapping) adds a flattened pad beside the base and the
@@ -207,6 +208,10 @@ blocks can serve as walls this way. Render: the region keeps its type colour and
 strike-through hatch (§6.4, palette `impassable_pattern`); the legend lists "impassable". Export: `regions.json` and
 `spec.resolved.json` carry `"impassable": true` on flagged regions only (the key is absent otherwise), and
 `masks/impassable.png` includes the region's cells. A crossing still overrides passability (§6.3).
+
+**What a region is: `kind`, `tags`.** `kind` is one name (`farmstead`, `village`, `orchard`, ...), `tags` a list of names, both free
+vocabulary in the id form (§4.8). They change nothing in the build; `regions.json`, `spec.resolved.json` and the land-cover layout carry them (only when
+set), so a consumer finds a farmstead by its kind instead of by its id or label.
 
 **Build site: `build_site`.** `true`, or a mapping of `min_side` (metres, default 40) and `max_slope` (degrees, default 5): the
 region must hold an axis-aligned square of side `min_side` whose every cell is at most `max_slope` steep and which keeps
@@ -504,6 +509,36 @@ entry)`; `lines[0].path[1]: 'wood' is a region id; a point reference names a POI
 [x, y] of two numbers, got 'j' (point references are accepted only in region at/points/path, line path and crossing
 at/path)`; `points: expected a mapping of name -> [x, y], got list`; `points.Junction: name must match
 [a-z][a-z0-9_]* and be at most 64 characters (got 'Junction')`.
+
+### 4.10 Settlements
+
+`settlements` embeds generated towns (`mapgen/TOWN_SPEC.md`) in a map spec without a build script:
+
+```yaml
+settlements:
+  - { id: wend, generator: voronoi, seed: 31, centre: [1190, 1090],
+      params: { radius: 210, warp: 0.3, layers: organic-mixed, gates: 4, citadel: false } }
+lines:
+  - { id: bridge_road, type: road, path: [base_A, wend_gate_3] }     # generated points are point references
+```
+
+| key | meaning |
+|---|---|
+| `id` | required; the settlement id, prefix of every generated feature id (at most 16 characters) |
+| `generator` | required; `radial`, `voronoi`, `organic` or `grid` |
+| `seed` | integer, default 1 |
+| `centre` | literal point, default the map centre |
+| `params` | generator, fort, water, warp and layer parameters as listed by `town list`; `radius` sets the size in metres |
+| `size` | `[x, y]` metres, default the map size; the frame, from the map's south-west corner, that the size fractions refer to and the town stays inside |
+
+When the spec loads, each settlement is generated, checked and turned into the features of its spec fragment (TOWN_SPEC.md §9):
+`points`, `town` regions, `road`, `wall` and `river` lines, `gate` and `bridge` crossings and `landmark` POIs. They are appended after the
+written entries of each section, entry by entry (before the pads of `staging`), so they paint over the written regions; the
+written spec can name generated points and POIs as references. District regions get `kind` = the district's kind and every
+generated region `tags: [<settlement id>]`. The result is part of the build like written features; `settlements.json` is written from the
+section (a settlement file beside the spec is not read), and `spec.resolved.json` lists the entries with defaults applied under `settlements`. Generation is deterministic; the ids of
+gates and districts depend on the seed and parameters, so read them from `mapgen town generate` with the same arguments or from
+`crossings.json`. Errors carry the entry's path: `settlements[0].params.radius: ...`, `settlements[1]: shape: no acceptable footprint ...`.
 
 ## 5. Type table — `mapgen/types.yaml`
 
@@ -871,7 +906,7 @@ Into `out/<name>/export/`:
 | `crossings.json` | `[{id, type, auto, r, width, x, z, y, points}]` — every crossing, explicit and automatic (`auto: true`); a disc has `r` and `width: null, points: null`; a band has `width`, `r: null` and `points` = its smoothed centreline `[[x, z, y], ...]` resampled at 10 m; `x, z` = disc centre or band middle, `y` = terrain height there |
 | `spec.resolved.json` | the fully resolved spec: every default applied, scatter regions and automatic crossings expanded (in paint order), team colours, POI footprints (bases included), analysis and output parameters, the type table in use; point references appear as their resolved coordinates; importers read this instead of YAML |
 | `build_sites.json` | maps with a `build_site` region only (§4.2): per site its limits, centre, extent, height, slopes, largest flat square and `pass`; contract in EXPORT_FORMAT.md §3.12 |
-| `settlements.json` | town maps with a settlement file only (`<spec stem>.settlement.json` beside the spec, else `out/<name>/settlement.json`; written by `export_settlements.py` when its district and road ids match the spec): per settlement the leaf districts (kind, density, layer depth/parent, top-level name, polygon, per-edge facing road `{road, class, width, offset}` or `null`), layer nodes, roads (class, width, plan polyline), walls (polyline, `wall` line ids, towers), gates (position, outward normal, kind, wall, road), bridges (position, road, span direction), landmarks; own `format: mapgen-settlements`, `format_version: 1`; contract in EXPORT_FORMAT.md §3.10 |
+| `settlements.json` | maps with a `settlements` section (§4.10) or a settlement file only (`<spec stem>.settlement.json` beside the spec, else `out/<name>/settlement.json`; written by `export_settlements.py` when its district and road ids match the spec): per settlement the leaf districts (kind, density, layer depth/parent, top-level name, polygon, per-edge facing road `{road, class, width, offset}` or `null`), layer nodes, roads (class, width, plan polyline), walls (polyline, `wall` line ids, towers), gates (position, outward normal, kind, wall, road), bridges (position, road, span direction), landmarks; own `format: mapgen-settlements`, `format_version: 1`; contract in EXPORT_FORMAT.md §3.10 |
 | `meta.json` | `size`, `height_max`, `heightmap_res`, `splat_res`, `splat_layers` with channel assignment (`{"grass": "splat_0.r", ...}`), `terrain_layers` (`[{name, channel, image}]` per splat layer, e.g. `{"name": "grass", "channel": "r", "image": "splat_0.png"}`), `water_level` (`null`: there is no global sea level; lakes and rivers have per-feature surfaces), axis convention text, `seed`, sha256 of the spec file, mapgen version |
 
 **Water surfaces:** each exported water surface sits 0.8 m below the lowest nearby ground on its banks, and the

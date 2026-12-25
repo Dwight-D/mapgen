@@ -49,6 +49,8 @@ One cell per polygon of every region whose type is not `town` or `lake` (`field`
 | `buildSite` | bool | `true` on every part of a region with the spec key `build_site` or whose id starts with `build_` (the `mapgen sites` prefix); absent otherwise |
 | `staging` | bool | `true` on build-site cells whose region id ends with `_staging`; absent otherwise |
 | `facing`, `cliffiness`, `wallHeight` | float | the region's terrain-toolkit keys `facing`, `cliffiness`, `wall_height` (MAPGEN_SPEC.md §4.2); each absent when not authored |
+| `kind` | string | the region's `kind` (`farmstead`, `orchard`, ...); absent when it has none |
+| `tags` | string | the region's `tags`, comma-joined; absent when it has none |
 | `preset` | string | the region's toolkit `preset` (`rocky`, `quarry`, `gorge`); absent when not authored |
 
 ## Cells — holes
@@ -87,6 +89,7 @@ outside them. Keep-out cells overlap each other and the cover cells; a consumer 
 | `sourceType` | string | the line, region or POI type (`trail` for a trail under `source: road`) |
 | `sourceId` | string | the line, lake or POI id; for `town`, the comma-joined sorted ids of the town regions the cell covers |
 | `label` | string | `town` keep-outs: the comma-joined labels of the covered town regions (absent when none has one) |
+| `kind`, `tags` | string | `town` keep-outs: the comma-joined sorted kinds and tags of the covered town regions; each absent when none has one |
 | `width` | float | line keep-outs: the line's nominal width |
 | `splineId` | int | road, trail and river keep-outs: the id of the line's spline |
 | `radius` | float | POI keep-outs: the keep-out disc radius (`keepout_r`, else `r`) |

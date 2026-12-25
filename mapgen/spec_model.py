@@ -53,9 +53,13 @@ class Model:
                 continue
             self._add("poi", "pois.%s.at" % p.id, p.id, p.type, p.at, label=p.label)
         for name, pt in spec.points.items():
+            if name in generated:
+                continue
             self._add("point", "points.%s" % name, name, "point", pt)
         raw_paths = raw_line_paths_doc(raw)
         for ln in spec.lines:
+            if ln.id in generated:
+                continue
             rp = raw_paths.get(ln.index, [])
             for j, pt in enumerate(ln.path):
                 tok = rp[j] if j < len(rp) else None
@@ -246,6 +250,7 @@ PROPS = {
     "seed": {"t": "int", "min": 0, "max": 4294967295, "step": 1, "default": 1},
     "impassable": {"t": "bool", "default": True},
     "build_site": {"t": "bool", "default": True},
+    "kind": {"t": "text", "default": "farmstead"},
     "facing": {"t": "num", "min": 0, "max": 360, "step": 5, "default": 180},
     "cliffiness": {"t": "num", "min": 0, "max": 1, "step": 0.05, "default": 0.6},
     "wall_height": {"t": "num", "min": 1, "step": 0.5, "default": 9},
@@ -257,7 +262,7 @@ PROPS = {
     "team": {"t": "team", "default": None},
 }
 # keys the generic property editor leaves to the geometry tools, the type picker or the rename operation
-STRUCTURAL = ("id", "type", "shape", "at", "points", "path", "within", "label_at", "on")
+STRUCTURAL = ("id", "type", "shape", "at", "points", "path", "within", "label_at", "on", "tags")
 
 
 def schema_json(types: "schema.TypeTable") -> Dict[str, Any]:

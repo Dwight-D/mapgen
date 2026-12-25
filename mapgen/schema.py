@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import os
 import re
@@ -249,6 +250,8 @@ class Region:
     edge: Optional[float] = None         # flatten/raise_flat blend radius, metres (None for other types)
     impassable: bool = False             # cells get cost infinity whatever the type (FLOWGRAPH_SPEC 13)
     build_site: Optional[Dict[str, float]] = None   # {"min_side": m, "max_slope": deg}: the region is a build site
+    kind: Optional[str] = None           # what the region is (farmstead, village, orchard, a settlement's district kind)
+    tags: List[str] = field(default_factory=list)
     site_team: Optional[str] = None      # team whose `staging` key generated this pad
     zone: Dict[str, Any] = field(default_factory=dict)  # terrain-toolkit keys given (ZONE_KEYS)
 
@@ -372,6 +375,9 @@ class MapSpec:
     warnings: List[str] = field(default_factory=list)   # spec/geometry warnings, merged into the report
     points: Dict[str, Point] = field(default_factory=dict)  # named coordinates of the `points` section, spec order
     generated: List[str] = field(default_factory=list)      # ids of features expanded from a spec key, not written in the spec
+    generated_paths: Dict[int, list] = field(default_factory=dict)  # generated line index -> its path as emitted (with references)
+    settlements: List[Any] = field(default_factory=list)    # town.Settlement per `settlements` entry
+    settlement_params: List[Dict[str, Any]] = field(default_factory=list)   # the entries with defaults applied
 
     def all_pois(self) -> List[Poi]:
         """Team bases (id `base_<team>`, type `base`) followed by the explicit POIs."""
@@ -570,7 +576,9 @@ def _feature_seed_of(v: "_V", d: Dict[str, Any], path: str, fid: Optional[str]) 
     return feature_seed(fid) if fid is not None else 0
 
 _REGION_COMMON = ["type", "shape", "label", "label_at", "id", "seed", "height", "edge", "warp", "warp_scale", "fragment",
-                  "fragment_scale", "impassable", "build_site", "facing", "cliffiness", "wall_height", "preset"]
+                  "fragment_scale", "impassable", "build_site", "facing", "cliffiness", "wall_height", "preset",
+                  "kind", "tags"]
+SETTLEMENT_KEYS = ["id", "generator", "seed", "centre", "size", "params"]
 ZONE_KEYS = ("facing", "cliffiness", "wall_height", "preset")   # terrain-toolkit intent; any of them makes the region a toolkit zone
 ZONE_PRESETS = ("rocky", "quarry", "gorge")
 SITE_DEFAULTS = {"min_side": 40.0, "max_slope": 5.0}
@@ -691,6 +699,88 @@ def _expand_staging(v: "_V", raw: Dict[str, Any], teams: Dict[str, "Team"], size
     return pads
 
 
+_SETTLEMENT_CACHE: Dict[str, Tuple[Any, Dict[str, Any]]] = {}     # arguments -> (settlement, its parsed spec fragment)
+
+
+def _settlement(entry: Dict[str, Any]) -> Tuple[Any, Dict[str, Any]]:
+    """Generate an entry's settlement and its spec fragment (cached: the editors reload a spec on every edit).
+    Raises SpecError with messages that start with the key they are about, or with `: `."""
+    from . import town
+    key = json.dumps(entry, sort_keys=True, default=str)
+    if key not in _SETTLEMENT_CACHE:
+        try:
+            s = town.generate(entry["generator"], entry["seed"], entry["size"], entry["params"], entry["id"], entry["centre"])
+        except town.ParamError as e:
+            raise SpecError(["." + m for m in e.errors])
+        except town.GenerationError as e:
+            raise SpecError([": %s" % e])
+        bad = town.check(s)
+        if bad:
+            raise SpecError([": check failed: " + m for m in bad])
+        frag = yaml.load(town.emit_spec(s), Loader=_SpecLoader)
+        kinds = {d.id: d.kind for d in s.districts}
+        for r in frag["regions"]:
+            r["tags"] = [s.id]
+            if r["id"] in kinds:
+                r["kind"] = kinds[r["id"]]
+        while len(_SETTLEMENT_CACHE) >= 16:
+            del _SETTLEMENT_CACHE[next(iter(_SETTLEMENT_CACHE))]
+        _SETTLEMENT_CACHE[key] = (s, frag)
+    return _SETTLEMENT_CACHE[key]
+
+
+def _expand_settlements(v: "_V", raw: Dict[str, Any], size: Tuple[float, float], add) -> Tuple[List[Any], List[Dict[str, Any]]]:
+    """The `settlements` section: each entry is generated and its features appended to the spec's sections."""
+    out: List[Any] = []
+    entries: List[Dict[str, Any]] = []
+    items = raw.get("settlements")
+    if items is None:
+        return out, entries
+    if not isinstance(items, list):
+        v.err("settlements", "expected a list")
+        return out, entries
+    for i, it in enumerate(items):
+        p = "settlements[%d]" % i
+        if not v.keys(it, p, SETTLEMENT_KEYS, ["id", "generator"]):
+            continue
+        n = len(v.errors)
+        centre = v.point(it["centre"], p + ".centre", size) if "centre" in it else (size[0] / 2.0, size[1] / 2.0)
+        frame = it.get("size", list(size))
+        if (not isinstance(frame, list) or len(frame) != 2 or not all(v.is_num(c) for c in frame)
+                or any(c > m for c, m in zip(frame, size))):
+            v.err(p + ".size", "expected [x, y] metres, at most the map's size, got %r" % (frame,))
+        params = it.get("params") or {}
+        if not isinstance(params, dict):
+            v.err(p + ".params", "expected a mapping of parameter to value, got %r" % (params,))
+        for k in ("id", "generator"):
+            if not isinstance(it.get(k), str):
+                if k in it:
+                    v.err("%s.%s" % (p, k), "expected text, got %r" % (it[k],))
+        if len(v.errors) > n or "id" not in it or "generator" not in it:
+            continue
+        entry = {"id": it["id"], "generator": it["generator"], "seed": it.get("seed", 1), "centre": list(centre),
+                 "size": [float(c) for c in frame], "params": params}
+        try:
+            s, frag = _settlement(entry)
+        except SpecError as e:
+            for m in e.errors:
+                v.errors.append(p + m)
+            continue
+        pts = raw.get("points")
+        if pts is None or isinstance(pts, dict):
+            pts = dict(pts or {})
+            for name, at in (frag.get("points") or {}).items():
+                if name in pts:
+                    v.err(p, "its generated point '%s' is already a `points` entry" % name)
+                pts[name] = at
+            raw["points"] = pts
+        for sect in ("regions", "lines", "crossings", "pois"):
+            add(sect, frag.get(sect) or [], p)
+        out.append(s)
+        entries.append(entry)
+    return out, entries
+
+
 def _path_middle(path: List[Point]) -> Point:
     """Point halfway along a polyline (by length)."""
     seg = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path[:-1], path[1:])]
@@ -780,7 +870,8 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                   % (raw["format_version"], versions))
             return None, v.errors
     top = ["format_version", "name", "brief", "size", "seed", "terrain", "teams", "points", "regions", "lines", "crossings",
-           "pois", "scatter", "analysis", "output", "auto_crossings", "poi_keepout", "noise_origin"]
+           "pois", "scatter", "analysis", "output", "auto_crossings", "poi_keepout", "noise_origin",
+           "settlements"]
     if not v.keys(raw, "", top, ["name", "size", "teams"]):
         return None, v.errors
 
@@ -888,6 +979,7 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
             generated[(sect, len(have))] = label
             have.append(it)
         raw[sect] = have
+    settlements, settlement_params = _expand_settlements(v, raw, size, add)
     pads = _expand_staging(v, raw, teams, size, add) if isinstance(traw, dict) else {}
 
     # points: named coordinates, the targets of point references besides POIs and spawn bases
@@ -945,6 +1037,16 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
             reg.build_site = _build_site(v, r, p)
             reg.site_team = pads.get(reg.id) if ("regions", i) in generated else None
             reg.zone = _zone(v, r, p)
+            if "kind" in r:
+                if _valid_id(r["kind"]):
+                    reg.kind = r["kind"]
+                else:
+                    v.err(p + ".kind", "must match [a-z][a-z0-9_]* and be at most %d characters (got %r)" % (ID_MAX_LEN, r["kind"]))
+            if "tags" in r:
+                if isinstance(r["tags"], list) and all(_valid_id(t) for t in r["tags"]):
+                    reg.tags = list(r["tags"])
+                else:
+                    v.err(p + ".tags", "expected a list of names matching [a-z][a-z0-9_]*, got %r" % (r["tags"],))
             if "label_at" in r:
                 reg.label_at = v.point(r["label_at"], p + ".label_at", size)
             if rtype is not None and types.regions[rtype].get("height_mode") in ("raise_flat", "flatten"):
@@ -1168,7 +1270,10 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                    palette=palette, scatter=scatter, auto_crossings=auto_crossings,
                    poi_keepout=poi_keepout, noise_origin=noise_origin,
                    format_version=raw["format_version"], points=named,
-                   generated=[raw[sect][i]["id"] for sect, i in generated])
+                   generated=[raw[sect][i]["id"] for sect, i in generated]
+                   + [n.id for s in settlements for n in s.graph_nodes if n.kind == "choke"],
+                   generated_paths={i: raw["lines"][i]["path"] for sect, i in generated if sect == "lines"},
+                   settlements=settlements, settlement_params=settlement_params)
     return spec, []
 
 

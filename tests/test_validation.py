@@ -15,7 +15,7 @@ teams:
 """
 
 ALLOWED = ("format_version, name, brief, size, seed, terrain, teams, points, regions, lines, crossings, pois, "
-           "scatter, analysis, output, auto_crossings, poi_keepout, noise_origin")
+           "scatter, analysis, output, auto_crossings, poi_keepout, noise_origin, settlements")
 UNKNOWN_COLOUR = "colour: unknown key (allowed: %s)" % ALLOWED
 IDMSG = "%s.id: must match [a-z][a-z0-9_]* and be at most 64 characters (got %s)"
 VERMSG = "format_version: unsupported value %s (this mapgen reads format versions: 1)"

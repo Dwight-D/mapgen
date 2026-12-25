@@ -270,6 +270,10 @@ def _region_intent(reg) -> dict:
     """Optional authoring keys of a region, present only when the spec sets them."""
     out = dict({"build_site": dict(reg.build_site)} if reg.build_site else {})
     out.update(reg.zone)
+    if reg.kind:
+        out["kind"] = reg.kind
+    if reg.tags:
+        out["tags"] = list(reg.tags)
     return out
 
 
@@ -405,6 +409,7 @@ def write_resolved(spec: MapSpec, out: str) -> List[str]:
                        **({"splat_blend": _blend_echo(spec.output.splat_blend)}
                           if spec.output.splat_blend is not None else {})),   # key present only when on
         "auto_crossings": spec.auto_crossings,
+        **({"settlements": spec.settlement_params} if spec.settlement_params else {}),   # key present only when set
         **({"poi_keepout": dict(spec.poi_keepout)} if spec.poi_keepout else {}),   # key present only when set
         "types": {
             "regions": {k: {kk: _inf(vv) for kk, vv in e.items()} for k, e in spec.types.regions.items()},

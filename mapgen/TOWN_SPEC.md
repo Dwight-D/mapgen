@@ -120,7 +120,7 @@ generate(generator: str, seed: int, size=(1000, 1000), params=None, sid="town", 
 ```
 
 Validates arguments (`ParamError` with every problem: unknown generator, seed outside 0-4294967295, `sid` form, `size` each
-400-3000 m, `centre` inside the map), resolves parameters, calls the generator. `centre` defaults to the map centre and every
+400-20000 m, `centre` inside the map), resolves parameters, calls the generator. `centre` defaults to the map centre and every
 generator builds around it; the `organic` hub lies `hub_offset * R` from it, so an organic settlement placed off the map centre
 stores the requested centre as `origin` (`centre` in the JSON is the hub). The generator raises
 `GenerationError` when no layout fits (for example a map too small for the settlement).
@@ -320,9 +320,9 @@ An add-on that acts on any generator's output (`radial`, `voronoi`, `grid`). Par
 
 | name | valid | meaning |
 |---|---|---|
-| `water` | none, river, bay, both | `river`: a river through the settlement with bridges; `bay`: coast on one side with harbour, docks and an open-shore wall; `both`: a river that runs into the bay |
+| `water` | none, river, bay, both, edge | `river`: a river through the settlement with bridges; `bay`: coast on one side with harbour, docks and an open-shore wall; `both`: a river that runs into the bay; `edge`: a river that rounds one side outside the wall (below) |
 | `water_width` | 12-80 | river width in metres (drawn 24-40) |
-| `water_angle` | 0-360 | river heading, or direction of the bay from the centre, degrees (drawn) |
+| `water_angle` | 0-360 | river heading, or direction of the bay or the edge river from the centre, degrees (drawn) |
 | `water_bay_size` | 0.2-0.7 | bay radius / settlement radius (drawn 0.35-0.5) |
 | `water_island` | bool | reserve an island site in the bay (default false) |
 
@@ -355,6 +355,14 @@ Construction (the first of up to 100 seeded attempts, stages `water0`..., whose 
    layer check tolerates a layer street that ends up to 7 m short of a river.
 7. `water` JSON: `kind`, `angle`, `rivers[]` (`id`, `polyline`, `width`, `polygon`), `bays[]` (`id`, `polygon`, `at`, `r`), `islands[]`,
    `bridges[]` (bridge road ids), `bridge_nodes[]`.
+
+Edge river (`water=edge`): the river lies outside the settlement. Its lane is the footprint, small bays closed, widened by 16 m of
+quay plus half the river width; the river follows it over 50-75 degrees to either side of `water_angle` and leaves the map on
+both ends turning away from the settlement. Districts, roads, walls and gates stay as generated, with no bridges. Districts whose
+outline lies within about 26 m of the river are `waterfront`; the one with the longest frontage (not core, citadel, temple or a plaza
+district) becomes the `harbour` district with the `docks` landmark. A gate on that side opens onto the quay; a road the map spec leads
+across the river gets its crossing from the map (`MAPGEN_SPEC.md` 4.7). `water` holds `kind: edge`, one river and empty `bridges`.
+Checks: a harbour district and a docks landmark exist and the river does not touch the footprint.
 
 Island hook: with `water_island=true` the bay holds `islands[]` = `{id, at, r, polygon, fort: false, link: "none"}` (a 28 m or larger
 disc clear of the shore). It is a reserved site only: the fort add-on may set `fort: true` and `link` to
@@ -446,6 +454,9 @@ every wall opening is a gate or an `open_shore` range (implemented, §7.5); ever
 
 Form A: an offline generator. The author pastes each list of the fragment under the same key of a spec. No spec schema
 change. The text comes from a fixed template (numbers with at most 2 decimals), so the same settlement gives identical text.
+
+Form B: the spec's `settlements` section (`MAPGEN_SPEC.md` 4.10) lists generator, seed, centre and parameters, and loading the spec
+appends the same fragment, with `kind` and `tags` on the regions.
 
 | settlement | spec feature |
 |---|---|
@@ -568,8 +579,7 @@ Each slice is independently mergeable and adds a generator to the registry plus 
 6. **Organic and hybrid**. A road-first generator (hub points connected by weighted shortest paths over a cost grid, faces by
    `shapely.polygonize`) and composition (core partition A inside a disc, outskirts partition B in the annulus, core arteries
    continued to the outer wall; overlay of boulevards or a second wall). Terrain fit (nestle against a mountain, wrap a bay: footprint
-   from slope, lattice aligned with contours) and a spec `settlements:` section (form B: expanded at load time, needs `MAPGEN_SPEC.md`
-   and `EXPORT_FORMAT.md` changes and a re-baseline) come after.
+   from slope, lattice aligned with contours) comes after.
 
 7. **Layers** (implemented; design and status in `TOWN_LAYERS_SPEC.md`): `--param layers=...` subdivides districts of any generator with a grid, radial or Voronoi fill, to depth 3; a settlement without `layers` is unchanged.
 

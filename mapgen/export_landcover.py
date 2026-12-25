@@ -26,7 +26,8 @@ SPLINE_TYPES = ("road", "trail", "river")
 SIMPLIFY = 0.05                 # m: keep-out outlines drop vertices within this of the outline (sub-metre edges at joins)
 BUILD_PREFIX = "build_"         # region ids with this prefix are build sites (same default as `mapgen sites`)
 STAGING_SUFFIX = "_staging"     # a build site whose id ends so is a staging site
-ZONE_ATTRS = (("facing", "facing"), ("cliffiness", "cliffiness"), ("wall_height", "wallHeight"), ("preset", "preset"))
+ZONE_ATTRS = (("facing", "facing"), ("cliffiness", "cliffiness"), ("wall_height", "wallHeight"), ("preset", "preset"),
+              ("kind", "kind"))
 MIN_AREA = 0.01                 # m²: split pieces smaller than this are dropped
 LINE_QUAD_SEGS = 4              # buffer arc segments per quarter circle: lines (round caps and joins)
 DISC_QUAD_SEGS = 8              # POI discs: a 32-gon
@@ -116,6 +117,8 @@ def landcover_doc(name: str, size, regions: List[Dict[str, Any]], lines: List[Di
             for key, attr in ZONE_ATTRS:
                 if r.get(key) is not None:
                     attrs[attr] = r[key]
+            if r.get("tags"):
+                attrs["tags"] = ",".join(r["tags"])
             if str(r["id"]).startswith(BUILD_PREFIX) or r.get("build_site"):
                 attrs["buildSite"] = True
                 if str(r["id"]).endswith(STAGING_SUFFIX):
@@ -168,6 +171,10 @@ def landcover_doc(name: str, size, regions: List[Dict[str, Any]], lines: List[Di
             labels = sorted({str(r["label"]) for r in hit if r.get("label")})
             if labels:
                 out["label"] = ",".join(labels)
+            for key, vals in (("kind", {r["kind"] for r in hit if r.get("kind")}),
+                              ("tags", {t for r in hit for t in r.get("tags", [])})):
+                if vals:
+                    out[key] = ",".join(sorted(vals))
             return out
 
         keepout(unary_union(town).buffer(margin, quad_segs=LINE_QUAD_SEGS),

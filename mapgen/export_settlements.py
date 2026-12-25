@@ -183,8 +183,11 @@ def dump(path: str, doc: Dict[str, Any]) -> None:
 
 
 def write_settlements(spec: MapSpec, export_dir: str, build_dir: str, warnings: List[str]) -> List[str]:
-    """Write export_dir/settlements.json when the spec has a settlement file whose ids match the spec; else nothing
+    """Write export_dir/settlements.json from the spec's `settlements` section, else when the spec has a settlement file whose ids match the spec; else nothing
     (a mismatch is reported through `warnings`). Returns the written file names."""
+    if spec.settlements:
+        dump(os.path.join(export_dir, FILE), settlements_doc(spec, spec.settlements))
+        return [FILE]
     path = find_settlement(spec, build_dir)
     if path is None:
         return []

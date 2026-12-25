@@ -11,7 +11,7 @@ from .model import Settlement, pt
 from .params import ParamDef, ParamError, resolve
 
 DEFAULT_SIZE = (1000.0, 1000.0)
-MIN_SIZE, MAX_SIZE = 400.0, 3000.0
+MIN_SIZE, MAX_SIZE = 400.0, 20000.0      # m, the map side; the upper limit is the spec's
 MIN_RADIUS = 60.0       # m: the smallest settlement radius the generators build
 RADIUS_DOC = ("base radius in metres (at least %g), in place of the size fraction radius_frac / extent_frac; a settlement that would "
               "come within 10 m of the map edge is shrunk (organic: rejected)" % MIN_RADIUS)

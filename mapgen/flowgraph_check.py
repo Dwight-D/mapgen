@@ -67,7 +67,7 @@ def derive_edges(g: Flowgraph, spec: MapSpec, raw_paths: Optional[Dict[int, list
     for ln in spec.lines:
         if ln.type not in TRAVERSABLE:
             continue
-        raw = raw_paths.get(ln.index, [])
+        raw = raw_paths.get(ln.index) or spec.generated_paths.get(ln.index, [])
         seq: List[str] = []
         for j, pt in enumerate(ln.path):
             tok = raw[j] if j < len(raw) else None

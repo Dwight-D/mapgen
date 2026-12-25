@@ -160,6 +160,8 @@ def resolve(target: str, out_root: str = "out", settlement: Optional[str] = None
         return sdoc, os.path.join(d, "%s.nlayout.json" % sdoc["name"])
     spec = schema.load_spec(target)
     build_dir = os.path.join(out_root, spec.name)
+    if spec.settlements and settlement is None:
+        return es.settlements_doc(spec, spec.settlements), os.path.join(build_dir, "export", "%s.nlayout.json" % spec.name)
     path = settlement or es.find_settlement(spec, build_dir)
     if path is None:
         raise ValueError("no settlement file for %s (looked for %s.settlement.json and %s)"

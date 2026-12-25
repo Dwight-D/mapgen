@@ -153,6 +153,8 @@ regions are on top of earlier ones where they overlap).
 - `impassable`: `true` on regions authored with `impassable: true` and on the patches of scatter entries with `impassable: true` (cost infinity for every cell of the region,
   whatever the type; also set in `masks/impassable.png`). The key is **absent** on all other regions; treat a missing
   key as `false`. Added without a version bump: it is an optional key an importer may ignore.
+- `kind` (a name such as `farmstead`, `village`, `orchard`, or the district kind of an embedded settlement's region) and `tags` (list of
+  names; an embedded settlement's regions carry its id): what the region is, each present only when set.
 - `build_site`: `{min_side, max_slope}` on regions authored as build sites (§3.12); absent otherwise.
 - `facing` (compass degrees, 0 = north, the downhill direction of the steep face), `cliffiness` (0–1), `wall_height` (metres),
   `preset` (`rocky`, `quarry`, `gorge`): terrain-toolkit intent, each present only when authored. `spec.resolved.json` regions carry
@@ -237,13 +239,14 @@ resolved [x, y] coordinates; the spec's `points` section is not part of this fil
 
 ### 3.10 `settlements.json` — settlement plans of town maps
 
-Present only in bundles of town maps built with a settlement file (below); absent otherwise. An importer that ignores
+Present only in bundles of maps with a `settlements` section or a settlement file (below); absent otherwise. An importer that ignores
 it loses nothing in the other files. The file carries the placement data behind a town's `town` regions, `road` lines,
 `wall` lines and `gate` crossings: what each district is, how dense, how it nests, which road each block edge faces,
 which way each gate opens.
 
-**Source.** A town map spec is emitted from a settlement (`mapgen town generate`, `mapgen/TOWN_SPEC.md`). `mapgen build`
-reads that settlement from `<spec dir>/<spec stem>.settlement.json`, else from `out/<name>/settlement.json`, and writes
+**Source.** A town map spec is emitted from a settlement (`mapgen town generate`, `mapgen/TOWN_SPEC.md`). A spec
+with a `settlements` section (MAPGEN_SPEC.md §4.10) embeds its settlements, and the file lists them in that order. Otherwise `mapgen build`
+reads the settlement from `<spec dir>/<spec stem>.settlement.json`, else from `out/<name>/settlement.json`, and writes
 `settlements.json` when every district id is a `town` region of the spec and every road id a `road` line. A settlement
 file that does not match is skipped with a build warning.
 

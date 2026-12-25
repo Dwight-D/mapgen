@@ -20,16 +20,18 @@ from .gen_radial import GenerationError
 from .model import District, DistrictEdge, Gate, GraphNode, Landmark, Road, Settlement, Wall, polyline_length, r2
 from .params import ParamError, stage_rng
 
-MODES = ("none", "river", "bay", "both")
+MODES = ("none", "river", "bay", "both", "edge")
 DOC = {
     "water": "none | river (a river through the settlement, bridges on the roads) | bay (coast on one side, harbour district, "
-             "docks, wall open on the shore) | both (a river that runs into the bay)",
+             "docks, wall open on the shore) | both (a river that runs into the bay) | edge (a river that bends round one side of the settlement outside its "
+             "wall, quay district and docks facing it, no bridges)",
     "water_width": "river width in metres, 12-80 (default drawn 24-40)",
-    "water_angle": "river heading, or the direction of the bay from the centre, degrees 0-360 (default drawn)",
+    "water_angle": "river heading, or the direction of the bay or of the edge river from the centre, degrees 0-360 (default drawn)",
     "water_bay_size": "bay radius as a fraction of the settlement radius, 0.2-0.7 (default drawn 0.35-0.5)",
     "water_island": "true: reserve an island site in the bay (`water.islands`, the fort add-on's hook; default false)",
 }
 ATTEMPTS = 100
+QUAY = 16.0                # m: ground between the footprint and an `edge` river
 MIN_PIECE = 600.0          # m2: a clipped district piece below this is dropped when it has no neighbour to merge into
 NODE_GAP = 10.0           # m: a bank or bridge node closer than this to an existing node is rejected
 BANK_TOUCH = 3.0           # m: a non-bridge road end this close to a river is drawn as a bridge by the map renderer
@@ -707,11 +709,63 @@ def _mark_waterfront(s: Settlement, W) -> None:
             d.waterfront = True
 
 
-def _harbour(s: Settlement, B, rb: float) -> None:
+def _edge_river(s: Settlement, foot: Polygon, hub: Pt, width: float, ang: float, rng):
+    """(polyline, polygon) of a river that rounds the footprint on the side `ang`, QUAY m outside it, and leaves the map on
+    both ends turning away from the settlement."""
+    lane = foot.buffer(60.0).buffer(-60.0).buffer(QUAY + width / 2.0)      # small bays of the outline closed
+    lane = Polygon(lane.exterior)
+    half = math.radians(rng.uniform(50.0, 75.0))
+    n = 12
+    ctrl: List[Pt] = []
+    for k in range(-n, n + 1):
+        a = ang + half * k / n
+        q = _ray_exit(lane, hub, (math.cos(a), math.sin(a)))
+        if q is None:
+            raise _Reject("no river lane outside the footprint")
+        ctrl.append(q)
+    far = 2.0 * (s.size[0] + s.size[1])
+    ends = []
+    for q, side in ((ctrl[0], -1.0), (ctrl[-1], 1.0)):
+        a = ang + side * (half + math.radians(rng.uniform(35.0, 55.0)))
+        step = 0.6 * math.sqrt(foot.area / math.pi)
+        ends.append([(q[0] + t * math.cos(a), q[1] + t * math.sin(a)) for t in (step, far)])
+    mapbox = box(0.0, 0.0, s.size[0], s.size[1])
+    line = LineString(_catmull(ends[0][:1] + ctrl + ends[1][:1]))
+    line = LineString([ends[0][1]] + list(line.coords) + [ends[1][1]]).intersection(mapbox)
+    parts = [g for g in getattr(line, "geoms", [line]) if g.geom_type == "LineString" and g.length > 1.0]
+    if not parts:
+        raise _Reject("river leaves the map")
+    line = min(parts, key=lambda g: g.distance(foot))
+    ps = _polys(line.buffer(width / 2.0, cap_style=2, join_style=1, resolution=6).intersection(mapbox))
+    if not ps:
+        raise _Reject("empty river")
+    poly = max(ps, key=lambda g: g.area)
+    if not 0.4 * QUAY <= poly.distance(foot) <= 1.5 * QUAY:
+        raise _Reject("the river runs %.0f m from the footprint" % poly.distance(foot))
+    return [[r2(x), r2(y)] for x, y in line.coords], poly
+
+
+def _build_edge(s: Settlement, p: Dict[str, Any], hub: Pt, foot: Polygon, ang: float, width: float, rng) -> Settlement:
+    """`water=edge`: the settlement is untouched; districts along the river are waterfront, the one with the longest frontage
+    is the harbour (quay) district with the docks."""
+    line, poly = _edge_river(s, foot, hub, width, ang, rng)
+    reach = poly.buffer(1.6 * QUAY)
+    _mark_waterfront(s, reach)
+    _harbour(s, reach, 0.0, front=reach)
+    _assign_landmarks(s)
+    s.water = {"kind": "edge", "rivers": [{"id": "%s_river" % s.id, "polyline": line, "width": r2(width), "polygon": _ring(poly)}],
+               "bridges": [], "bridge_nodes": [], "angle": r2(math.degrees(ang) % 360.0)}
+    s.params = dict(s.params)
+    s.params.update({k: v for k, v in p.items() if v is not None})
+    return s
+
+
+def _harbour(s: Settlement, B, rb: float, front=None) -> None:
+    """The district with the longest shore on B (or the longest outline inside `front`) becomes the harbour."""
     cands = []
     for d in s.districts:
         pg = Polygon(d.polygon)
-        shore = pg.boundary.intersection(B.boundary.buffer(0.2)).length
+        shore = pg.boundary.intersection(B.boundary.buffer(0.2) if front is None else front).length
         if shore < 5.0 or d.kind in ("citadel", "core", "temple") or any(l.kind in ("square", "market") for l in s.landmarks if l.id in d.landmarks):
             continue
         cands.append((-shore, d.id, d))
@@ -755,6 +809,8 @@ def _build(s0: Settlement, p: Dict[str, Any], attempt: int, rng_draws: Dict[str,
     ang = math.radians((p["water_angle"] if angle_given else rng_draws["angle"] + attempt * 23.0) % 360.0)
     width = p.get("water_width") or rng_draws["width"]
     size = p.get("water_bay_size") or rng_draws["bay"]
+    if mode == "edge":
+        return _build_edge(s, p, hub, foot, ang, width, rng)
     waters: List[Any] = []
     water: Dict[str, Any] = {"kind": mode}
     bay = None
@@ -1065,6 +1121,13 @@ def check_water(s: Settlement) -> List[str]:
             elif seg.intersection(W).length > 0.5:
                 errs.append("wall %s: solid edge %d runs through the water" % (w.id, i))
                 break
+    if s.water.get("kind") == "edge":
+        for kind, have in (("harbour district", any(d.kind == "harbour" for d in s.districts)),
+                           ("docks landmark", any(l.kind == "docks" for l in s.landmarks))):
+            if not have:
+                errs.append("edge river: no %s" % kind)
+        if foot.intersection(W).area > 1.0:
+            errs.append("the edge river overlaps the footprint")
     if s.water.get("bays"):
         if not any(d.kind == "harbour" for d in s.districts):
             errs.append("bay: no harbour district")
