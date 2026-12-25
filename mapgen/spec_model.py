@@ -237,6 +237,7 @@ PROPS = {
     "fragment_scale": {"t": "num", "min": 1, "step": 5, "default": 150},
     "height": {"t": "num", "min": 0, "step": 1, "default": 50},
     "edge": {"t": "num", "min": 1, "step": 1, "default": 30},
+    "edge_side": {"t": "num", "min": 0, "max": 360, "step": 5, "default": 180},
     "meander": {"t": "num", "min": 0, "step": 1, "default": 40},
     "meander_scale": {"t": "num", "min": 1, "step": 10, "default": 300},
     "width_var": {"t": "num", "min": 0, "max": 1, "step": 0.05, "default": 0.3},

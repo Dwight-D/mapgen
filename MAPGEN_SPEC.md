@@ -196,10 +196,18 @@ points.
 
 Every region has `id` (§4.8), `type` (a region type from `types.yaml`, §5) and `shape`, plus optional `seed` (§4.8),
 `label` (drawn on the map), `label_at: [x, y]` (pins the label there), type-specific `height` (metres; used by `mountain`, `hills`,
-`plateau`; default from `types.yaml`), `edge` (metres; only for the flattening types `plateau` and `town`, default
-from `types.yaml`: 40 and 30) and the natural-shape keys `warp`, `warp_scale`, `fragment`, `fragment_scale` (below).
+`plateau`; default from `types.yaml`), `edge` (metres; for the flattening types `plateau` and `town`, default
+from `types.yaml`: 40 and 30, and for `hills`, below) and the natural-shape keys `warp`, `warp_scale`, `fragment`, `fragment_scale` (below).
 `edge` is the blend radius of the region's flatten step (§6.2): a larger `edge` turns the region's rim into a
 walkable slope instead of a cliff.
+
+**Steep hill flanks: `edge`, `edge_side` on `hills`.** A hills region's relief falls off over a blur of 120 m, which gives long
+gentle flanks. `edge` (metres, > 0) replaces that blur radius: the smaller it is, the steeper the flank. `edge_side` (compass degrees, 0 = north,
+90 = east; needs `edge`) steepens only the flank toward that direction, like an escarpment: the opposite half keeps the 120 m blur and
+the two blend between the region's centroid and half way to its outline. The steepest part of a flank is about
+`atan(0.45 · height / edge)` for a region clearly wider than its blur (`height: 60, edge: 50` gives about 28°, `edge: 35` about 38°), plus or minus
+the hill noise; `mapgen probe` prints the slope at a point.
+Slopes above 35° (rise / run 0.7) are impassable (§6.3).
 
 `impassable` (optional boolean, default `false`; any other value is a validation error; only regions take it) makes
 the region a wall: its cells get cost infinity in the movement cost grid (§6.3) whatever the region type, while line
@@ -700,7 +708,9 @@ All heights in metres; steps applied in order:
    detail · fbm(x / detail_scale, y / detail_scale, octaves=4)` (fbm in [-1, 1]); `detail` is a mid-frequency layer
    that gives plains gentle undulation.
 2. **Hills** (`add_noise`): `+ height · soft_mask · (0.5 + 0.5 · fbm(x/300, y/300, octaves=4))`, with
-   `soft_mask = soft(mask, 120 m)`.
+   `soft_mask = soft(mask, 120 m)`; with `edge` it is `soft(mask, edge)`; with `edge_side` as well,
+   `lerp(soft(mask, 120 m), soft(mask, edge), smoothstep(0, 0.5 · R, s))`, `s` = distance from the region's centroid toward
+   `edge_side`, `R` = the largest `s` inside the region.
 3. **Mountains** (`ridge`): each mountain region contributes separately and the accumulated mountain layer is the
    per-cell **maximum** of the contributions, so overlapping mountains do not stack. For one region:
    `d = edt_inside(hard mask)`; `t = smoothstep(0, falloff, d) ^ 0.8` with `falloff = 0.6 · max d`;
@@ -1046,7 +1056,7 @@ is not a literal point inside the map; a key repeated within one mapping (report
 integer in [0, 4294967295]; any point outside the map rectangle by more than 1 m; `heightmap_res` not 2^n+1; `seed` not an int;
 out-of-range natural-shape keys (`warp`, `warp_scale`, `fragment_scale`, `terrain.detail_scale`: ≥ 0 / > 0;
 `fragment`, `width_var`, scatter `coverage` and `clump`: 0–1; scatter `within` < 3 points; `meander_scale` and `edge`:
-> 0); `edge` on a type that is not `raise_flat`/`flatten`; `join` naming no line, a non-unique id, the line itself or
+> 0); `edge` on a type that is not `raise_flat`/`flatten`/`add_noise`; `edge_side` on a type that is not `add_noise` or without `edge`; `join` naming no line, a non-unique id, the line itself or
 closing a cycle, `join_end` not `start`/`end` or given without `join`; a crossing with both `at`/`r` and `path`, with
 `path` but no `width`, with `width` but no `path`, or with neither `at` nor `path`; scatter `on` empty or naming an
 unknown region type; `auto_crossings` not a boolean; `label_at` not a point; a palette that lacks a type or holds a

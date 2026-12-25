@@ -295,6 +295,7 @@ Optional keys (full definitions in `MAPGEN_SPEC.md` §4.2, §4.3, §4.6, §5.1, 
 | `warp`, `warp_scale` | region | metres; 2D domain warp of the outline (lobes and bays). Defaults: blob `0.3*r` / `r`, band `0.25*width` / `width`, poly `0` |
 | `fragment`, `fragment_scale` | region | `fragment` 0-1 = fraction of area removed as clearings and ragged edges; `fragment_scale` = patch size in metres (150) |
 | `impassable` | region | `true` makes the region a wall: cost infinity whatever the type (line of sight and height follow the type). Drawn with its type colour plus a diagonal strike-through hatch, legend entry "impassable"; `regions.json` carries `"impassable": true` on such regions only. Default `false`; non-boolean values are errors |
+| `edge`, `edge_side` | `hills` region | `edge`: metres of flank falloff (default 120; smaller = steeper); `edge_side`: compass direction, steepens only that flank |
 | `build_site` | region | `true` or `{min_side: 40, max_slope: 5}`: the report checks that the region holds such a flat square clear of lines, and the bundle gets `build_sites.json` |
 | `facing`, `cliffiness`, `wall_height`, `preset` | region | terrain-toolkit intent, exported on the region; the report checks the zone's size, siting and facing band (or a gorge's sinuosity) |
 | `kind`, `tags` | region | what the region is (`kind: farmstead`, `tags: [lowfold]`), exported to `regions.json` and the land-cover layout |

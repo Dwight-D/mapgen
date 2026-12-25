@@ -247,7 +247,8 @@ class Region:
     fragment_scale: float = 150.0
     scatter: Optional["Scatter"] = None  # set on regions generated from a `scatter` entry
     label_at: Optional[Point] = None     # pinned label position
-    edge: Optional[float] = None         # flatten/raise_flat blend radius, metres (None for other types)
+    edge: Optional[float] = None         # flatten/raise_flat blend radius, hills flank blur, metres (None: not set or not taken)
+    edge_side: Optional[float] = None    # hills: compass direction of the flank that `edge` steepens (None = every flank)
     impassable: bool = False             # cells get cost infinity whatever the type (FLOWGRAPH_SPEC 13)
     build_site: Optional[Dict[str, float]] = None   # {"min_side": m, "max_slope": deg}: the region is a build site
     kind: Optional[str] = None           # what the region is (farmstead, village, orchard, a settlement's district kind)
@@ -577,7 +578,7 @@ def _feature_seed_of(v: "_V", d: Dict[str, Any], path: str, fid: Optional[str]) 
 
 _REGION_COMMON = ["type", "shape", "label", "label_at", "id", "seed", "height", "edge", "warp", "warp_scale", "fragment",
                   "fragment_scale", "impassable", "build_site", "facing", "cliffiness", "wall_height", "preset",
-                  "kind", "tags"]
+                  "kind", "tags", "edge_side"]
 SETTLEMENT_KEYS = ["id", "generator", "seed", "centre", "size", "params"]
 ZONE_KEYS = ("facing", "cliffiness", "wall_height", "preset")   # terrain-toolkit intent; any of them makes the region a toolkit zone
 ZONE_PRESETS = ("rocky", "quarry", "gorge")
@@ -1051,8 +1052,16 @@ def _validate(raw: Any, types: TypeTable, palette: Palette) -> Tuple[Optional[Ma
                 reg.label_at = v.point(r["label_at"], p + ".label_at", size)
             if rtype is not None and types.regions[rtype].get("height_mode") in ("raise_flat", "flatten"):
                 reg.edge = v.num(r, "edge", p, float(types.regions[rtype].get("edge", 30.0)), positive=True)
+            elif rtype is not None and types.regions[rtype].get("height_mode") == "add_noise":
+                reg.edge = v.num(r, "edge", p, 0.0, positive=True) if "edge" in r else None
+                if "edge_side" in r:
+                    reg.edge_side = v.num(r, "edge_side", p, 0.0, lo=0.0, hi=360.0) % 360.0
+                    if "edge" not in r:
+                        v.err(p + ".edge_side", "needs `edge`")
             elif "edge" in r:
-                v.err(p + ".edge", "region type '%s' does not take an edge (only raise_flat and flatten types do)" % rtype)
+                v.err(p + ".edge", "region type '%s' does not take an edge (only raise_flat, flatten and add_noise types do)" % rtype)
+            if "edge_side" in r and (rtype is None or types.regions[rtype].get("height_mode") != "add_noise"):
+                v.err(p + ".edge_side", "region type '%s' does not take an edge_side (only add_noise types do)" % rtype)
             if "height" in r:
                 h = v.num(r, "height", p, 0.0, nonneg=True)
                 if rtype is not None and "height" not in types.regions[rtype]:

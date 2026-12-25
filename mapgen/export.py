@@ -366,6 +366,8 @@ def write_resolved(spec: MapSpec, out: str) -> List[str]:
         if r.impassable:
             e["impassable"] = True
         e.update(_region_intent(r))
+        if r.edge_side is not None:
+            e["edge_side"] = r.edge_side
         if r.scatter is not None:
             sc = r.scatter
             e["scatter_params"] = {"coverage": sc.coverage, "scale": sc.scale, "clump": sc.clump, "avoid": sc.avoid,

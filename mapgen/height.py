@@ -57,6 +57,12 @@ RIVER_CARVE_STEP = 0.5
 SHORE_LEVEL_SMOOTH = 2.0
 
 
+# Hills flanks: the mask of a hills region is blurred over this radius (m) unless the region sets `edge`; with `edge_side`
+# the steep blur is reached at this fraction of the way from the centroid to the outline on that side.
+HILLS_EDGE = 120.0
+HILLS_SIDE = 0.5
+
+
 @dataclass
 class Heightmap:
     h: np.ndarray      # float32 metres, shape (res, res)
@@ -153,6 +159,23 @@ def _lower_to(ws: np.ndarray, level: float, d: np.ndarray) -> np.ndarray:
     return np.where(ws > level, level + (ws - level) * t, ws)
 
 
+def _hills_mask(r, mask: np.ndarray, geom, grid: Grid, X: np.ndarray, Y: np.ndarray) -> np.ndarray:
+    """Soft mask of a hills region: blurred over HILLS_EDGE m, or over `edge` m on every flank, or (with `edge_side`) over
+    `edge` m on the flank toward that compass direction, blending to HILLS_EDGE at the region's centroid."""
+    if r.edge is None:
+        return raster.soft(mask, HILLS_EDGE, grid)
+    steep = raster.soft(mask, r.edge, grid)
+    if r.edge_side is None:
+        return steep
+    a = math.radians(r.edge_side)
+    c = geom.centroid
+    along = (X - c.x) * math.sin(a) + (Y - c.y) * math.cos(a)       # m from the centroid toward the steep side
+    inside = raster.hard(mask)
+    reach = float(along[inside].max()) if inside.any() else 0.0
+    w = smoothstep(0.0, HILLS_SIDE * max(reach, 1.0), along)
+    return (raster.soft(mask, HILLS_EDGE, grid) * (1.0 - w) + steep * w).astype(np.float32)
+
+
 def synthesize(spec: MapSpec, geoms: MapGeometry) -> Heightmap:
     res = spec.output.heightmap_res
     grid = Grid(spec.size[0], spec.size[1], res, res)
@@ -179,7 +202,7 @@ def synthesize(spec: MapSpec, geoms: MapGeometry) -> Heightmap:
 
     # 2. hills
     for r in modes("add_noise"):
-        sm = raster.soft(rmask(r.index), 120.0, grid)
+        sm = _hills_mask(r, rmask(r.index), geoms.regions[r.index], grid, X, Y)
         n = noise.fbm2_grid(xs / 300.0, ys / 300.0, spec.seed + 1000 + region_key(r), octaves=4)
         h = h + (r.height or 0.0) * sm * (0.5 + 0.5 * n)
 

@@ -158,7 +158,7 @@ regions are on top of earlier ones where they overlap).
 - `build_site`: `{min_side, max_slope}` on regions authored as build sites (§3.12); absent otherwise.
 - `facing` (compass degrees, 0 = north, the downhill direction of the steep face), `cliffiness` (0–1), `wall_height` (metres),
   `preset` (`rocky`, `quarry`, `gorge`): terrain-toolkit intent, each present only when authored. `spec.resolved.json` regions carry
-  the same optional keys.
+  the same optional keys, and `edge_side` (compass degrees, the steepened flank of a `hills` region) when set.
 - `height`: metres for `hills` / `mountain` / `plateau` (the authored relief), else `null`.
 - `water_surface`: for `lake`, the flat water-plane height in metres; else `null`.
 
