@@ -179,15 +179,16 @@ lines:
   - { id: fort_lane_n, type: trail, path: [redoubt_n, [643,655]], width: 3 }
   - { id: fort_lane_w, type: trail, path: [redoubt_w, [625,641]], width: 3 }
   - { id: fort_lane_e, type: trail, path: [redoubt_e, [655,639]], width: 3 }
-  # Trenches (see brief).
-  - { id: trench_south_w, type: trail, path: [[400,470],[450,492],[500,478],[552,500],[594,488]], width: 4 }
-  - { id: trench_south_e, type: trail, path: [[622,490],[664,504],[722,484],[784,500],[850,540],[886,556]], width: 4 }
-  - { id: trench_north_e, type: trail, path: [[880,810],[830,788],[780,802],[728,780],[684,792]], width: 4 }
-  - { id: trench_north_w, type: trail, path: [[656,790],[616,776],[558,796],[496,780],[430,740],[394,724]], width: 4 }
-  - { id: trench_sap_sw, type: trail, path: [[552,500],[532,528],[560,552],[540,580],[566,604],[565,622]], width: 4 }
-  - { id: trench_sap_se, type: trail, path: [[722,484],[742,514],[714,538],[740,566],[714,592],[714,608]], width: 4 }
-  - { id: trench_sap_nw, type: trail, path: [[558,796],[538,766],[566,742],[540,714],[566,692],[563,674]], width: 4 }
-  - { id: trench_sap_ne, type: trail, path: [[728,780],[748,752],[720,728],[740,700],[713,676],[715,658]], width: 4 }
+  # Trenches (see brief). 16-17 m lie between the two line ends at each war road, middle on the road: the causeway for carts.
+  # Every sap starts on its trench: a start 4 m or more off the line counts as a free end and OdSiegeworks fills the trench there.
+  - { id: trench_south_w, type: trail, path: [[400,470],[450,492],[500,478],[552,500],[599.8,486.4]], width: 4 }
+  - { id: trench_south_e, type: trail, path: [[616.3,488.1],[664,504],[722,484],[784,500],[850,540],[886,556]], width: 4 }
+  - { id: trench_north_e, type: trail, path: [[880,810],[830,788],[780,802],[728,780],[683,792.2]], width: 4 }
+  - { id: trench_north_w, type: trail, path: [[666.4,793],[616,776],[558,796],[496,780],[430,740],[394,724]], width: 4 }
+  - { id: trench_sap_sw, type: trail, path: [[552,495.6],[532,528],[560,552],[540,580],[566,604],[565,622]], width: 4 }
+  - { id: trench_sap_se, type: trail, path: [[722.4,488.5],[742,514],[714,538],[740,566],[714,592],[714,608]], width: 4 }
+  - { id: trench_sap_nw, type: trail, path: [[557.7,791.4],[538,766],[566,742],[540,714],[566,692],[563,674]], width: 4 }
+  - { id: trench_sap_ne, type: trail, path: [[727.4,784.4],[748,752],[720,728],[740,700],[713,676],[715,658]], width: 4 }
   # Rides round the outside, and lanes that tie the woods to the flank objectives.
   - { id: cinder_track, type: trail, path: [base_A, [400,196], [220,330], bone_pit, [170,770], [260,920], [470,1010], base_B], width: 4, wobble: 14, wobble_scale: 180 }
   - { id: thorn_track, type: trail, path: [base_B, [880,1084], [1060,950], broken_ram, [1110,510], [1020,360], [810,270], base_A], width: 4, wobble: 14, wobble_scale: 180 }
