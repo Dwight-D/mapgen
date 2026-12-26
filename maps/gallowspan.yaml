@@ -1,0 +1,149 @@
+format_version: 1
+name: gallowspan
+brief: |
+  Small map (4-8 per team) about choke points. A ruined toll keep stands on a rock between two deep glens. Four narrow
+  ways lead onto the rock and nothing else does: West Bridge and East Bridge from the rims, the North Stair out of the
+  wooded Upper Glen and the South Ramp out of the open Lower Glen. Whoever is stuck on a bridge goes down into a glen and
+  comes up behind the defenders. West is 8 s faster by the South Ramp, East 9 s faster by the North Stair; each must cross
+  a ford on its faster way and stays dry on its slower one.
+  Design and numbers: battlehounds docs/maps/gallowspan/.
+size: [640, 640]
+seed: 764
+terrain: { base_height: 30, height_max: 100, relief: 2.5, relief_scale: 260, detail: 0.8, detail_scale: 70, water_depth: 1.2 }
+
+teams:
+  A: { base: [104, 292], name: Westbank }
+  B: { base: [536, 348], name: Eastbank }
+
+points:
+  west_bridge_at: [273, 322]
+  east_bridge_at: [367, 318]
+  west_fork: [196, 312]
+  east_fork: [444, 328]
+  west_bridge_road: [258, 322]    # the road stops here: a road flattens the ground and would fill the cleft
+  east_bridge_road: [382, 318]
+  north_ford_at: [341, 462]
+  south_ford_at: [299, 178]
+  north_stair_foot: [318, 384]
+  south_ramp_foot: [339, 250]
+
+regions:
+  # --- relief: heights are applied in this order, whatever is painted on top later -------------------------------
+  # Shelves: raised floor of the two clefts beside the rock. Nobody climbs onto them; who falls in can hop down to a glen.
+  - { id: shelf_west, type: plateau, shape: poly, height: 4.5, edge: 1.5, points: [[240,287],[262,293],[276,289],[300,292],[300,347],[280,351],[266,346],[240,349]] }
+  - { id: shelf_east, type: plateau, shape: poly, height: 4.5, edge: 1.5, points: [[340,292],[362,288],[378,294],[400,291],[400,347],[374,353],[360,348],[340,350]] }
+  # Stairs: nested slabs, each one step higher and one step shorter than the last.
+  - { id: north_stair_1, type: plateau, shape: poly, height: 2.5, edge: 5, points: [[312.5,340],[323.5,340],[323.5,376],[312.5,376]], kind: stair }
+  - { id: north_stair_2, type: plateau, shape: poly, height: 2.5, edge: 5, points: [[312.5,340],[323.5,340],[323.5,372],[312.5,372]], kind: stair }
+  - { id: north_stair_3, type: plateau, shape: poly, height: 2.5, edge: 5, points: [[312.5,340],[323.5,340],[323.5,368],[312.5,368]], kind: stair }
+  - { id: north_stair_4, type: plateau, shape: poly, height: 2.5, edge: 5, points: [[312.5,340],[323.5,340],[323.5,364],[312.5,364]], kind: stair }
+  - { id: north_stair_5, type: plateau, shape: poly, height: 2.5, edge: 5, points: [[312.5,340],[323.5,340],[323.5,360],[312.5,360]], kind: stair }
+  - { id: south_ramp_1, type: plateau, shape: band, width: 12, rough: 0, warp: 0, height: 2.5, edge: 6, path: [[318,296],[332.4,266.5]], kind: stair }
+  - { id: south_ramp_2, type: plateau, shape: band, width: 12, rough: 0, warp: 0, height: 2.5, edge: 6, path: [[318,296],[330.1,271.2]], kind: stair }
+  - { id: south_ramp_3, type: plateau, shape: band, width: 12, rough: 0, warp: 0, height: 2.5, edge: 6, path: [[318,296],[327.8,275.9]], kind: stair }
+  - { id: south_ramp_4, type: plateau, shape: band, width: 12, rough: 0, warp: 0, height: 2.5, edge: 6, path: [[318,296],[325.6,280.5]], kind: stair }
+  - { id: south_ramp_5, type: plateau, shape: band, width: 12, rough: 0, warp: 0, height: 2.5, edge: 6, path: [[318,296],[323.3,285.2]], kind: stair }
+  - { id: west_rim, type: plateau, shape: poly, height: 11, edge: 3, points: [[0,0],[262,0],[255,70],[249,130],[252,190],[250,240],[256,272],[264,292],[268,310],[268,334],[263,352],[257,378],[260,430],[267,480],[280,540],[292,590],[308,640],[0,640]] }
+  - { id: east_rim, type: plateau, shape: poly, height: 11, edge: 3, points: [[640,640],[378,640],[384,580],[388,520],[392,460],[390,410],[386,380],[377,352],[372,332],[372,308],[377,290],[374,262],[362,230],[352,190],[350,140],[346,80],[328,0],[640,0]] }
+  - { id: tollrock, type: plateau, shape: poly, height: 7.4, edge: 3, points: [[287,296],[300,285],[340,285],[354,296],[361,308],[362,326],[354,344],[341,356],[299,356],[286,344],[278,332],[278,314]], label: The Tollrock }
+  - { id: crow_knoll, type: plateau, shape: blob, at: [222, 428], r: 22, height: 6, edge: 22, label: Crow Knoll }
+  - { id: kite_knoll, type: plateau, shape: blob, at: [418, 212], r: 22, height: 6, edge: 22, label: Kite Knoll }
+  - { id: gallows_rise_w, type: plateau, shape: blob, at: [154, 312], r: 26, height: 5, edge: 28 }
+  - { id: gallows_rise_e, type: plateau, shape: blob, at: [486, 328], r: 26, height: 5, edge: 28 }
+  # Swells: the rims roll, so nobody sees from one end of the map to the other.
+  - { id: swell_w1, type: plateau, shape: blob, at: [112, 176], r: 34, height: 3, edge: 40 }
+  - { id: swell_w2, type: plateau, shape: blob, at: [212, 64], r: 34, height: 3, edge: 40 }
+  - { id: swell_w3, type: plateau, shape: blob, at: [44, 350], r: 26, height: 3, edge: 40 }
+  - { id: swell_w4, type: plateau, shape: blob, at: [170, 590], r: 30, height: 3, edge: 40 }
+  - { id: swell_w5, type: plateau, shape: blob, at: [120, 480], r: 32, height: 3, edge: 40 }
+  - { id: swell_e1, type: plateau, shape: blob, at: [532, 462], r: 34, height: 3, edge: 40 }
+  - { id: swell_e2, type: plateau, shape: blob, at: [436, 578], r: 34, height: 3, edge: 40 }
+  - { id: swell_e3, type: plateau, shape: blob, at: [598, 288], r: 26, height: 3, edge: 40 }
+  - { id: swell_e4, type: plateau, shape: blob, at: [470, 46], r: 30, height: 3, edge: 40 }
+  - { id: swell_e5, type: plateau, shape: blob, at: [516, 156], r: 32, height: 3, edge: 40 }
+  # Banks: long low ridges behind the rim edges. They hide the rim paths from the far side of the glens.
+  - { id: bank_w1, type: plateau, shape: band, path: [[222,14], [216,96]], width: 22, height: 4, edge: 24 }
+  - { id: bank_w2, type: plateau, shape: band, path: [[222,170], [226,262]], width: 22, height: 4, edge: 24 }
+  - { id: bank_w3, type: plateau, shape: band, path: [[258,548], [272,630]], width: 22, height: 4, edge: 24 }
+  - { id: bank_e1, type: plateau, shape: band, path: [[418,626], [424,546]], width: 22, height: 4, edge: 24 }
+  - { id: bank_e2, type: plateau, shape: band, path: [[418,470], [414,378]], width: 22, height: 4, edge: 24 }
+  - { id: bank_e3, type: plateau, shape: band, path: [[382,92], [368,10]], width: 22, height: 4, edge: 24 }
+  # --- ground cover ----------------------------------------------------------------------------------------------
+  - { id: open_meadow, type: meadow, shape: poly, points: [[0,0],[640,0],[640,640],[0,640]] }
+  - { id: cleft_west, type: plateau, shape: poly, height: 0, edge: 0.5, impassable: true, points: [[265,291],[287,291],[287,296],[277,314],[277,332],[285,344],[285,349],[264,349],[269,334],[269,310]] }
+  - { id: cleft_east, type: plateau, shape: poly, height: 0, edge: 0.5, impassable: true, points: [[371,332],[375,349],[353,349],[354,345],[361,326],[360,308],[354,297],[354,291],[376,291],[371,308]] }
+  - { id: build_a_staging, type: plateau, shape: blob, at: [146, 234], r: 36, height: 0, edge: 12, build_site: true }
+  - { id: build_b_staging, type: plateau, shape: blob, at: [494, 406], r: 36, height: 0, edge: 12, build_site: true }
+  - { id: build_west_head, type: plateau, shape: blob, at: [206, 366], r: 33, height: 0, edge: 12, build_site: true }
+  - { id: build_east_head, type: plateau, shape: blob, at: [434, 274], r: 33, height: 0, edge: 12, build_site: true }
+  - { id: place_tollman_croft, type: plateau, shape: blob, at: [98, 424], r: 20, height: 0, edge: 12, kind: farmstead, label: "Tollman's Croft" }
+  - { id: place_ropewalk_croft, type: plateau, shape: blob, at: [542, 216], r: 20, height: 0, edge: 12, kind: farmstead, label: Ropewalk Croft }
+  - { id: tollman_field, type: field, shape: blob, at: [58, 392], r: 26, squash: 0.7, angle: 20 }
+  - { id: ropewalk_field, type: field, shape: blob, at: [582, 248], r: 26, squash: 0.7, angle: 20 }
+  - { id: hang_wood, type: forest, shape: band, path: [[110,560],[190,520],[236,480]], width: 70, warp: 12, label: Hangwood }
+  - { id: kite_wood, type: forest, shape: band, path: [[530,80],[450,120],[404,160]], width: 70, warp: 12, label: Kitewood }
+  - { id: upper_glen_wood, type: forest, shape: band, path: [[318,570],[308,490],[300,420]], width: 38, warp: 6 }
+  - { id: gallows_copse_w, type: forest, shape: blob, at: [160, 292], r: 17 }
+  - { id: gallows_copse_e, type: forest, shape: blob, at: [480, 348], r: 17 }
+  - { id: bridge_copse_w, type: forest, shape: blob, at: [226, 330], r: 11 }
+  - { id: bridge_copse_e, type: forest, shape: blob, at: [414, 310], r: 11 }
+  - { id: rim_copse_sw, type: forest, shape: blob, at: [212, 220], r: 14 }
+  - { id: rim_copse_ne, type: forest, shape: blob, at: [428, 420], r: 14 }
+  - { id: belt_wood_sw, type: forest, shape: blob, at: [70, 110], r: 46 }
+  - { id: belt_wood_ne, type: forest, shape: blob, at: [570, 530], r: 46 }
+  - { id: copse_w1, type: forest, shape: blob, at: [112, 172], r: 17 }
+  - { id: belt_wood_w, type: forest, shape: blob, at: [28, 218], r: 30 }
+  - { id: belt_wood_s1, type: forest, shape: blob, at: [196, 44], r: 36 }
+  - { id: belt_wood_nw, type: forest, shape: blob, at: [28, 492], r: 32 }
+  - { id: belt_wood_n1, type: forest, shape: blob, at: [232, 606], r: 26 }
+  - { id: rim_copse_w, type: forest, shape: blob, at: [140, 372], r: 12 }
+  - { id: copse_e1, type: forest, shape: blob, at: [528, 470], r: 17 }
+  - { id: belt_wood_e, type: forest, shape: blob, at: [612, 424], r: 30 }
+  - { id: belt_wood_n2, type: forest, shape: blob, at: [446, 596], r: 36 }
+  - { id: belt_wood_se, type: forest, shape: blob, at: [612, 150], r: 32 }
+  - { id: belt_wood_s2, type: forest, shape: blob, at: [408, 34], r: 26 }
+  - { id: rim_copse_e, type: forest, shape: blob, at: [500, 268], r: 12 }
+  - { id: lower_glen_copse, type: forest, shape: blob, at: [324, 108], r: 10 }
+  - { id: rim_copse_w2, type: forest, shape: blob, at: [234, 186], r: 13 }
+  - { id: rim_copse_w3, type: forest, shape: blob, at: [226, 104], r: 15 }
+  - { id: rim_copse_w4, type: forest, shape: blob, at: [272, 602], r: 9 }
+  - { id: rim_copse_e2, type: forest, shape: blob, at: [406, 454], r: 13 }
+  - { id: rim_copse_e3, type: forest, shape: blob, at: [414, 536], r: 15 }
+  - { id: rim_copse_e4, type: forest, shape: blob, at: [368, 38], r: 9 }
+  - { id: upper_tarn, type: lake, shape: blob, at: [353, 400], r: 11, rough: 0.3, label: Upper Tarn }
+  - { id: lower_tarn, type: lake, shape: blob, at: [288, 240], r: 11, rough: 0.3, label: Lower Tarn }
+
+lines:
+  - { id: hangwater_n, type: river, path: [[345,640],[334,560],[343,480],[341,462],[353,425],[353,400]], width: 6 }
+  - { id: hangwater_s, type: river, path: [[288,240],[290,215],[299,178],[312,90],[295,0]], width: 6 }
+  - { id: gallows_road_w, type: road, path: [base_A, [142,322], west_fork, [232,308], west_bridge_road], width: 5, smooth: true }
+  - { id: gallows_road_e, type: road, path: [base_B, [498,318], east_fork, [408,332], east_bridge_road], width: 5, smooth: true }
+  # Hair-thin roads over the clefts: the importer needs a road through each bridge, and a wide one would fill the cleft.
+  - { id: west_span, type: road, path: [west_bridge_road, west_bridge_at, [288, 322]], width: 0.3 }
+  - { id: east_span, type: road, path: [east_bridge_road, east_bridge_at, [352, 318]], width: 0.3 }
+  - { id: upper_path_w, type: trail, path: [west_fork, [172,400], [212,474], [262,500], [296,478], [316,440], north_stair_foot], width: 4, smooth: true }
+  - { id: upper_path_e, type: trail, path: [east_fork, [470,450], [432,508], [388,498], [362,474], north_ford_at, [316,440]], width: 4, smooth: true }
+  - { id: lower_path_w, type: trail, path: [west_fork, [170,180], [208,126], [252,142], [278,166], south_ford_at, [324,200]], width: 4, smooth: true }
+  - { id: lower_path_e, type: trail, path: [east_fork, [468,240], [430,162], [350,136], [326,156], [324,200], south_ramp_foot], width: 4, smooth: true }
+  - { id: west_lane, type: trail, path: [base_A, [60,270], [0,284]], width: 3, smooth: true }
+  - { id: east_lane, type: trail, path: [base_B, [580,370], [640,356]], width: 3, smooth: true }
+
+crossings:
+  - { id: west_bridge, type: bridge, at: west_bridge_at, r: 11 }
+  - { id: east_bridge, type: bridge, at: east_bridge_at, r: 11 }
+  - { id: ramp_nw, type: ramp, at: [270, 498], r: 28 }
+  - { id: ramp_ne, type: ramp, at: [388, 498], r: 28 }
+  - { id: ramp_sw, type: ramp, at: [252, 142], r: 28 }
+  - { id: ramp_se, type: ramp, at: [352, 138], r: 31 }
+
+pois:
+  - { id: obj_tollrock, type: capture, at: [320, 320], r: 12, label: Toll Keep }
+  - { id: upper_glen_camp, type: neutral_camp, at: [360, 535], r: 16, tier: 1 }
+  - { id: lower_glen_camp, type: neutral_camp, at: [282, 100], r: 16, tier: 1 }
+  - { id: supply_a, type: supply, at: [116, 300], team: A, r: 6 }
+  - { id: supply_b, type: supply, at: [524, 340], team: B, r: 6 }
+  - { id: gallows_w, type: landmark, at: [200, 298], r: 4, label: West Gallows }
+  - { id: gallows_e, type: landmark, at: [440, 342], r: 4, label: East Gallows }
+
+analysis: { cell: 2, balance_tolerance: 0.2 }
+output: { heightmap_res: 1025, grid_step: 100 }
