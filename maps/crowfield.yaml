@@ -1,0 +1,211 @@
+format_version: 1
+name: crowfield
+brief: |
+  Medium map (8-16 per team): an old siege battlefield. The middle has almost nothing taller than a chest, but two trench
+  lines, four zigzag saps, banks and wreckage everywhere. Harrow Redoubt stands on the ridge between the lines; the razed
+  village Ashwick (west) and the abandoned siege camp The Leaguer (east) are close-quarters fights. Infantry owns the
+  trenches, riders own the open strips behind each line and the rides through the two woods. Ashwick is about 10 s nearer to
+  Southline, the Leaguer about 10 s nearer to Northline.
+  Lines named trench_* are trails here; the Unity stage digs them (they stop short of every road and of
+  the fort's west and east gates, so carts pass there).
+  Design and numbers: battlehounds docs/maps/crowfield/.
+size: [1280, 1280]
+seed: 765
+terrain: { base_height: 30, height_max: 100, relief: 6, relief_scale: 420, detail: 1, detail_scale: 90 }
+
+teams:
+  A: { base: [556, 184], name: Southline }
+  B: { base: [724, 1096], name: Northline }
+
+points:
+  a_fork: [560, 330]
+  b_fork: [720, 950]
+  redoubt_s: [628, 562]      # the war roads stop at the foot of the mound: a road levels the ground and would cut into it
+  redoubt_n: [652, 718]
+  redoubt_w: [562, 648]
+  redoubt_e: [718, 632]
+  ash_s: [330, 560]
+  ash_n: [318, 760]
+  lea_s: [950, 520]
+  lea_n: [962, 720]
+
+regions:
+  # --- relief: heights are applied in this order, whatever is painted on top later -------------------------------
+  - { id: crow_ridge, type: hills, shape: band, path: [[440,690],[640,640],[850,600]], width: 170, height: 11, edge: 60, warp: 20 }
+  - { id: redoubt_mound, type: plateau, shape: blob, at: obj_redoubt, r: 74, rough: 0.08, warp: 4, height: 4, edge: 14 }
+  # Swells: the ground rolls, so bases, strips and woods do not lie in one view.
+  - { id: swell_s1, type: plateau, shape: blob, at: [452, 356], r: 34, height: 3.5, edge: 40 }
+  - { id: swell_s2, type: plateau, shape: blob, at: [676, 330], r: 36, height: 4, edge: 40 }
+  - { id: swell_s3, type: plateau, shape: blob, at: [800, 200], r: 40, height: 4, edge: 44 }
+  - { id: swell_s4, type: plateau, shape: blob, at: [250, 200], r: 44, height: 4, edge: 44 }
+  - { id: swell_s5, type: plateau, shape: blob, at: [1010, 360], r: 36, height: 3.5, edge: 40 }
+  - { id: swell_n1, type: plateau, shape: blob, at: [830, 922], r: 34, height: 3.5, edge: 40 }
+  - { id: swell_n2, type: plateau, shape: blob, at: [600, 952], r: 36, height: 4, edge: 40 }
+  - { id: swell_n3, type: plateau, shape: blob, at: [476, 1084], r: 40, height: 4, edge: 44 }
+  - { id: swell_n4, type: plateau, shape: blob, at: [1032, 1076], r: 44, height: 4, edge: 44 }
+  - { id: swell_n5, type: plateau, shape: blob, at: [268, 922], r: 36, height: 3.5, edge: 40 }
+  # Rims: low downs round the field. The battlefield lies in a shallow bowl, and nobody looks from it into the belt.
+  - { id: rim_sw, type: plateau, shape: band, path: [[40,360],[170,240],[290,120]], width: 36, height: 5, edge: 34 }
+  - { id: rim_ne, type: plateau, shape: band, path: [[1236,926],[1116,1046],[996,1166]], width: 36, height: 5, edge: 34 }
+  - { id: rim_s, type: plateau, shape: band, path: [[640,104],[790,74],[900,130]], width: 30, height: 5, edge: 34 }
+  - { id: rim_n, type: plateau, shape: band, path: [[634,1180],[486,1204],[384,1152]], width: 30, height: 5, edge: 34 }
+  - { id: rim_w, type: plateau, shape: band, path: [[24,420],[16,640],[34,850]], width: 26, height: 5, edge: 34 }
+  - { id: rim_e, type: plateau, shape: band, path: [[1258,866],[1262,650],[1244,436]], width: 26, height: 5, edge: 34 }
+  - { id: rim_s1, type: plateau, shape: band, path: [[360,96],[470,60]], width: 30, height: 5, edge: 34 }
+  - { id: rim_n1, type: plateau, shape: band, path: [[916,1186],[806,1222]], width: 30, height: 5, edge: 34 }
+  - { id: rim_se, type: plateau, shape: band, path: [[1010,110],[1130,200],[1210,320]], width: 36, height: 5, edge: 34 }
+  - { id: rim_nw, type: plateau, shape: band, path: [[262,1172],[156,1076],[74,962]], width: 36, height: 5, edge: 34 }
+  # Folds: long low waves across the strips. A rider gallops over them; a flat shot along the strip ends there.
+  - { id: fold_s1, type: plateau, shape: band, path: [[668,392],[652,458]], width: 14, height: 2.6, edge: 16 }
+  - { id: fold_s2, type: plateau, shape: band, path: [[762,398],[748,460]], width: 14, height: 2.6, edge: 16 }
+  - { id: fold_n1, type: plateau, shape: band, path: [[614,888],[628,824]], width: 14, height: 2.6, edge: 16 }
+  - { id: fold_n2, type: plateau, shape: band, path: [[524,884],[534,822]], width: 14, height: 2.6, edge: 16 }
+  # Banks: old earthworks between the lines, 1.5-2 m high. They hide a crouching player and stop a flat shot.
+  - { id: bank_1, type: plateau, shape: band, path: [[452,574],[474,618]], width: 9, height: 2, edge: 8 }
+  - { id: bank_2, type: plateau, shape: band, path: [[474,690],[498,650]], width: 9, height: 2, edge: 8 }
+  - { id: bank_3, type: plateau, shape: band, path: [[806,706],[830,662]], width: 9, height: 2, edge: 8 }
+  - { id: bank_4, type: plateau, shape: band, path: [[782,632],[804,590]], width: 9, height: 2, edge: 8 }
+  - { id: bank_5, type: plateau, shape: band, path: [[646,532],[694,540]], width: 9, height: 1.6, edge: 8 }
+  - { id: bank_6, type: plateau, shape: band, path: [[586,742],[632,750]], width: 9, height: 1.6, edge: 8 }
+  - { id: bank_7, type: plateau, shape: band, path: [[484,528],[516,548]], width: 9, height: 1.6, edge: 8 }
+  - { id: bank_8, type: plateau, shape: band, path: [[762,732],[796,750]], width: 9, height: 1.6, edge: 8 }
+  # --- ground cover ----------------------------------------------------------------------------------------------
+  - { id: open_field, type: meadow, shape: poly, points: [[0,0],[1280,0],[1280,1280],[0,1280]] }
+  - { id: battlefield, type: clearing, shape: poly, warp: 14, warp_scale: 90, kind: battlefield, label: The Crowfield, label_at: [640, 520], points: [[400,474],[500,466],[664,486],[784,482],[872,548],[884,650],[880,740],[880,800],[790,812],[616,794],[496,798],[404,736],[408,640],[392,560]] }
+  - { id: strip_south, type: clearing, shape: poly, warp: 8, kind: open_strip, tags: [riders], points: [[372,398],[560,376],[760,386],[900,420],[890,470],[784,468],[664,472],[500,450],[396,452]] }
+  - { id: strip_north, type: clearing, shape: poly, warp: 8, kind: open_strip, tags: [riders], points: [[908,882],[720,904],[520,894],[380,860],[390,810],[496,812],[616,808],[780,830],[884,828]] }
+  - { id: ashwick, type: ruins, shape: poly, points: [[230,590],[330,570],[400,630],[390,730],[300,770],[215,700]], rough: 0.2, kind: razed_village, label: Ashwick }
+  - { id: leaguer, type: ruins, shape: poly, points: [[890,540],[1000,510],[1070,580],[1060,680],[960,720],[880,650]], rough: 0.2, kind: siege_camp, label: The Leaguer }
+  - { id: cinder_wood, type: forest, shape: poly, points: [[70,420],[190,400],[230,520],[200,640],[210,780],[130,860],[60,760]], warp: 24, fragment: 0.25, fragment_scale: 70, tags: [burnt], label: Cinderwood }
+  - { id: thorn_wood, type: forest, shape: poly, points: [[1110,430],[1210,480],[1220,820],[1130,880],[1070,780],[1090,640],[1080,540]], warp: 24, fragment: 0.2, fragment_scale: 70, label: Thornwood }
+  - { id: build_a_staging, type: plateau, shape: blob, at: [644,240], r: 44, height: 0, edge: 14, build_site: true }
+  - { id: build_b_staging, type: plateau, shape: blob, at: [636,1040], r: 44, height: 0, edge: 14, build_site: true }
+  - { id: build_south_line, type: plateau, shape: blob, at: [500,430], r: 38, height: 0, edge: 14, build_site: true }
+  - { id: build_north_line, type: plateau, shape: blob, at: [780,850], r: 38, height: 0, edge: 14, build_site: true }
+  - { id: build_ash_mill, type: plateau, shape: blob, at: [410,540], r: 36, height: 0, edge: 14, build_site: true }
+  - { id: build_ash_green, type: plateau, shape: blob, at: [430,800], r: 36, height: 0, edge: 14, build_site: true }
+  - { id: build_lea_park, type: plateau, shape: blob, at: [850,470], r: 36, height: 0, edge: 14, build_site: true }
+  - { id: build_lea_horse, type: plateau, shape: blob, at: [874,744], r: 36, height: 0, edge: 14, build_site: true }
+  # Minor places off the main roads.
+  - { id: place_low_barn, type: plateau, shape: blob, at: [380,300], r: 24, height: 0, edge: 14, kind: farmstead, label: Low Barn }
+  - { id: place_high_barn, type: plateau, shape: blob, at: [900,985], r: 24, height: 0, edge: 14, kind: farmstead, label: High Barn }
+  - { id: low_field, type: field, shape: blob, at: [322,346], r: 34, squash: 0.65, angle: 25, tags: [wild] }
+  - { id: low_field_2, type: field, shape: blob, at: [336,236], r: 32, squash: 0.65, angle: 160, tags: [wild] }
+  - { id: high_field, type: field, shape: blob, at: [958,940], r: 34, squash: 0.65, angle: 25, tags: [wild] }
+  - { id: high_field_2, type: field, shape: blob, at: [944,1046], r: 32, squash: 0.65, angle: 160, tags: [wild] }
+  - { id: grave_chapel, type: ruins, shape: blob, at: [350,1015], r: 28, kind: chapel_graves, label: Gravechapel }
+  - { id: burnt_mill, type: ruins, shape: blob, at: [930,265], r: 28, kind: burnt_mill, label: Burnt Mill }
+  # Living copses: they hide the redoubt from the bases and stand at the road bends.
+  - { id: copse_s, type: forest, shape: blob, at: [592,352], r: 24 }
+  - { id: copse_n, type: forest, shape: blob, at: [688,928], r: 24 }
+  - { id: copse_s2, type: forest, shape: blob, at: [472,330], r: 20 }
+  - { id: copse_n2, type: forest, shape: blob, at: [808,950], r: 20 }
+  - { id: copse_s3, type: forest, shape: blob, at: [752,330], r: 22 }
+  - { id: copse_n3, type: forest, shape: blob, at: [528,950], r: 22 }
+  - { id: copse_s4, type: forest, shape: blob, at: [958,446], r: 20 }
+  - { id: copse_n4, type: forest, shape: blob, at: [322,834], r: 20 }
+  - { id: copse_s5, type: forest, shape: blob, at: [288,456], r: 20 }
+  - { id: copse_n5, type: forest, shape: blob, at: [994,824], r: 20 }
+  - { id: copse_s6, type: forest, shape: blob, at: [436,460], r: 14 }
+  - { id: copse_n6, type: forest, shape: blob, at: [844,820], r: 14 }
+  - { id: copse_s7, type: forest, shape: blob, at: [800,420], r: 14 }
+  - { id: copse_n7, type: forest, shape: blob, at: [480,850], r: 14 }
+  - { id: copse_s8, type: forest, shape: blob, at: [648,316], r: 19 }
+  - { id: copse_n8, type: forest, shape: blob, at: [632,964], r: 19 }
+  - { id: copse_s9, type: forest, shape: blob, at: [538,382], r: 14 }
+  - { id: copse_n9, type: forest, shape: blob, at: [744,900], r: 14 }
+  - { id: copse_s10, type: forest, shape: blob, at: [860,300], r: 19 }
+  - { id: copse_n10, type: forest, shape: blob, at: [420,968], r: 19 }
+  - { id: copse_s11, type: forest, shape: blob, at: [832,196], r: 22 }
+  - { id: copse_n11, type: forest, shape: blob, at: [446,1082], r: 22 }
+  - { id: copse_s12, type: forest, shape: blob, at: [260,262], r: 20 }
+  - { id: copse_n12, type: forest, shape: blob, at: [1026,1012], r: 20 }
+  - { id: copse_s13, type: forest, shape: blob, at: [420,230], r: 18 }
+  - { id: copse_n13, type: forest, shape: blob, at: [860,1028], r: 18 }
+  # Tree rows: overgrown hedges of the old fields. Narrow, so riders pass at their ends.
+  - { id: row_a1, type: forest, shape: band, path: [[430,262],[492,286]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b1, type: forest, shape: band, path: [[854,1013],[784,1001]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_a2, type: forest, shape: band, path: [[706,236],[770,268],[838,262]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b2, type: forest, shape: band, path: [[578,1039],[506,1019],[446,1013]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_a3, type: forest, shape: band, path: [[236,400],[318,414],[350,418]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b3, type: forest, shape: band, path: [[1048,875],[958,873],[930,864]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_a4, type: forest, shape: band, path: [[236,520],[296,540]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b4, type: forest, shape: band, path: [[1048,755],[980,747]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_a5, type: forest, shape: band, path: [[976,330],[1060,316]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b5, type: forest, shape: band, path: [[308,945],[216,971]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_a6, type: forest, shape: band, path: [[430,150],[470,196]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b6, type: forest, shape: band, path: [[854,1125],[806,1091]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_a7, type: forest, shape: band, path: [[1000,470],[1070,452]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b7, type: forest, shape: band, path: [[284,805],[206,835]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_a8, type: forest, shape: band, path: [[860,330],[890,368]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_b8, type: forest, shape: band, path: [[424,945],[386,919]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_c1, type: forest, shape: band, path: [[330,934],[396,948]], width: 14, warp: 5, tags: [hedge] }
+  - { id: row_d1, type: forest, shape: band, path: [[946,340],[884,326]], width: 14, warp: 5, tags: [hedge] }
+  - { id: row_c2, type: forest, shape: band, path: [[500,288],[538,296]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_d2, type: forest, shape: band, path: [[782,1000],[742,986]], width: 12, warp: 5, tags: [hedge] }
+  - { id: row_c3, type: forest, shape: band, path: [[300,556],[318,520]], width: 14, warp: 5, tags: [hedge] }
+  - { id: row_d3, type: forest, shape: band, path: [[966,724],[984,752]], width: 14, warp: 5, tags: [hedge] }
+  - { id: row_c4, type: forest, shape: band, path: [[404,410],[412,430]], width: 16, warp: 5, tags: [hedge] }
+  - { id: row_d4, type: forest, shape: band, path: [[872,866],[864,846]], width: 16, warp: 5, tags: [hedge] }
+  - { id: row_c5, type: forest, shape: band, path: [[690,404],[720,412]], width: 14, warp: 5, tags: [hedge] }
+  - { id: row_d5, type: forest, shape: band, path: [[548,886],[590,872]], width: 14, warp: 5, tags: [hedge] }
+  # Belt woods round the contested ground, on the rims.
+  - { id: belt_wood_sw, type: forest, shape: poly, warp: 24, fragment: 0.18, fragment_scale: 80, points: [[0,0],[150,0],[230,50],[340,84],[310,170],[200,230],[130,330],[0,390]], label: Southcote Wood }
+  - { id: belt_wood_ne, type: forest, shape: poly, warp: 24, fragment: 0.18, fragment_scale: 80, points: [[1280,1280],[1090,1280],[1030,1200],[950,1184],[1000,1096],[1100,1040],[1180,960],[1280,900]], label: Northcote Wood }
+  - { id: belt_wood_s1, type: forest, shape: band, path: [[352,92],[480,36]], width: 60, warp: 20, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_wood_s2, type: forest, shape: band, path: [[630,96],[790,66],[910,116]], width: 72, warp: 22, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_wood_n1, type: forest, shape: band, path: [[930,1206],[800,1240]], width: 60, warp: 20, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_wood_n2, type: forest, shape: band, path: [[640,1176],[500,1216],[368,1160]], width: 72, warp: 22, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_wood_se1, type: forest, shape: band, path: [[1000,60],[1070,150],[1160,176]], width: 84, warp: 24, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_wood_se2, type: forest, shape: blob, at: [1222,344], r: 62, squash: 0.8, angle: 60 }
+  - { id: belt_wood_se3, type: forest, shape: blob, at: [1230,60], r: 48 }
+  - { id: belt_wood_nw1, type: forest, shape: band, path: [[60,950],[128,1040],[126,1120]], width: 84, warp: 24, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_wood_nw2, type: forest, shape: blob, at: [264,1180], r: 62, squash: 0.8, angle: 20 }
+  - { id: belt_wood_nw3, type: forest, shape: blob, at: [56,1226], r: 48 }
+  - { id: belt_wood_w, type: forest, shape: band, path: [[6,470],[10,640],[4,800]], width: 60, warp: 20, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_wood_e, type: forest, shape: band, path: [[1276,810],[1268,650],[1276,470]], width: 60, warp: 20, fragment: 0.18, fragment_scale: 70 }
+  - { id: belt_field_se, type: field, shape: blob, at: [1150,262], r: 44, squash: 0.7, angle: 30, tags: [wild] }
+  - { id: belt_field_nw, type: field, shape: blob, at: [170,1176], r: 40, squash: 0.7, angle: 100, tags: [wild] }
+
+lines:
+  - { id: war_road_s, type: road, path: [base_A, a_fork, [606,460], redoubt_s], width: 7, wobble: 12, wobble_scale: 160 }
+  - { id: war_road_n, type: road, path: [base_B, b_fork, [674,820], redoubt_n], width: 7, wobble: 12, wobble_scale: 160 }
+  - { id: ash_road_s, type: road, path: [a_fork, [440,380], [350,460], ash_s, obj_ashwick], width: 6, wobble: 12, wobble_scale: 160 }
+  - { id: ash_road_n, type: road, path: [b_fork, [560,900], [420,880], ash_n, obj_ashwick], width: 6, wobble: 12, wobble_scale: 160 }
+  - { id: lea_road_s, type: road, path: [a_fork, [720,380], [860,400], lea_s, obj_leaguer], width: 6, wobble: 12, wobble_scale: 160 }
+  - { id: lea_road_n, type: road, path: [b_fork, [840,900], [930,820], lea_n, obj_leaguer], width: 6, wobble: 12, wobble_scale: 160 }
+  # Lanes inside the fort: narrow, so they do not cut into the mound.
+  - { id: fort_lane_s, type: trail, path: [redoubt_s, [637,625]], width: 3 }
+  - { id: fort_lane_n, type: trail, path: [redoubt_n, [643,655]], width: 3 }
+  - { id: fort_lane_w, type: trail, path: [redoubt_w, [625,641]], width: 3 }
+  - { id: fort_lane_e, type: trail, path: [redoubt_e, [655,639]], width: 3 }
+  # Trenches (see brief).
+  - { id: trench_south_w, type: trail, path: [[400,470],[450,492],[500,478],[552,500],[594,488]], width: 4 }
+  - { id: trench_south_e, type: trail, path: [[622,490],[664,504],[722,484],[784,500],[850,540],[886,556]], width: 4 }
+  - { id: trench_north_e, type: trail, path: [[880,810],[830,788],[780,802],[728,780],[684,792]], width: 4 }
+  - { id: trench_north_w, type: trail, path: [[656,790],[616,776],[558,796],[496,780],[430,740],[394,724]], width: 4 }
+  - { id: trench_sap_sw, type: trail, path: [[552,500],[532,528],[560,552],[540,580],[566,604],[565,622]], width: 4 }
+  - { id: trench_sap_se, type: trail, path: [[722,484],[742,514],[714,538],[740,566],[714,592],[714,608]], width: 4 }
+  - { id: trench_sap_nw, type: trail, path: [[558,796],[538,766],[566,742],[540,714],[566,692],[563,674]], width: 4 }
+  - { id: trench_sap_ne, type: trail, path: [[728,780],[748,752],[720,728],[740,700],[713,676],[715,658]], width: 4 }
+  # Rides round the outside, and lanes that tie the woods to the flank objectives.
+  - { id: cinder_track, type: trail, path: [base_A, [400,196], [220,330], bone_pit, [170,770], [260,920], [470,1010], base_B], width: 4, wobble: 14, wobble_scale: 180 }
+  - { id: thorn_track, type: trail, path: [base_B, [880,1084], [1060,950], broken_ram, [1110,510], [1020,360], [810,270], base_A], width: 4, wobble: 14, wobble_scale: 180 }
+  - { id: ash_lane, type: trail, path: [bone_pit, [230,672], obj_ashwick], width: 4, wobble: 8, wobble_scale: 100 }
+  - { id: lea_lane, type: trail, path: [broken_ram, [1050,608], obj_leaguer], width: 4, wobble: 8, wobble_scale: 100 }
+  - { id: west_way, type: trail, path: [[220,330], [110,300], [0,330]], width: 4, smooth: true }
+  - { id: east_way, type: trail, path: [[1060,950], [1170,980], [1280,950]], width: 4, smooth: true }
+  - { id: south_way, type: road, path: [base_A, [530,90], [556,0]], width: 6, smooth: true }
+  - { id: north_way, type: road, path: [base_B, [750,1190], [724,1280]], width: 6, smooth: true }
+
+pois:
+  - { id: obj_redoubt, type: capture, at: [640,640], r: 12, label: Harrow Redoubt }
+  - { id: obj_ashwick, type: capture, at: [306,664], r: 12, label: Ashwick }
+  - { id: obj_leaguer, type: capture, at: [974,616], r: 12, label: The Leaguer }
+  - { id: bone_pit, type: neutral_camp, at: [150,650], r: 18, tier: 1, label: Bone Pit }
+  - { id: broken_ram, type: neutral_camp, at: [1130,630], r: 18, tier: 1, label: Broken Ram }
+  - { id: supply_a, type: supply, at: [564,195], team: A, r: 6 }
+  - { id: supply_b, type: supply, at: [716,1085], team: B, r: 6 }
+
+analysis: { cell: 4, balance_tolerance: 0.2 }
+output: { heightmap_res: 2049, grid_step: 100 }
