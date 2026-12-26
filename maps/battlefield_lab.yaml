@@ -1,0 +1,56 @@
+format_version: 1
+name: battlefield_lab
+brief: |
+  PITCH: 640 m test ground for the Battlehounds battlefield graphs (battlehounds docs/specs/BATTLEFIELD_GRAPHS_SPEC.md
+  section 9). South: the 60 m trench test on a level pad with a sap up a slope that steepens to 10 degrees, and two 60 m trenches
+  with a 28 m gap that a 7 m road runs through. North of them one cell per `kind`: battlefield, open_strip, razed_village
+  (6 m road, 4 m lane, capture point), siege_camp (6 m road, supply point), chapel_graves and burnt_mill.
+  Lines named trench_* are trails here; the Unity stage digs them.
+  TEAMS: placeholder bases in the NW and SE corners (the traversal check floods from them).
+size: [640, 640]
+seed: 772
+# gentle relief; heightmap_res 1025 gives 0.625 m cells, the same as crowfield
+terrain: { base_height: 20, height_max: 100, relief: 3, relief_scale: 320, detail: 0.5, detail_scale: 90 }
+
+teams:
+  A: { base: [24, 616], name: North-west }
+  B: { base: [616, 24], name: South-east }
+
+points:
+  gate: [350, 236]          # the 7 m road becomes the village road and the camp road here
+
+regions:
+  # --- relief, applied in this order. A trail pulls its ground half way to the 60 m average, so the hill behind the sap
+  # would lift the test trench above the field; sap_pad lifts the field to that average and trench_test stays level ---
+  - { id: trench_pad, type: plateau, shape: band, path: [[262,130],[438,130]], width: 60, height: 0, edge: 24 }
+  - { id: sap_pad, type: plateau, shape: poly, points: [[80,90],[200,90],[200,150],[80,150]], height: 3.2, edge: 26 }
+  - { id: sap_hill, type: plateau, shape: poly, points: [[40,164],[225,164],[225,255],[40,255]], height: 11, edge: 36 }
+  # --- ground cover ---
+  - { id: open_meadow, type: meadow, shape: poly, points: [[0,0],[640,0],[640,640],[0,640]], label: Open Meadow }
+  - { id: battlefield, type: clearing, shape: poly, kind: battlefield, label: Battlefield, points: [[40,275],[240,275],[240,475],[40,475]] }
+  - { id: open_strip, type: clearing, shape: poly, kind: open_strip, tags: [riders], label: Open Strip, points: [[180,500],[368,500],[368,580],[180,580]] }
+  - { id: razed_village, type: ruins, shape: poly, kind: razed_village, label: Razed Village, points: [[290,270],[412,270],[412,393],[290,393]] }
+  - { id: siege_camp, type: ruins, shape: poly, kind: siege_camp, label: Siege Camp, points: [[460,250],[600,250],[600,357],[460,357]] }
+  - { id: chapel, type: ruins, shape: blob, at: [462,530], r: 30, rough: 0.2, kind: chapel_graves, label: Chapel }
+  - { id: mill, type: ruins, shape: blob, at: [566,540], r: 30, rough: 0.2, kind: burnt_mill, label: Burnt Mill }
+  - { id: build_trench, type: plateau, shape: blob, at: [404,185], r: 36, height: 0, edge: 14, build_site: true }
+  - { id: build_camp, type: plateau, shape: blob, at: [530,410], r: 36, height: 0, edge: 14, build_site: true }
+
+lines:
+  # the four test trenches (see brief)
+  - { id: trench_test, type: trail, path: [[110,130],[170,130]], width: 4 }
+  - { id: trench_test_sap, type: trail, path: [[140,130],[140,170]], width: 4 }
+  - { id: trench_gap_a, type: trail, path: [[276,130],[336,130]], width: 4 }
+  - { id: trench_gap_b, type: trail, path: [[364,130],[424,130]], width: 4 }
+  # routes
+  - { id: gap_road, type: road, path: [[350,0],[350,120],gate], width: 7 }
+  - { id: village_road, type: road, path: [gate,obj_village,[352,430],[404,500],[416,640]], width: 6, smooth: true }
+  - { id: village_lane, type: trail, path: [[262,352],obj_village,[436,322]], width: 4 }
+  - { id: camp_road, type: road, path: [gate,[436,262],[480,300],[540,306],[640,296]], width: 6, smooth: true }
+
+pois:
+  - { id: obj_village, type: capture, at: [351,331], r: 12, label: Razed Village }
+  - { id: supply_camp, type: supply, at: [530,322], r: 6, label: Camp Stores }
+
+analysis: { cell: 4 }
+output: { heightmap_res: 1025, render_px: 1024, grid_step: 64 }
